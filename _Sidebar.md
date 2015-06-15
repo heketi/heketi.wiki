@@ -5,5 +5,5 @@
 * [API](API)
 
 **Plugins**
-* Mock
-* GlusterFS
+* [Mock](Mock)
+* [GlusterFS](GlusterFS)
