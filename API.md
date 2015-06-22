@@ -154,7 +154,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     * devices: _string_, Array of devices
         * name: _string_, Device name
         * weight: _int_, Device weight.  The relative weight of the device in comparison to other devices.
-
+    * Example:
 ```
 {
     "devices": [
