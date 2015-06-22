@@ -22,6 +22,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Method:** _POST_  
 * **Endpoint**:`/nodes`
 * **Content-Type**: `application/json`
+* **Response HTTP Status Code**: 201
 * JSON Request:
     * name: _string_, IP address of node
     * zone: _int_, failure domain.
@@ -64,9 +65,73 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     }
 ```
 
-
-
 #### Delete node
+* **Method:** _DELETE_  
+* **Endpoint**:`/nodes/{id}`
+* **Response HTTP Status Code**: 200
+
+#### List nodes
+* **Method:** _GET_  
+* **Endpoint**:`/nodes`
+* **Response HTTP Status Code**: 200
+
+* JSON Response
+    * nodes: _array_, An entry for each 
+    
+
+```
+    {
+        "nodes":
+        [
+            {
+                "name": "192.168.1.103",
+                "zone": 1,
+                "id": "714c510140c20e808002f2b074bc0c50",
+                "storage":
+                {
+                    "total": 0,
+                    "free": 0,
+                    "used": 0
+                },
+                "devices":
+                {
+                    "385fd26b40bfe81d806964ecae919501":
+                    {
+                        "name": "/dev/sdc",
+                        "weight": 100,
+                        "total": 0,
+                        "free": 0,
+                        "used": 0,
+                        "id": "385fd26b40bfe81d806964ecae919501"
+                    },
+                    "49a9bd2e40df882180479024ac4c24c8":
+                    {
+                        "name": "/dev/sdh",
+                        "weight": 100,
+                        "total": 0,
+                        "free": 0,
+                        "used": 0,
+                        "id": "49a9bd2e40df882180479024ac4c24c8"
+                    }
+                }
+            },
+            {
+                "name": "192.168.1.102",
+                "zone": 2,
+                "id": "53367af240ababea8097f447574ea9ad",
+                "storage":
+                {
+                    "total": 0,
+                    "free": 0,
+                    "used": 0
+                },
+                "devices":
+                {
+                }
+            }
+        ]
+    }
+```
 
 #### Add Device(s)
 
