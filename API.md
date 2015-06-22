@@ -19,13 +19,13 @@ Before servicing any requests, Heketi must first learn the cluster topology.  On
 The _node_ RESTful endpoint is used to register a storage system for Heketi to manage.  Devices in this node can then be registered.
 
 #### Add new node
-* **Method:** _GET_  
+* **Method:** _POST_  
 * **Endpoint**:`/nodes`
 * **Content-Type**: `application/json`
 * JSON Request:
     * name: _string_, IP address of node
-    * zone: _int_, failure domain
-    * cluster: _int_, storage cluster to whom this node should be part
+    * zone: _int_, failure domain.
+    * cluster: _int_, storage cluster to whom this node should be part of.  If omitted, it will be added to cluster `1`.
     * Example:
 
 ```
@@ -37,7 +37,32 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 ```
 
 * JSON Response:
+    * name: _string_, IP address of node
+    * zone: _int_, Failure Domain
+    * id: _string_, UUID for node
+    * stroge: _map_
+        * total: _uint64_, Total storage size of node in KB
+        * free: _uint64_, Amount of storage available in KB
+        * used: _uint64_, Amount of storage allocated in KB
+    * devices: _array_
+        * On registration, this list will be empty.
 
+```
+    {
+        "name": "192.168.1.103",
+        "zone": 1,
+        "id": "67e267ea403dfcdf80731165b300d1ca",
+        "storage":
+        {
+            "total": 0,
+            "free": 0,
+            "used": 0
+        },
+        "devices":
+        {
+        }
+    }
+```
 
 
 
