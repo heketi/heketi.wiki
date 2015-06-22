@@ -19,6 +19,15 @@ Before servicing any requests, Heketi must first learn the cluster topology.  On
 The _node_ RESTful endpoint is used to register a storage system for Heketi to manage.  Devices in this node can then be registered.
 
 #### Add new node
+* **Method:** _GET_  
+* **Endpoint**:`/nodes`
+* **Content-Type**: `application/json`
+* JSON Request:
+
+
+* JSON Response:
+
+
 
 
 #### Delete node
