@@ -191,8 +191,23 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 
 <a name="volumes" />
 ## Volumes
+These APIs inform Heketi to create a network file system of a certain size available to be used by clients.
 
+<a name="volume_create" />
 ### Create
+* **Method:** _POST_  
+* **Endpoint**:`/volumes`
+* **Response HTTP Status Code**: 201
+* JSON Request:
+    * size: _string_, Size of volume requested in KB
+    * name: _string_, _optional_, Name of volume.  If not provided, the name of the volume will be `vol_{id}`, for example `vol_728faa5522838746abce2980`
+    * replica: _int_, Number of replica used for volume.  Used in **GlusterFS** only.
+
+```
+{ "size" : 10000000 }
+```
+
+* JSON Response:
 
 ### Delete
 
