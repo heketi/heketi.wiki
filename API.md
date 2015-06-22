@@ -76,9 +76,22 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Response HTTP Status Code**: 200
 
 * JSON Response
-    * nodes: _array_, An entry for each 
+    * nodes: _array_, An entry for each
+        * name: _string_, IP address of node
+        * zone: _int_, Failure Domain
+        * id: _string_, UUID for node
+        * stroge: _map_
+            * total: _uint64_, Total storage size of node in KB
+            * free: _uint64_, Amount of storage available in KB
+            * used: _uint64_, Amount of storage allocated in KB
+        * devices: _array_
+             * name: _string_, Device name
+             * weight: _int_, Device weight
+             * id: _string_, Device UUID
+             * total: _uint64_, Total storage size of node in KB
+             * free: _uint64_, Amount of storage available in KB
+             * used: _uint64_, Amount of storage allocated in KB
     
-
 ```
     {
         "nodes":
