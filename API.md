@@ -1,3 +1,5 @@
+Heketi is provides a RESTful management interface which can be used to manage the storage cluster.  Heketi first needs to learn about the cluster topology before satisfying any requests.
+
 # Authentication
 TBD
 
