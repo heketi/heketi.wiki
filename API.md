@@ -1,8 +1,19 @@
+# Contents
+* [Authentication](#authentication)
+* [API](#api)
+    * [Nodes](#nodes)
+        * [Add node](#add_node)
+        * [Delete node](#delete_node)
+        * [List nodes](#list_nodes)
+        * [Add devices to node](#add_devices)
+
 Heketi is provides a RESTful management interface which can be used to manage the storage cluster.  Heketi first needs to learn about the cluster topology before satisfying any requests.
 
+<a name="authentication" />
 # Authentication
 TBD
 
+<a name="api" />
 # API
 Heketi uses JSON as its data serialization format.  For that reason, header `Content-type: application/json` will be set when sending or receiving data. XML is not supported.
 
@@ -12,13 +23,14 @@ Most APIs use use the following methods on the URIs:
 * **GET**: Retrieve data from Heketi where the _body_ has data described in JSON format.
 * **DELETE**: Deletes the specified object from Heketi.
 
-## Cluster Topology
 Before servicing any requests, Heketi must first learn the cluster topology.  Once it knows which nodes and disks to use, it can then service requests.
 
-### Node
+<a name="nodes" />
+### Nodes
 The _node_ RESTful endpoint is used to register a storage system for Heketi to manage.  Devices in this node can then be registered.
 
-#### Add new node
+<a name="add_node" />
+#### Add Node
 * **Method:** _POST_  
 * **Endpoint**:`/nodes`
 * **Content-Type**: `application/json`
@@ -65,12 +77,14 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     }
 ```
 
-#### Delete node
+<a name="delete_node" />
+#### Delete Node
 * **Method:** _DELETE_  
 * **Endpoint**:`/nodes/{id}`
 * **Response HTTP Status Code**: 200
 
-#### List nodes
+<a name="list_nodes" />
+#### List Nodes
 * **Method:** _GET_  
 * **Endpoint**:`/nodes`
 * **Response HTTP Status Code**: 200
@@ -146,7 +160,8 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     }
 ```
 
-#### Add Device(s)
+<a name="add_devices" />
+#### Add Devices To Node
 * **Method:** _GET_  
 * **Endpoint**:`/nodes/{id}/devices`
 * **Response HTTP Status Code**: 201
