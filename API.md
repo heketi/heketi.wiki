@@ -6,6 +6,7 @@
         * [Delete node](#delete_node)
         * [List nodes](#list_nodes)
         * [Add devices to node](#add_devices)
+    * [Volumes](#volumes)
 
 Heketi is provides a RESTful management interface which can be used to manage the storage cluster.  Heketi first needs to learn about the cluster topology before satisfying any requests.
 
@@ -185,7 +186,8 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 }
 ```
 
-## Volume
+<a name="volumes" />
+## Volumes
 
 ### Create
 
