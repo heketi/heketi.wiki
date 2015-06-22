@@ -23,7 +23,18 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Endpoint**:`/nodes`
 * **Content-Type**: `application/json`
 * JSON Request:
+    * name: _string_, IP address of node
+    * zone: _int_, failure domain
+    * cluster: _int_, storage cluster to whom this node should be part
+    * Example:
 
+```
+{
+    "name": "192.168.10.100",
+    "zone": 1,
+    "cluster": 1
+}
+```
 
 * JSON Response:
 
