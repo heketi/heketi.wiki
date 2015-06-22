@@ -84,6 +84,8 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Endpoint**:`/nodes/{id}`
 * **Response HTTP Status Code**: 200
 
+> NOTE: It it is still to be determined what the behavior will be if the node has bricks which are in use by a volume.
+
 <a name="list_nodes" />
 #### List Nodes
 * **Method:** _GET_  
