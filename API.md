@@ -101,13 +101,14 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
             * total: _uint64_, Total storage size of node in KB
             * free: _uint64_, Amount of storage available in KB
             * used: _uint64_, Amount of storage allocated in KB
-        * devices: _array_
-             * name: _string_, Device name
-             * weight: _int_, Device weight
-             * id: _string_, Device UUID
-             * total: _uint64_, Total storage size of node in KB
-             * free: _uint64_, Amount of storage available in KB
-             * used: _uint64_, Amount of storage allocated in KB
+        * devices: _map_
+             * id: Device UUID
+                 * name: _string_, Device name
+                 * weight: _int_, Device weight
+                 * id: _string_, Device UUID
+                 * total: _uint64_, Total storage size of node in KB
+                 * free: _uint64_, Amount of storage available in KB
+                 * used: _uint64_, Amount of storage allocated in KB
     
 ```
     {
