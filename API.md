@@ -147,6 +147,28 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 ```
 
 #### Add Device(s)
+* **Method:** _GET_  
+* **Endpoint**:`/nodes/{id}/devices`
+* **Response HTTP Status Code**: 201
+* JSON Request:
+    * devices: _string_, Array of devices
+        * name: _string_, Device name
+        * weight: _int_, Device weight.  The relative weight of the device in comparison to other devices.
+
+```
+{
+    "devices": [
+        {
+            "name": "/dev/sdb",
+            "weight": 100
+        },
+        {
+            "name": "/dev/sdc",
+            "weight": 100
+        }
+    ]
+}
+```
 
 ## Volume
 
