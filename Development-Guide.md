@@ -30,3 +30,13 @@ Do you work here and commit.  Make sure to add unit tests to test your work.  To
 
 If you have enabled [Travis CI](https://travis-ci.org) on your repo, then the patch will be checked automatically.  When you are satisfied, you may then go to your repo in GitHub.com create a pull request.
 
+> NOTE: You will need to provide unit tests for your changes.  Changes without unit tests will not be accepted.
+
+### Running the server.
+
+#### Plugin: Mock
+
+Simply type `go run main.go`.
+
+#### Plugin: GlusterFS
+When using the `glusterfs` plugin, you will need to build the binary by typing `go build` on top of the tree.  This will build a program called `heketi`.  Copy this file and `plugins/glusterfs/scripts/ring.py` to a directory on your cluster.  You will also need to copy to this directory the private ssh key needed to ssh to the nodes.
