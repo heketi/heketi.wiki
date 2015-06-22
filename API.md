@@ -7,6 +7,7 @@
         * [List nodes](#list_nodes)
         * [Add devices to node](#add_devices)
     * [Volumes](#volumes)
+        * [Volume Create](#volume_create)
 
 Heketi is provides a RESTful management interface which can be used to manage the storage cluster.  Heketi first needs to learn about the cluster topology before satisfying any requests.
 
@@ -201,7 +202,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
 * JSON Request:
     * size: _string_, Size of volume requested in KB
     * name: _string_, _optional_, Name of volume.  If not provided, the name of the volume will be `vol_{id}`, for example `vol_728faa5522838746abce2980`
-    * replica: _int_, Number of replica used for volume.  Used in **GlusterFS** only.
+    * replica: _int_, _optional_, Number of replica used for volume.  If replica is not provided, then it will default to `2`.  Used in **GlusterFS** only.
 
 ```
 { "size" : 10000000 }
