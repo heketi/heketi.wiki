@@ -13,17 +13,17 @@ Most APIs use use the following methods on the URIs:
 * **DELETE**: Deletes the specified object from Heketi.
 
 ## Cluster Topology
+Before servicing any requests, Heketi must first learn the cluster topology.  Once it knows which nodes and disks to use, it can then service requests.
 
 ### Node
+The _node_ RESTful endpoint is used to register a storage system for Heketi to manage.  Devices in this node can then be registered.
 
 #### Add new node
 
 
 #### Delete node
 
-### Devices
-
-#### Add devices to node
+#### Add Device(s)
 
 ## Volume
 
