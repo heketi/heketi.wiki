@@ -200,7 +200,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
 * **Endpoint**:`/volumes`
 * **Response HTTP Status Code**: 201
 * JSON Request:
-    * size: _string_, Size of volume requested in KB
+    * size: _uint64_, Size of volume requested in KB
     * name: _string_, _optional_, Name of volume.  If not provided, the name of the volume will be `vol_{id}`, for example `vol_728faa5522838746abce2980`
     * replica: _int_, _optional_, Number of replica used for volume.  If replica is not provided, then it will default to `2`.  Used in **GlusterFS** only.
 
@@ -209,6 +209,11 @@ These APIs inform Heketi to create a network file system of a certain size avail
 ```
 
 * JSON Response:
+    * name: _string_, Name of volume
+    * size: _uint64_, Size of volume in KB
+    * id: _string_, Volume UUID
+    * mount: _string_, Information used to mount or gain access to the network volume file system
+    * plugin: _map_, Information provided by the plugin
 
 ### Delete
 
