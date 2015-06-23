@@ -8,6 +8,8 @@
         * [Add devices to node](#add_devices)
     * [Volumes](#volumes)
         * [Volume Create](#volume_create)
+        * [Volume Delete](#volume_delete)
+        * [Volumes List](#volume_list)
 
 Heketi is provides a RESTful management interface which can be used to manage the storage cluster.  Heketi first needs to learn about the cluster topology before satisfying any requests.
 
@@ -215,6 +217,15 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * mount: _string_, Information used to mount or gain access to the network volume file system
     * plugin: _map_, Information provided by the plugin
 
+<a name="volume_delete" />
 ### Delete
+* **Method:** _DELETE_  
+* **Endpoint**:`/volumes/{id}`
+* **Response HTTP Status Code**: 200
 
+<a name="volume_list" />
 ### List
+* **Method:** _GET_  
+* **Endpoint**:`/volumes`
+* **Response HTTP Status Code**: 200
+* JSON Response
