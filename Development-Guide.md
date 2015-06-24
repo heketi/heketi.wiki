@@ -34,9 +34,4 @@ If you have enabled [Travis CI](https://travis-ci.org) on your repo, then the pa
 
 ### Running the server.
 
-#### Plugin: Mock
-
-Simply type `go run main.go`.
-
-#### Plugin: GlusterFS
-When using the `glusterfs` plugin, you will need to build the binary by typing `go build` on top of the tree.  This will build a program called `heketi`.  Copy this file and `plugins/glusterfs/scripts/ring.py` to a directory on your cluster.  You will also need to copy to this directory the private ssh key needed to ssh to the nodes.
+Use [vagrant-heketi](https://github.com/heketi/vagrant-heketi) to setup a demo cluster.  Build heketi, and copy into `storage0` replacing the version that came with the demo.
