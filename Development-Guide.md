@@ -30,7 +30,7 @@ Do you work here and commit.  Make sure to add unit tests to test your work.  To
 
 If you have enabled [Travis CI](https://travis-ci.org) on your repo, then the patch will be checked automatically.  When you are satisfied, you may then go to your repo in GitHub.com create a pull request.
 
-> NOTE: You will need to provide unit tests for your changes.  Changes without unit tests will not be accepted.
+> NOTE: You will need to provide unit tests for your changes.
 
 ### Running the server.
 
