@@ -1,6 +1,11 @@
 # Contents
+* [Overview](#overview)
 * [Authentication](#authentication)
 * [API](#api)
+    * [Clusters](#clusters)
+        * [Create Cluster](#create_cluster)
+        * [List Clusters](#list_clusters)
+        * [Delete Cluster](#delete_cluster)
     * [Nodes](#nodes)
         * [Add node](#add_node)
         * [Delete node](#delete_node)
@@ -11,7 +16,9 @@
         * [Volume Delete](#volume_delete)
         * [Volumes List](#volume_list)
 
-Heketi is provides a RESTful management interface which can be used to manage the storage cluster.  Heketi first needs to learn about the cluster topology before satisfying any requests.
+<a name"overview" />
+# Overview
+Heketi is provides a RESTful management interface which can be used to manage the storage cluster.  Heketi first needs to learn about the cluster topology before satisfying any requests.  Heketi organizes data resources into the following: Clusters, which contain Nodes, which contain Devices, which will contain Bricks.
 
 <a name="authentication" />
 # Authentication
@@ -19,15 +26,20 @@ TBD
 
 <a name="api" />
 # API
-Heketi uses JSON as its data serialization format.  For that reason, header `Content-type: application/json` will be set when sending or receiving data. XML is not supported.
+Heketi uses JSON as its data serialization format. XML is not supported.
 
 Most APIs use use the following methods on the URIs:
 
+* `/<REST endpoint>/{id}` with a JSON payload and/or a JSON response
 * **POST**: Send data to Heketi where the _body_ has data described in JSON format.
 * **GET**: Retrieve data from Heketi where the _body_ has data described in JSON format.
 * **DELETE**: Deletes the specified object from Heketi.
 
-Before servicing any requests, Heketi must first learn the cluster topology.  Once it knows which nodes and disks to use, it can then service requests.
+Before servicing any requests, Heketi must first learn the cluster topologies.  Once it knows which nodes and disks to use, it can then service requests.
+
+<a name="clusters" />
+### Clusters
+
 
 <a name="nodes" />
 ### Nodes
