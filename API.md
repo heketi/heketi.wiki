@@ -18,7 +18,7 @@
         * [Device Information](#device_info)
         * [Delete device](#device_delete)
     * [Volumes](#volumes)
-        * [Volume Create](#volume_create)
+        * [Create a Volume](#volume_create)
         * [Volume Information](#volume_info)
         * [Volume Delete](#volume_delete)
         * [Volumes List](#volume_list)
@@ -331,7 +331,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
 ```
 
 <a name="device_delete" />
-### Device delete
+### Device Delete
 * **Method:** _DELETE_  
 * **Endpoint**:`/devices/{id}`
 * **Response HTTP Status Code**: 200
@@ -342,7 +342,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
 These APIs inform Heketi to create a network file system of a certain size available to be used by clients.
 
 <a name="volume_create" />
-### Create
+### Create a Volume
 * **Method:** _POST_  
 * **Endpoint**:`/volumes`
 * **Content-Type**: `application/json`
@@ -435,7 +435,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
 ```
 
 <a name="volume_delete" />
-### Delete
+### Volume Delete
 When a volume is deleted, Heketi will first stop, then destroy the volume.  Once destroyed, it will remove the allocated bricks and free the allocated space.
 * **Method:** _DELETE_  
 * **Endpoint**:`/volumes/{id}`
@@ -443,7 +443,7 @@ When a volume is deleted, Heketi will first stop, then destroy the volume.  Once
 
 
 <a name="volume_list" />
-### List
+### Volume List
 * **Method:** _GET_  
 * **Endpoint**:`/volumes`
 * **Response HTTP Status Code**: 200
