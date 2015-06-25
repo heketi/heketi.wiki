@@ -165,7 +165,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
         * total: _uint64_, Total storage size of node in KB
         * free: _uint64_, Amount of storage available in KB
         * used: _uint64_, Amount of storage allocated in KB
-    * devices: _array of strings_, On registration, this list will be empty.
+    * devices: _array of maps_, On registration, this list will be empty.
 
 ```
     {
@@ -198,7 +198,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
         * total: _uint64_, Total storage size of node in KB
         * free: _uint64_, Amount of storage available in KB
         * used: _uint64_, Amount of storage allocated in KB
-    * devices: _array devices info_, See [Device Information](#device_info)
+    * devices: _array maps_, See [Device Information](#device_info)
 
 ```
 {
@@ -291,6 +291,16 @@ The `devices` endpoint allows management of raw devices in the cluster.
 * **Response HTTP Status Code**: 200
 * **JSON Request**: None
 * **JSON Response**:
+    * name: _string_, Name of device
+    * id: _string_, UUID of device
+    * weight: _int_, Weight of device relative to other devices.  See [Ring](http://docs.openstack.org/developer/swift/overview_ring.html#list-of-devices)
+    * total: _uint64_, Total storage in KB
+    * free: _uint64_, Available storage in KB
+    * used: _uint64_, Allocated storage in KB
+    * bricks: _array of maps_, Bricks allocated on this device
+        * id: _string_, UUID of brick
+        * path: _string_, Path of brick on the node
+        * size: _uint64_, Size of brick in KB
 
 ```
 {
