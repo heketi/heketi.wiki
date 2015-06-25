@@ -43,7 +43,7 @@ Most APIs use use the following methods on the URIs:
 * **GET**: Retrieve data from Heketi where the _body_ has data described in JSON format.
 * **DELETE**: Deletes the specified object from Heketi.
 
-Before servicing any requests, Heketi must first learn the cluster topologies.  Once it knows which nodes and disks to use, it can then service requests.
+Before servicing any requests, Heketi must first learn the topology of the clusters.  Once it knows which nodes and disks to use, it can then service requests.
 
 <a name="clusters" />
 ## Clusters
