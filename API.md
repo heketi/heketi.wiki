@@ -62,6 +62,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     * id: _string_, UUID for node
     * nodes: _array_
         * On registration, this list will be empty.
+    * Example:
 
 ```
     {
@@ -81,6 +82,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     * name: _string_, Name of cluster
     * id: _string_, UUID for node
     * nodes: _array of strings_, UUIDs of each node in the cluster
+    * Example:
 ```
     {
         "name": "67e267ea403dfcdf80731165b300d1ca",
@@ -100,6 +102,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 * **JSON Request**: None
 * **JSON Response**:
     * clusters: _array of cluster information_, See [Cluster Information](#cluster_info)
+    * Example:
 
 ```
 {
@@ -168,6 +171,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
         * free: _uint64_, Amount of storage available in KB
         * used: _uint64_, Amount of storage allocated in KB
     * devices: _array of maps_, On registration, this list will be empty.
+    * Example:
 
 ```
     {
@@ -201,6 +205,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
         * free: _uint64_, Amount of storage available in KB
         * used: _uint64_, Amount of storage allocated in KB
     * devices: _array maps_, See [Device Information](#device_info)
+    * Example:
 
 ```
 {
@@ -303,6 +308,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
         * id: _string_, UUID of brick
         * path: _string_, Path of brick on the node
         * size: _uint64_, Size of brick in KB
+    * Example:
 
 ```
 {
