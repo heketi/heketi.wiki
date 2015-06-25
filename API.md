@@ -19,7 +19,7 @@
 
 <a name"overview" />
 # Overview
-Heketi is provides a RESTful management interface which can be used to manage the storage cluster.  Heketi first needs to learn about the cluster topology before satisfying any requests.  Heketi organizes data resources into the following: Clusters, which contain Nodes, which contain Devices, which will contain Bricks.
+Heketi is provides a RESTful management interface which can be used to manage the GlusterFS storage clusters.  Heketi first needs to learn about the cluster topologies before satisfying any requests.  It organizes data resources into the following: Clusters, contain Nodes, which contain Devices, which will contain Bricks.
 
 <a name="authentication" />
 # Authentication
