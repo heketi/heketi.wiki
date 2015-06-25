@@ -39,7 +39,29 @@ Before servicing any requests, Heketi must first learn the cluster topologies.  
 
 <a name="clusters" />
 ### Clusters
+Heketi is able to manage multiple GlusterFS clusters, each composed of a set of storage nodes.  The _Clusters_ API allows callers to create, delete, and list clusters managed by Heketi.
 
+<a name="create_cluster" />
+#### Create Cluster
+* **Method:** _POST_  
+* **Endpoint**:`/clusters`
+* **Content-Type**: `application/json`
+* **Response HTTP Status Code**: 201
+* JSON Request: 
+    * name: _string_, _optional_, Name of cluster.  If omitted, the `id` of the cluster will be used as the name.
+* JSON Response:
+    * name: _string_, Name of cluster
+    * id: _string_, UUID for node
+    * nodes: _array_
+        * On registration, this list will be empty.
+
+```
+    {
+        "name": "67e267ea403dfcdf80731165b300d1ca",
+        "id": "67e267ea403dfcdf80731165b300d1ca",
+        "nodes": []
+    }
+```
 
 <a name="nodes" />
 ### Nodes
