@@ -51,11 +51,11 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 ### Create Cluster
 * **Method:** _POST_  
 * **Endpoint**:`/clusters`
-* **Content-Type**: `application/json`
+* **Content-Type**: `application/json`, Only needed if sending a JSON request
 * **Response HTTP Status Code**: 201
-* JSON Request: 
+* **JSON Request**: 
     * name: _string_, _optional_, Name of cluster.  If omitted, the `id` of the cluster will be used as the name.
-* JSON Response:
+* **JSON Response**:
     * name: _string_, Name of cluster
     * id: _string_, UUID for node
     * nodes: _array_
@@ -74,8 +74,8 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 * **Method:** _GET_  
 * **Endpoint**:`/clusters/{id}`
 * **Response HTTP Status Code**: 200
-* JSON Request: **None**
-* JSON Response:
+* **JSON Request**: None
+* **JSON Response**:
     * name: _string_, Name of cluster
     * id: _string_, UUID for node
     * nodes: _array of strings_, UUIDs of each node in the cluster
@@ -95,8 +95,8 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 * **Method:** _GET_  
 * **Endpoint**:`/clusters`
 * **Response HTTP Status Code**: 200
-* JSON Request: **None**
-* JSON Response:
+* **JSON Request**: None
+* **JSON Response**:
     * clusters: _array of cluster information_, See [Cluster Information](#cluster_info)
 
 ```
@@ -129,8 +129,8 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 * **Endpoint**:`/clusters/{id}`
 * **Response HTTP Status Code**: 200
 * **Response HTTP Status Code**: 409, Returned if it contains nodes
-* JSON Request: **None**
-* JSON Response: **None**
+* **JSON Request**: None
+* **JSON Response**: None
 
 <a name="nodes" />
 ## Nodes
@@ -142,7 +142,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Endpoint**:`/nodes`
 * **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 201
-* JSON Request:
+* **JSON Request**:
     * name: _string_, IP address of node
     * zone: _int_, failure domain.
     * cluster: _string_, UUID of cluster to whom this node should be part of.
@@ -156,7 +156,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 }
 ```
 
-* JSON Response:
+* **JSON Response**:
     * name: _string_, IP address of node
     * zone: _int_, Failure Domain
     * id: _string_, UUID for node
@@ -188,8 +188,8 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Method:** _GET_
 * **Endpoint**:`/nodes/{id}`
 * **Response HTTP Status Code**: 200
-* JSON Request: **None**
-* JSON Response:
+* **JSON Request**: None
+* **JSON Response**:
     * name: _string_, IP address of node
     * zone: _int_, Failure Domain
     * id: _string_, UUID for node
@@ -261,7 +261,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
 * **Endpoint**:`/devices`
 * **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 201
-* JSON Request:
+* **JSON Request**:
     * node: _string_, UUID of node which the devices belong to.
     * devices: _string_, Array of devices
         * name: _string_, Device name
@@ -289,8 +289,8 @@ The `devices` endpoint allows management of raw devices in the cluster.
 * **Method:** _GET_
 * **Endpoint**:`/devices/{id}`
 * **Response HTTP Status Code**: 200
-* JSON Request: **None**
-* JSON Response:
+* **JSON Request**: None
+* **JSON Response**:
 
 ```
 {
@@ -331,7 +331,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
 * **Method:** _POST_  
 * **Endpoint**:`/volumes`
 * **Response HTTP Status Code**: 201
-* JSON Request:
+* **JSON Request**:
     * size: _uint64_, Size of volume requested in KB
     * name: _string_, _optional_, Name of volume.  If not provided, the name of the volume will be `vol_{id}`, for example `vol_728faa5522838746abce2980`
     * replica: _int_, _optional_, Number of replica used for volume.  If replica is not provided, then it will default to `2`.  Used in **GlusterFS** only.
@@ -340,7 +340,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
 { "size" : 10000000 }
 ```
 
-* JSON Response:
+* **JSON Response**:
     * name: _string_, Name of volume
     * size: _uint64_, Size of volume in KB
     * id: _string_, Volume UUID
@@ -358,4 +358,4 @@ These APIs inform Heketi to create a network file system of a certain size avail
 * **Method:** _GET_  
 * **Endpoint**:`/volumes`
 * **Response HTTP Status Code**: 200
-* JSON Response
+* **JSON Response**:
