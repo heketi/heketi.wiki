@@ -141,7 +141,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * JSON Request:
     * name: _string_, IP address of node
     * zone: _int_, failure domain.
-    * cluster: _string_, _optional_, UUID of cluster to whom this node should be part of.  If omitted, and as long as there is only one registered cluster, it will be automatically be added.
+    * cluster: _string_, UUID of cluster to whom this node should be part of.
     * Example:
 
 ```
