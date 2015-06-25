@@ -53,7 +53,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 ### Create Cluster
 * **Method:** _POST_  
 * **Endpoint**:`/clusters`
-* **Content-Type**: `application/json`, Only needed if sending a JSON request
+* **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 201
 * **JSON Request**: 
     * name: _string_, _optional_, Name of cluster.  If omitted, the `id` of the cluster will be used as the name.
