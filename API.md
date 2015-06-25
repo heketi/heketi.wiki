@@ -1,3 +1,5 @@
+> NOTE: This is a proposal for Heketi, currently not implemented.  Prototype for Heketi used [this](https://github.com/heketi/heketi/wiki/API/c4be1ddcfd17e72117ebc584d646eec2987fcb58) api.
+
 # Contents
 * [Overview](#overview)
 * [Authentication](#authentication)
