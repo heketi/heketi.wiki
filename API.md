@@ -24,7 +24,7 @@ Heketi is provides a RESTful management interface which can be used to manage th
 
 <a name="authentication" />
 # Authentication
-TBD
+The plan is to use Basic HTTP authentication over HTTPS, but it could change.  This is TBD.
 
 <a name="api" />
 # API
@@ -121,10 +121,10 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 
 <a name="delete_cluster" />
 #### Lists Clusters
-Only successful if it contains no nodes.
 * **Method:** _DELETE_  
 * **Endpoint**:`/clusters/{id}`
 * **Response HTTP Status Code**: 200
+* **Response HTTP Status Code**: 409, Returned if it contains nodes
 * JSON Request: **None**
 * JSON Response: **None**
 
