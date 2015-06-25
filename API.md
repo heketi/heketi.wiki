@@ -224,7 +224,19 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
             "total": 1000000,
             "free": 1000000,
             "used": 0,
-            "id": "49a9bd2e40df882180479024ac4c24c8"
+            "id": "49a9bd2e40df882180479024ac4c24c8",
+            "bricks": [
+                {
+                    "id": "aaaaaad2e40df882180479024ac4c24c8",
+                    "path": "/gluster/brick_aaaaaad2e40df882180479024ac4c24c8/brick",
+                    "size": 0
+                },
+                {
+                    "id": "bbbbbbd2e40df882180479024ac4c24c8",
+                    "path": "/gluster/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
+                    "size": 0
+                }
+            ]
         }
     ]
 }
@@ -278,6 +290,28 @@ The `devices` endpoint allows management of raw devices in the cluster.
 * JSON Request: **None**
 * JSON Response:
 
+```
+{
+    "name": "/dev/sdh",
+    "weight": 100,
+    "total": 1000000,
+    "free": 1000000,
+    "used": 0,
+    "id": "49a9bd2e40df882180479024ac4c24c8",
+    "bricks": [
+        {
+            "id": "aaaaaad2e40df882180479024ac4c24c8",
+            "path": "/gluster/brick_aaaaaad2e40df882180479024ac4c24c8/brick",
+            "size": 0
+        },
+        {
+            "id": "bbbbbbd2e40df882180479024ac4c24c8",
+            "path": "/gluster/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
+            "size": 0
+        }
+    ]
+}
+```
 
 <a name="device_delete" />
 ### Device delete
