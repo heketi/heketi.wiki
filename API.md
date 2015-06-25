@@ -314,12 +314,16 @@ The `devices` endpoint allows management of raw devices in the cluster.
         {
             "id": "aaaaaad2e40df882180479024ac4c24c8",
             "path": "/gluster/brick_aaaaaad2e40df882180479024ac4c24c8/brick",
-            "size": 0
+            "size": 0,
+            "node" : "714c510140c20e808002f2b074bc0c50",
+            "device" : "49a9bd2e40df882180479024ac4c24c8"
         },
         {
             "id": "bbbbbbd2e40df882180479024ac4c24c8",
             "path": "/gluster/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
             "size": 0
+            "node" : "714c510140c20e808002f2b074bc0c50",
+            "device" : "49a9bd2e40df882180479024ac4c24c8"
         }
     ]
 }
@@ -340,11 +344,14 @@ These APIs inform Heketi to create a network file system of a certain size avail
 ### Create
 * **Method:** _POST_  
 * **Endpoint**:`/volumes`
+* **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 201
 * **JSON Request**:
     * size: _uint64_, Size of volume requested in KB
     * name: _string_, _optional_, Name of volume.  If not provided, the name of the volume will be `vol_{id}`, for example `vol_728faa5522838746abce2980`
-    * replica: _int_, _optional_, Number of replica used for volume.  If replica is not provided, then it will default to `2`.  Used in **GlusterFS** only.
+    * replica: _int_, _optional_, Number of replica used for volume.  If replica is not provided, then it will default to `2`.
+    * snapshot: _bool_, _optional_, Snapshot support requested for this volume.  If omitted, it will default to `true`.
+    * cluster: _string_, _optional_, UUID of cluster where the volume should be created.  If omitted, each cluster will be checked until one is found that can satisfy the request.
 
 ```
 { "size" : 10000000 }
@@ -355,7 +362,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * size: _uint64_, Size of volume in KB
     * id: _string_, Volume UUID
     * mount: _string_, Information used to mount or gain access to the network volume file system
-    * plugin: _map_, Information provided by the plugin
+    * brick: _array of maps_, Bricks used to create cluster.
 
 <a name="volume_delete" />
 ### Delete
