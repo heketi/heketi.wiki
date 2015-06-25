@@ -37,7 +37,8 @@ Heketi uses JSON as its data serialization format. XML is not supported.
 
 Most APIs use use the following methods on the URIs:
 
-* `/<REST endpoint>/{id}` with a JSON payload and/or a JSON response
+* URIs in the form of `/<REST endpoint>/{id}`
+* Responses and requests are in JSON format
 * **POST**: Send data to Heketi where the _body_ has data described in JSON format.
 * **GET**: Retrieve data from Heketi where the _body_ has data described in JSON format.
 * **DELETE**: Deletes the specified object from Heketi.
