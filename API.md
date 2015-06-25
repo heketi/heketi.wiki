@@ -9,6 +9,7 @@
         * [Delete Cluster](#delete_cluster)
     * [Nodes](#nodes)
         * [Add node](#add_node)
+        * [Node Information](#node_info)
         * [Delete node](#delete_node)
         * [List nodes](#list_nodes)
     * [Devices](#devices)
@@ -41,7 +42,7 @@ Before servicing any requests, Heketi must first learn the cluster topologies.  
 
 <a name="clusters" />
 ### Clusters
-Heketi is able to manage multiple GlusterFS clusters, each composed of a set of storage nodes.  Once a cluster has been created, nodes can then be added to it for Heketi to manage.
+Heketi is able to manage multiple GlusterFS clusters, each composed of a set of storage nodes.  Once a cluster has been created, nodes can then be added to it for Heketi to manage.  A GlusterFS cluster is a set of nodes participating as a trusted storage pool.  Volumes do not cross cluster boundaries.
 
 <a name="create_cluster" />
 #### Create Cluster
@@ -120,7 +121,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 ```
 
 <a name="delete_cluster" />
-#### Lists Clusters
+#### Delete Cluster
 * **Method:** _DELETE_  
 * **Endpoint**:`/clusters/{id}`
 * **Response HTTP Status Code**: 200
@@ -157,12 +158,11 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     * zone: _int_, Failure Domain
     * id: _string_, UUID for node
     * cluster: _string_, UUID of cluster
-    * stroge: _map_
+    * storage: _map_
         * total: _uint64_, Total storage size of node in KB
         * free: _uint64_, Amount of storage available in KB
         * used: _uint64_, Amount of storage allocated in KB
-    * devices: _array_
-        * On registration, this list will be empty.
+    * devices: _array of strings_, On registration, this list will be empty.
 
 ```
     {
@@ -176,9 +176,44 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
             "free": 0,
             "used": 0
         },
-        "devices":
+        "devices": []
+    }
+```
+
+<a name="node_info" />
+#### Node Information
+* **Method:** _GET_
+* **Endpoint**:`/nodes/{id}`
+* **Response HTTP Status Code**: 200
+* JSON Request: **None**
+* JSON Response:
+    * name: _string_, IP address of node
+    * zone: _int_, Failure Domain
+    * id: _string_, UUID for node
+    * cluster: _string_, UUID of cluster
+    * storage: _map_
+        * total: _uint64_, Total storage size of node in KB
+        * free: _uint64_, Amount of storage available in KB
+        * used: _uint64_, Amount of storage allocated in KB
+    * devices: _array strings_, UUIDs of devices in node
+
+```
+    {
+        "name": "192.168.1.103",
+        "zone": 1,
+        "id": "88ddb76ad403dfcdf80731165b300d1ca",
+        "cluster: "67e267ea403dfcdf80731165b300d1ca",
+        "storage":
         {
-        }
+            "total": 100000,
+            "free": 100000,
+            "used": 0
+        },
+        "devices":
+        [
+            "385fd26b40bfe81d806964ecae919501",
+            "49a9bd2e40df882180479024ac4c24c8"
+        ]
     }
 ```
 
@@ -187,11 +222,10 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Method:** _DELETE_  
 * **Endpoint**:`/nodes/{id}`
 * **Response HTTP Status Code**: 200
-
-> NOTE: It it is still to be determined what the behavior will be if the node has bricks which are in use by a volume.
+* **Response HTTP Status Code**: 409, Node contains devices
 
 <a name="list_nodes" />
-#### List Nodes
+#### PLANNING ON REMOVING SINCE IT IS AVAILABLE THROUGH CLUSTER ENDPOINT: List Nodes
 * **Method:** _GET_  
 * **Endpoint**:`/nodes`
 * **Response HTTP Status Code**: 200
