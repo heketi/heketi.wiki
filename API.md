@@ -68,7 +68,6 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 #### Cluster Information
 * **Method:** _GET_  
 * **Endpoint**:`/clusters/{id}`
-* **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 200
 * JSON Request: **None**
 * JSON Response:
@@ -90,7 +89,6 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 #### Lists Clusters
 * **Method:** _GET_  
 * **Endpoint**:`/clusters`
-* **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 200
 * JSON Request: **None**
 * JSON Response:
@@ -119,6 +117,15 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     ]
 }
 ```
+
+<a name="delete_cluster" />
+#### Lists Clusters
+Only successful if it contains no nodes.
+* **Method:** _DELETE_  
+* **Endpoint**:`/clusters/{id}`
+* **Response HTTP Status Code**: 200
+* JSON Request: **None**
+* JSON Response: **None**
 
 <a name="nodes" />
 ### Nodes
