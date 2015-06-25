@@ -42,11 +42,11 @@ Most APIs use use the following methods on the URIs:
 Before servicing any requests, Heketi must first learn the cluster topologies.  Once it knows which nodes and disks to use, it can then service requests.
 
 <a name="clusters" />
-### Clusters
+## Clusters
 Heketi is able to manage multiple GlusterFS clusters, each composed of a set of storage nodes.  Once a cluster has been created, nodes can then be added to it for Heketi to manage.  A GlusterFS cluster is a set of nodes participating as a trusted storage pool.  Volumes do not cross cluster boundaries.
 
 <a name="create_cluster" />
-#### Create Cluster
+### Create Cluster
 * **Method:** _POST_  
 * **Endpoint**:`/clusters`
 * **Content-Type**: `application/json`
@@ -68,7 +68,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 ```
 
 <a name="cluster_info" />
-#### Cluster Information
+### Cluster Information
 * **Method:** _GET_  
 * **Endpoint**:`/clusters/{id}`
 * **Response HTTP Status Code**: 200
@@ -89,7 +89,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 ```
 
 <a name="list_clusters" />
-#### Lists Clusters
+### Lists Clusters
 * **Method:** _GET_  
 * **Endpoint**:`/clusters`
 * **Response HTTP Status Code**: 200
@@ -122,7 +122,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 ```
 
 <a name="delete_cluster" />
-#### Delete Cluster
+### Delete Cluster
 * **Method:** _DELETE_  
 * **Endpoint**:`/clusters/{id}`
 * **Response HTTP Status Code**: 200
@@ -131,11 +131,11 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 * JSON Response: **None**
 
 <a name="nodes" />
-### Nodes
+## Nodes
 The _node_ RESTful endpoint is used to register a storage system for Heketi to manage.  Devices in this node can then be registered.
 
 <a name="add_node" />
-#### Add Node
+### Add Node
 * **Method:** _POST_  
 * **Endpoint**:`/nodes`
 * **Content-Type**: `application/json`
@@ -182,7 +182,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 ```
 
 <a name="node_info" />
-#### Node Information
+### Node Information
 * **Method:** _GET_
 * **Endpoint**:`/nodes/{id}`
 * **Response HTTP Status Code**: 200
@@ -231,14 +231,14 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 ```
 
 <a name="delete_node" />
-#### Delete Node
+### Delete Node
 * **Method:** _DELETE_  
 * **Endpoint**:`/nodes/{id}`
 * **Response HTTP Status Code**: 200
 * **Response HTTP Status Code**: 409, Node contains devices
 
 <a name="list_nodes" />
-#### PLANNING ON REMOVING SINCE IT IS AVAILABLE THROUGH CLUSTER ENDPOINT: List Nodes
+### PLANNING ON REMOVING SINCE IT IS AVAILABLE THROUGH CLUSTER ENDPOINT: List Nodes
 * **Method:** _GET_  
 * **Endpoint**:`/nodes`
 * **Response HTTP Status Code**: 200
@@ -316,11 +316,11 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 ```
 
 <a name="devices" />
-### Devices
+## Devices
 The `devices` endpoint allows management of raw devices in the cluster.
 
 <a name="add_devices" />
-#### Add Devices
+### Add Devices
 * **Method:** _POST_  
 * **Endpoint**:`/devices`
 * **Response HTTP Status Code**: 201
@@ -348,7 +348,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
 ```
 
 <a name="device_info" />
-#### Device Information
+### Device Information
 
 <a name="volumes" />
 ## Volumes
