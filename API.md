@@ -4,6 +4,7 @@
 * [API](#api)
     * [Clusters](#clusters)
         * [Create Cluster](#create_cluster)
+        * [Cluster Information](#cluster_info)
         * [List Clusters](#list_clusters)
         * [Delete Cluster](#delete_cluster)
     * [Nodes](#nodes)
@@ -60,6 +61,28 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
         "name": "67e267ea403dfcdf80731165b300d1ca",
         "id": "67e267ea403dfcdf80731165b300d1ca",
         "nodes": []
+    }
+```
+
+<a name="cluster_info" />
+#### Cluster Information
+* **Method:** _GET_  
+* **Endpoint**:`/clusters/{id}`
+* **Content-Type**: `application/json`
+* **Response HTTP Status Code**: 200
+* JSON Request: **None**
+* JSON Response:
+    * name: _string_, Name of cluster
+    * id: _string_, UUID for node
+    * nodes: _array of strings_, UUIDs of each node in the cluster
+```
+    {
+        "name": "67e267ea403dfcdf80731165b300d1ca",
+        "id": "67e267ea403dfcdf80731165b300d1ca",
+        "nodes": [
+             "78696abbba372659effa",
+             "799029acaa867a66934"
+        ]
     }
 ```
 
