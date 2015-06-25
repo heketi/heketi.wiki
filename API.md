@@ -89,7 +89,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 ```
 
 <a name="cluster_list" />
-### Lists Clusters
+### List Clusters
 * **Method:** _GET_  
 * **Endpoint**:`/clusters`
 * **Response HTTP Status Code**: 200
