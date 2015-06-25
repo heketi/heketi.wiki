@@ -19,6 +19,7 @@
         * [Delete device](#device_delete)
     * [Volumes](#volumes)
         * [Volume Create](#volume_create)
+        * [Volume Information](#volume_info)
         * [Volume Delete](#volume_delete)
         * [Volumes List](#volume_list)
 
@@ -352,23 +353,94 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * replica: _int_, _optional_, Number of replica used for volume.  If replica is not provided, then it will default to `2`.
     * snapshot: _bool_, _optional_, Snapshot support requested for this volume.  If omitted, it will default to `true`.
     * cluster: _string_, _optional_, UUID of cluster where the volume should be created.  If omitted, each cluster will be checked until one is found that can satisfy the request.
-
+    * Example:
 ```
 { "size" : 10000000 }
 ```
 
 * **JSON Response**:
+    * See [Volume Information](#volume_info)
+    * Example:
+
+```
+{
+    "name": "vol_70927734601288237463aa",
+    "id": "70927734601288237463aa",
+    "size": 123456,
+    "replica": 2,
+    "mount": {
+        "glusterfs": "192.168.1.103:vol_70927734601288237463aa"
+    },
+    "bricks": [
+        {
+            "id": "aaaaaad2e40df882180479024ac4c24c8",
+            "path": "/gluster/brick_aaaaaad2e40df882180479024ac4c24c8/brick",
+            "size": 0,
+            "node": "892761012093474071983852",
+            "device": "ff2137326add231578ffa7234"
+        },
+        {
+            "id": "bbbbbbd2e40df882180479024ac4c24c8",
+            "path": "/gluster/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
+            "size": 0,
+            "node": "714c510140c20e808002f2b074bc0c50",
+            "device": "49a9bd2e40df882180479024ac4c24c8"
+        }
+    ]
+}
+```
+
+<a name="volume_info" />
+### Volume Information
+* **Method:** _GET_
+* **Endpoint**:`/volume/{id}`
+* **Response HTTP Status Code**: 200
+* **JSON Request**: None
+* **JSON Response**:
     * name: _string_, Name of volume
     * size: _uint64_, Size of volume in KB
     * id: _string_, Volume UUID
-    * mount: _string_, Information used to mount or gain access to the network volume file system
-    * brick: _array of maps_, Bricks used to create cluster.
+    * replica: _int_, Replica count
+    * mounts: _map_, Information used to mount or gain access to the network volume file system
+        * glusterfs: _string_, Mount point used for native GlusterFS FUSE mount
+    * brick: _array of maps_, Bricks used to create volume.
+    * Example:
+
+```
+{
+    "name": "vol_70927734601288237463aa",
+    "id": "70927734601288237463aa",
+    "size": 123456,
+    "replica": 2,
+    "mount": {
+        "glusterfs": "192.168.1.103:vol_70927734601288237463aa"
+    },
+    "bricks": [
+        {
+            "id": "aaaaaad2e40df882180479024ac4c24c8",
+            "path": "/gluster/brick_aaaaaad2e40df882180479024ac4c24c8/brick",
+            "size": 0,
+            "node": "892761012093474071983852",
+            "device": "ff2137326add231578ffa7234"
+        },
+        {
+            "id": "bbbbbbd2e40df882180479024ac4c24c8",
+            "path": "/gluster/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
+            "size": 0,
+            "node": "714c510140c20e808002f2b074bc0c50",
+            "device": "49a9bd2e40df882180479024ac4c24c8"
+        }
+    ]
+}
+```
 
 <a name="volume_delete" />
 ### Delete
+When a volume is deleted, Heketi will first stop, then destroy the volume.  Once destroyed, it will remove the allocated bricks and free the allocated space.
 * **Method:** _DELETE_  
 * **Endpoint**:`/volumes/{id}`
 * **Response HTTP Status Code**: 200
+
 
 <a name="volume_list" />
 ### List
@@ -376,3 +448,62 @@ These APIs inform Heketi to create a network file system of a certain size avail
 * **Endpoint**:`/volumes`
 * **Response HTTP Status Code**: 200
 * **JSON Response**:
+    * volumes: _array of maps_, Volumes.  See [Volume Information](#volume_info)
+    * Example:
+
+```
+{
+    "volumes": [
+        {
+            "name": "vol_aa927734601288237463aa",
+            "id": "aa927734601288237463aa",
+            "size": 123456,
+            "replica": 2,
+            "mount": {
+                "glusterfs": "192.168.1.103:vol_aa927734601288237463aa"
+            },
+            "bricks": [
+                {
+                    "id": "bbaaaad2e40df882180479024ac4c24c8",
+                    "path": "/gluster/brick_bbaaaad2e40df882180479024ac4c24c8/brick",
+                    "size": 0,
+                    "node": "bb2761012093474071983852",
+                    "device": "dd2137326add231578ffa7234"
+                },
+                {
+                    "id": "234bbbd2e40df882180479024ac4c24c8",
+                    "path": "/gluster/brick_234bbbd2e40df882180479024ac4c24c8/brick",
+                    "size": 0,
+                    "node": "662c510140c20e808002f2b074bc0c50",
+                    "device": "652a9bd2e40df882180479024ac4c24c8"
+                }
+            ]
+        },
+        {
+            "name": "vol_70927734601288237463aa",
+            "id": "70927734601288237463aa",
+            "size": 123456,
+            "replica": 2,
+            "mount": {
+                "glusterfs": "192.168.1.103:vol_70927734601288237463aa"
+            },
+            "bricks": [
+                {
+                    "id": "aaaaaad2e40df882180479024ac4c24c8",
+                    "path": "/gluster/brick_aaaaaad2e40df882180479024ac4c24c8/brick",
+                    "size": 0,
+                    "node": "892761012093474071983852",
+                    "device": "ff2137326add231578ffa7234"
+                },
+                {
+                    "id": "bbbbbbd2e40df882180479024ac4c24c8",
+                    "path": "/gluster/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
+                    "size": 0,
+                    "node": "714c510140c20e808002f2b074bc0c50",
+                    "device": "49a9bd2e40df882180479024ac4c24c8"
+                }
+            ]
+        }
+    ]
+}
+```
