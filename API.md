@@ -14,6 +14,7 @@
         * [List nodes](#list_nodes)
     * [Devices](#devices)
         * [Add devices](#add_devices)
+        * [Device Information](#device_info)
     * [Volumes](#volumes)
         * [Volume Create](#volume_create)
         * [Volume Delete](#volume_delete)
@@ -195,26 +196,38 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
         * total: _uint64_, Total storage size of node in KB
         * free: _uint64_, Amount of storage available in KB
         * used: _uint64_, Amount of storage allocated in KB
-    * devices: _array strings_, UUIDs of devices in node
+    * devices: _array devices info_, See [Device Information](#device_info)
 
 ```
-    {
-        "name": "192.168.1.103",
-        "zone": 1,
-        "id": "88ddb76ad403dfcdf80731165b300d1ca",
-        "cluster: "67e267ea403dfcdf80731165b300d1ca",
-        "storage":
+{
+    "name": "192.168.1.103",
+    "zone": 1,
+    "id": "88ddb76ad403dfcdf80731165b300d1ca",
+    "cluster": "67e267ea403dfcdf80731165b300d1ca",
+    "storage": {
+        "total": 2000000,
+        "free": 2000000,
+        "used": 0
+    },
+    "devices": [
         {
-            "total": 100000,
-            "free": 100000,
-            "used": 0
+            "name": "/dev/sdc",
+            "weight": 100,
+            "total": 1000000,
+            "free": 1000000,
+            "used": 0,
+            "id": "385fd26b40bfe81d806964ecae919501"
         },
-        "devices":
-        [
-            "385fd26b40bfe81d806964ecae919501",
-            "49a9bd2e40df882180479024ac4c24c8"
-        ]
-    }
+        {
+            "name": "/dev/sdh",
+            "weight": 100,
+            "total": 1000000,
+            "free": 1000000,
+            "used": 0,
+            "id": "49a9bd2e40df882180479024ac4c24c8"
+        }
+    ]
+}
 ```
 
 <a name="delete_node" />
@@ -302,18 +315,25 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     }
 ```
 
+<a name="devices" />
+### Devices
+The `devices` endpoint allows management of raw devices in the cluster.
+
 <a name="add_devices" />
-#### Add Devices To Node
-* **Method:** _GET_  
-* **Endpoint**:`/nodes/{id}/devices`
+#### Add Devices
+* **Method:** _POST_  
+* **Endpoint**:`/devices`
 * **Response HTTP Status Code**: 201
 * JSON Request:
+    * node: _string_, UUID of node which the devices belong to.
     * devices: _string_, Array of devices
         * name: _string_, Device name
-        * weight: _int_, Device weight.  The relative weight of the device in comparison to other devices.
+        * weight: _int_, Device weight.  The relative weight of the device in comparison to other devices.  See [Ring](http://docs.openstack.org/developer/swift/overview_ring.html#list-of-devices).
     * Example:
+
 ```
 {
+    "node" : "714c510140c20e808002f2b074bc0c50",
     "devices": [
         {
             "name": "/dev/sdb",
@@ -326,6 +346,9 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     ]
 }
 ```
+
+<a name="device_info" />
+#### Device Information
 
 <a name="volumes" />
 ## Volumes
