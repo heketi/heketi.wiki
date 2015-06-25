@@ -11,7 +11,8 @@
         * [Add node](#add_node)
         * [Delete node](#delete_node)
         * [List nodes](#list_nodes)
-        * [Add devices to node](#add_devices)
+    * [Devices](#devices)
+        * [Add devices](#add_devices)
     * [Volumes](#volumes)
         * [Volume Create](#volume_create)
         * [Volume Delete](#volume_delete)
@@ -40,7 +41,7 @@ Before servicing any requests, Heketi must first learn the cluster topologies.  
 
 <a name="clusters" />
 ### Clusters
-Heketi is able to manage multiple GlusterFS clusters, each composed of a set of storage nodes.  The _Clusters_ API allows callers to create, delete, and list clusters managed by Heketi.
+Heketi is able to manage multiple GlusterFS clusters, each composed of a set of storage nodes.  Once a cluster has been created, nodes can then be added to it for Heketi to manage.
 
 <a name="create_cluster" />
 #### Create Cluster
@@ -140,14 +141,14 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * JSON Request:
     * name: _string_, IP address of node
     * zone: _int_, failure domain.
-    * cluster: _int_, storage cluster to whom this node should be part of.  If omitted, it will be added to cluster `1`.
+    * cluster: _string_, _optional_, UUID of cluster to whom this node should be part of.  If omitted, and as long as there is only one registered cluster, it will be automatically be added.
     * Example:
 
 ```
 {
     "name": "192.168.10.100",
     "zone": 1,
-    "cluster": 1
+    "cluster": "67e267ea403dfcdf80731165b300d1ca"
 }
 ```
 
@@ -155,6 +156,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     * name: _string_, IP address of node
     * zone: _int_, Failure Domain
     * id: _string_, UUID for node
+    * cluster: _string_, UUID of cluster
     * stroge: _map_
         * total: _uint64_, Total storage size of node in KB
         * free: _uint64_, Amount of storage available in KB
@@ -166,7 +168,8 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     {
         "name": "192.168.1.103",
         "zone": 1,
-        "id": "67e267ea403dfcdf80731165b300d1ca",
+        "id": "88ddb76ad403dfcdf80731165b300d1ca",
+        "cluster: "67e267ea403dfcdf80731165b300d1ca",
         "storage":
         {
             "total": 0,
