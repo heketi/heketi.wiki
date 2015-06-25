@@ -3,18 +3,18 @@
 * [Authentication](#authentication)
 * [API](#api)
     * [Clusters](#clusters)
-        * [Create Cluster](#create_cluster)
+        * [Create Cluster](#cluster_create)
         * [Cluster Information](#cluster_info)
-        * [List Clusters](#list_clusters)
-        * [Delete Cluster](#delete_cluster)
+        * [List Clusters](#cluster_list)
+        * [Delete Cluster](#cluster_delete)
     * [Nodes](#nodes)
-        * [Add node](#add_node)
+        * [Add node](#node_add)
         * [Node Information](#node_info)
-        * [Delete node](#delete_node)
-        * [List nodes](#list_nodes)
+        * [Delete node](#node_delete)
     * [Devices](#devices)
-        * [Add devices](#add_devices)
+        * [Add devices](#devices_add)
         * [Device Information](#device_info)
+        * [Delete device](#device_delete)
     * [Volumes](#volumes)
         * [Volume Create](#volume_create)
         * [Volume Delete](#volume_delete)
@@ -45,7 +45,7 @@ Before servicing any requests, Heketi must first learn the cluster topologies.  
 ## Clusters
 Heketi is able to manage multiple GlusterFS clusters, each composed of a set of storage nodes.  Once a cluster has been created, nodes can then be added to it for Heketi to manage.  A GlusterFS cluster is a set of nodes participating as a trusted storage pool.  Volumes do not cross cluster boundaries.
 
-<a name="create_cluster" />
+<a name="cluster_create" />
 ### Create Cluster
 * **Method:** _POST_  
 * **Endpoint**:`/clusters`
@@ -88,7 +88,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     }
 ```
 
-<a name="list_clusters" />
+<a name="cluster_list" />
 ### Lists Clusters
 * **Method:** _GET_  
 * **Endpoint**:`/clusters`
@@ -121,7 +121,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 }
 ```
 
-<a name="delete_cluster" />
+<a name="cluster_delete" />
 ### Delete Cluster
 * **Method:** _DELETE_  
 * **Endpoint**:`/clusters/{id}`
@@ -134,7 +134,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 ## Nodes
 The _node_ RESTful endpoint is used to register a storage system for Heketi to manage.  Devices in this node can then be registered.
 
-<a name="add_node" />
+<a name="node_add" />
 ### Add Node
 * **Method:** _POST_  
 * **Endpoint**:`/nodes`
@@ -230,96 +230,18 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 }
 ```
 
-<a name="delete_node" />
+<a name="node_delete" />
 ### Delete Node
 * **Method:** _DELETE_  
 * **Endpoint**:`/nodes/{id}`
 * **Response HTTP Status Code**: 200
 * **Response HTTP Status Code**: 409, Node contains devices
 
-<a name="list_nodes" />
-### PLANNING ON REMOVING SINCE IT IS AVAILABLE THROUGH CLUSTER ENDPOINT: List Nodes
-* **Method:** _GET_  
-* **Endpoint**:`/nodes`
-* **Response HTTP Status Code**: 200
-
-* JSON Response
-    * nodes: _array_, An entry for each
-        * name: _string_, IP address of node
-        * zone: _int_, Failure Domain
-        * id: _string_, UUID for node
-        * stroge: _map_
-            * total: _uint64_, Total storage size of node in KB
-            * free: _uint64_, Amount of storage available in KB
-            * used: _uint64_, Amount of storage allocated in KB
-        * devices: _map_
-             * id: _string_, Device UUID
-                 * name: _string_, Device name
-                 * weight: _int_, Device weight
-                 * id: _string_, Device UUID
-                 * total: _uint64_, Total storage size of node in KB
-                 * free: _uint64_, Amount of storage available in KB
-                 * used: _uint64_, Amount of storage allocated in KB
-    
-```
-    {
-        "nodes":
-        [
-            {
-                "name": "192.168.1.103",
-                "zone": 1,
-                "id": "714c510140c20e808002f2b074bc0c50",
-                "storage":
-                {
-                    "total": 2000000,
-                    "free": 2000000,
-                    "used": 0
-                },
-                "devices":
-                {
-                    "385fd26b40bfe81d806964ecae919501":
-                    {
-                        "name": "/dev/sdc",
-                        "weight": 100,
-                        "total": 1000000,
-                        "free": 1000000,
-                        "used": 0,
-                        "id": "385fd26b40bfe81d806964ecae919501"
-                    },
-                    "49a9bd2e40df882180479024ac4c24c8":
-                    {
-                        "name": "/dev/sdh",
-                        "weight": 100,
-                        "total": 1000000,
-                        "free": 1000000,
-                        "used": 0,
-                        "id": "49a9bd2e40df882180479024ac4c24c8"
-                    }
-                }
-            },
-            {
-                "name": "192.168.1.102",
-                "zone": 2,
-                "id": "53367af240ababea8097f447574ea9ad",
-                "storage":
-                {
-                    "total": 0,
-                    "free": 0,
-                    "used": 0
-                },
-                "devices":
-                {
-                }
-            }
-        ]
-    }
-```
-
 <a name="devices" />
 ## Devices
 The `devices` endpoint allows management of raw devices in the cluster.
 
-<a name="add_devices" />
+<a name="devices_add" />
 ### Add Devices
 * **Method:** _POST_  
 * **Endpoint**:`/devices`
@@ -349,6 +271,13 @@ The `devices` endpoint allows management of raw devices in the cluster.
 
 <a name="device_info" />
 ### Device Information
+
+<a name="device_delete" />
+### Device delete
+* **Method:** _DELETE_  
+* **Endpoint**:`/devices/{id}`
+* **Response HTTP Status Code**: 200
+* **Response HTTP Status Code**: 409, Device contains bricks
 
 <a name="volumes" />
 ## Volumes
