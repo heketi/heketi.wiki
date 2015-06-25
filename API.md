@@ -86,6 +86,40 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     }
 ```
 
+<a name="list_clusters" />
+#### Lists Clusters
+* **Method:** _GET_  
+* **Endpoint**:`/clusters`
+* **Content-Type**: `application/json`
+* **Response HTTP Status Code**: 200
+* JSON Request: **None**
+* JSON Response:
+    * clusters: _array of cluster information_, See [Cluster Information](#cluster_info)
+
+```
+{
+    "clusters": [
+        {
+            "name": "67e267ea403dfcdf80731165b300d1ca",
+            "id": "67e267ea403dfcdf80731165b300d1ca",
+            "nodes": [
+                "78696abbba372659effa",
+                "799029acaa867a66934"
+            ]
+        },
+        {
+            "name": "ff6667ea403dfcdf80731165b300d1ca",
+            "id": "ff6667ea403dfcdf80731165b300d1ca",
+            "nodes": [
+                "9783abbba372659effa",
+                "aabe29acaa867a66934",
+                "239829aaabb978ef98e"
+            ]
+        }
+    ]
+}
+```
+
 <a name="nodes" />
 ### Nodes
 The _node_ RESTful endpoint is used to register a storage system for Heketi to manage.  Devices in this node can then be registered.
