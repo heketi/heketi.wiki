@@ -245,6 +245,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
 ### Add Devices
 * **Method:** _POST_  
 * **Endpoint**:`/devices`
+* **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 201
 * JSON Request:
     * node: _string_, UUID of node which the devices belong to.
@@ -271,6 +272,12 @@ The `devices` endpoint allows management of raw devices in the cluster.
 
 <a name="device_info" />
 ### Device Information
+* **Method:** _GET_
+* **Endpoint**:`/devices/{id}`
+* **Response HTTP Status Code**: 200
+* JSON Request: **None**
+* JSON Response:
+
 
 <a name="device_delete" />
 ### Device delete
