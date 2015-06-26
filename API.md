@@ -20,6 +20,7 @@
     * [Volumes](#volumes)
         * [Create a Volume](#volume_create)
         * [Volume Information](#volume_info)
+        * [Expand a Volume](#volume_expand)
         * [Volume Delete](#volume_delete)
         * [Volumes List](#volume_list)
 
@@ -444,6 +445,67 @@ These APIs inform Heketi to create a network file system of a certain size avail
         {
             "id": "bbbbbbd2e40df882180479024ac4c24c8",
             "path": "/gluster/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
+            "size": 0,
+            "node": "714c510140c20e808002f2b074bc0c50",
+            "device": "49a9bd2e40df882180479024ac4c24c8"
+        }
+    ]
+}
+```
+
+<a name="volume_expand" />
+### Expand a Volume
+* **Method:** _POST_  
+* **Endpoint**:`/volumes/{id}/expand`
+* **Content-Type**: `application/json`
+* **Response HTTP Status Code**: 200
+* **JSON Request**:
+    * expand_size: _uint64_, Amount of storage to add to the existing volume in KB
+
+```
+{ "expand_size" : 1000000 }
+```
+
+* **JSON Response**:
+    * New size will be reflected in the volume information.
+    * See [Volume Information](#volume_info)
+    * Example:
+
+```
+{
+    "name": "vol_70927734601288237463aa",
+    "id": "70927734601288237463aa",
+    "cluster" : "67e267ea403dfcdf80731165b300d1ca",
+    "size": 12345678,
+    "replica": 2,
+    "mount": {
+        "glusterfs": "192.168.1.103:vol_70927734601288237463aa"
+    },
+    "bricks": [
+        {
+            "id": "aaaaaad2e40df882180479024ac4c24c8",
+            "path": "/gluster/brick_aaaaaad2e40df882180479024ac4c24c8/brick",
+            "size": 0,
+            "node": "892761012093474071983852",
+            "device": "ff2137326add231578ffa7234"
+        },
+        {
+            "id": "ccbbbbd2e40df882180479024ac4c24c8",
+            "path": "/gluster/brick_ccbbbbd2e40df882180479024ac4c24c8/brick",
+            "size": 0,
+            "node": "714c510140c20e808002f2b074bc0c50",
+            "device": "49a9bd2e40df882180479024ac4c24c8"
+        },
+        {
+            "id": "ccaaaad2e40df882180479024ac4c24c8",
+            "path": "/gluster/brick_ccaaaad2e40df882180479024ac4c24c8/brick",
+            "size": 0,
+            "node": "892761012093474071983852",
+            "device": "ff2137326add231578ffa7234"
+        },
+        {
+            "id": "ffbbbbd2e40df882180479024ac4c24c8",
+            "path": "/gluster/brick_ffbbbbd2e40df882180479024ac4c24c8/brick",
             "size": 0,
             "node": "714c510140c20e808002f2b074bc0c50",
             "device": "49a9bd2e40df882180479024ac4c24c8"
