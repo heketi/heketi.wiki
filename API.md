@@ -159,7 +159,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Endpoint**:`/nodes`
 * **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
-* **Temporary Resource Response**: 303, `Location` header will contain `/nodes/{id}`. See [Node Info](#node_info) for JSON response.
+* **Temporary Resource Response HTTP Status Code**: 303, `Location` header will contain `/nodes/{id}`. See [Node Info](#node_info) for JSON response.
 * **JSON Request**:
     * name: _string_, _optional_, Name of node. If omitted, the UUID will be used as the name of the node.
     * zone: _int_, failure domain.
@@ -247,7 +247,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Endpoint**:`/nodes/{id}`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
 * **Response HTTP Status Code**: 409, Node contains devices
-* **Temporary Resource Response**: 204
+* **Temporary Resource Response HTTP Status Code**: 204
 
 <a name="devices" />
 ## Devices
@@ -259,7 +259,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
 * **Endpoint**:`/devices`
 * **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
-* **Temporary Resource Response**: 204
+* **Temporary Resource Response HTTP Status Code**: 204
 * **JSON Request**:
     * node: _string_, UUID of node which the devices belong to.
     * devices: _string_, Array of devices
@@ -335,7 +335,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
 * **Endpoint**:`/devices/{id}`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
 * **Response HTTP Status Code**: 409, Device contains bricks
-* **Temporary Resource Response**: 204
+* **Temporary Resource Response HTTP Status Code**: 204
 
 <a name="volumes" />
 ## Volumes
@@ -347,7 +347,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
 * **Endpoint**:`/volumes`
 * **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
-* **Temporary Resource Response**: 303, `Location` header will contain `/volumes/{id}`. See [Volume Info](#volume_info) for JSON response.
+* **Temporary Resource Response HTTP Status Code**: 303, `Location` header will contain `/volumes/{id}`. See [Volume Info](#volume_info) for JSON response.
 * **JSON Request**:
     * size: _uint64_, Size of volume requested in KB
     * name: _string_, _optional_, Name of volume.  If not provided, the name of the volume will be `vol_{id}`, for example `vol_728faa5522838746abce2980`
@@ -412,7 +412,7 @@ New volume size will be reflected in the volume information.
 * **Endpoint**:`/volumes/{id}/expand`
 * **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
-* **Temporary Resource Response**: 303, `Location` header will contain `/volumes/{id}`. See [Volume Info](#volume_info) for JSON response.
+* **Temporary Resource Response HTTP Status Code**: 303, `Location` header will contain `/volumes/{id}`. See [Volume Info](#volume_info) for JSON response.
 * **JSON Request**:
     * expand_size: _uint64_, Amount of storage to add to the existing volume in KB
 
@@ -426,7 +426,7 @@ When a volume is deleted, Heketi will first stop, then destroy the volume.  Once
 * **Method:** _DELETE_  
 * **Endpoint**:`/volumes/{id}`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
-* **Temporary Resource Response**: 204
+* **Temporary Resource Response HTTP Status Code**: 204
 
 <a name="volume_list" />
 ### Volume List
