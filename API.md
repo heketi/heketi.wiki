@@ -381,6 +381,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
 {
     "name": "vol_70927734601288237463aa",
     "id": "70927734601288237463aa",
+    "cluster" : "67e267ea403dfcdf80731165b300d1ca",
     "size": 123456,
     "replica": 2,
     "mount": {
@@ -415,6 +416,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * name: _string_, Name of volume
     * size: _uint64_, Size of volume in KB
     * id: _string_, Volume UUID
+    * cluster: _string_, UUID of cluster which contains this volume
     * replica: _int_, Replica count
     * mounts: _map_, Information used to mount or gain access to the network volume file system
         * glusterfs: _string_, Mount point used for native GlusterFS FUSE mount
@@ -425,6 +427,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
 {
     "name": "vol_70927734601288237463aa",
     "id": "70927734601288237463aa",
+    "cluster" : "67e267ea403dfcdf80731165b300d1ca",
     "size": 123456,
     "replica": 2,
     "mount": {
@@ -472,6 +475,7 @@ When a volume is deleted, Heketi will first stop, then destroy the volume.  Once
         {
             "name": "vol_aa927734601288237463aa",
             "id": "aa927734601288237463aa",
+            "cluster" : "67e267ea403dfcdf80731165b300d1ca",
             "size": 123456,
             "replica": 2,
             "mount": {
@@ -497,6 +501,7 @@ When a volume is deleted, Heketi will first stop, then destroy the volume.  Once
         {
             "name": "vol_70927734601288237463aa",
             "id": "70927734601288237463aa",
+            "cluster" : "67e267ea403dfcdf80731165b300d1ca",
             "size": 123456,
             "replica": 2,
             "mount": {
