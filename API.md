@@ -148,15 +148,20 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 201
 * **JSON Request**:
-    * name: _string_, IP address of node
+    * name: _string_, _optional_, Name of node. If omitted, the UUID will be used as the name of the node.
     * zone: _int_, failure domain.
+    * ips: _array of strings_, List of node IP addresses.  Heketi needs to be able to SSH to the host on any of the supplied IP addresses.
     * cluster: _string_, UUID of cluster to whom this node should be part of.
     * Example:
 
 ```
 {
-    "name": "192.168.10.100",
+    "name": "somenode",
     "zone": 1,
+    "ips": [
+        "192.168.10.100",
+        "192.168.11.100"
+    ],
     "cluster": "67e267ea403dfcdf80731165b300d1ca"
 }
 ```
@@ -174,19 +179,22 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     * Example:
 
 ```
-    {
-        "name": "192.168.1.103",
-        "zone": 1,
-        "id": "88ddb76ad403dfcdf80731165b300d1ca",
-        "cluster: "67e267ea403dfcdf80731165b300d1ca",
-        "storage":
-        {
-            "total": 0,
-            "free": 0,
-            "used": 0
-        },
-        "devices": []
-    }
+{
+    "name": "somenode",
+    "zone": 1,
+    "id": "88ddb76ad403dfcdf80731165b300d1ca",
+    "cluster": "67e267ea403dfcdf80731165b300d1ca",
+    "ips": [
+        "192.168.10.100",
+        "192.168.11.100"
+    ],
+    "storage": {
+        "total": 0,
+        "free": 0,
+        "used": 0
+    },
+    "devices": []
+}
 ```
 
 <a name="node_info" />
