@@ -245,8 +245,9 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 ### Delete Node
 * **Method:** _DELETE_  
 * **Endpoint**:`/nodes/{id}`
-* **Response HTTP Status Code**: 200
+* **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
 * **Response HTTP Status Code**: 409, Node contains devices
+* **Temporary Resource Response**: 204
 
 <a name="devices" />
 ## Devices
@@ -257,7 +258,8 @@ The `devices` endpoint allows management of raw devices in the cluster.
 * **Method:** _POST_  
 * **Endpoint**:`/devices`
 * **Content-Type**: `application/json`
-* **Response HTTP Status Code**: 201
+* **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
+* **Temporary Resource Response**: 204
 * **JSON Request**:
     * node: _string_, UUID of node which the devices belong to.
     * devices: _string_, Array of devices
@@ -331,8 +333,9 @@ The `devices` endpoint allows management of raw devices in the cluster.
 ### Device Delete
 * **Method:** _DELETE_  
 * **Endpoint**:`/devices/{id}`
-* **Response HTTP Status Code**: 200
+* **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
 * **Response HTTP Status Code**: 409, Device contains bricks
+* **Temporary Resource Response**: 204
 
 <a name="volumes" />
 ## Volumes
@@ -343,7 +346,8 @@ These APIs inform Heketi to create a network file system of a certain size avail
 * **Method:** _POST_  
 * **Endpoint**:`/volumes`
 * **Content-Type**: `application/json`
-* **Response HTTP Status Code**: 201
+* **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
+* **Temporary Resource Response**: 303, `Location` header will contain `/volumes/{id}`. See [Volume Info](#volume_info) for JSON response.
 * **JSON Request**:
     * size: _uint64_, Size of volume requested in KB
     * name: _string_, _optional_, Name of volume.  If not provided, the name of the volume will be `vol_{id}`, for example `vol_728faa5522838746abce2980`
@@ -353,39 +357,6 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * Example:
 ```
 { "size" : 10000000 }
-```
-
-* **JSON Response**:
-    * See [Volume Information](#volume_info)
-    * Example:
-
-```
-{
-    "name": "vol_70927734601288237463aa",
-    "id": "70927734601288237463aa",
-    "cluster" : "67e267ea403dfcdf80731165b300d1ca",
-    "size": 123456,
-    "replica": 2,
-    "mount": {
-        "glusterfs": "192.168.1.103:vol_70927734601288237463aa"
-    },
-    "bricks": [
-        {
-            "id": "aaaaaad2e40df882180479024ac4c24c8",
-            "path": "/gluster/brick_aaaaaad2e40df882180479024ac4c24c8/brick",
-            "size": 0,
-            "node": "892761012093474071983852",
-            "device": "ff2137326add231578ffa7234"
-        },
-        {
-            "id": "bbbbbbd2e40df882180479024ac4c24c8",
-            "path": "/gluster/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
-            "size": 0,
-            "node": "714c510140c20e808002f2b074bc0c50",
-            "device": "49a9bd2e40df882180479024ac4c24c8"
-        }
-    ]
-}
 ```
 
 <a name="volume_info" />
@@ -436,10 +407,12 @@ These APIs inform Heketi to create a network file system of a certain size avail
 
 <a name="volume_expand" />
 ### Expand a Volume
+New volume size will be reflected in the volume information.
 * **Method:** _POST_  
 * **Endpoint**:`/volumes/{id}/expand`
 * **Content-Type**: `application/json`
-* **Response HTTP Status Code**: 200
+* **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
+* **Temporary Resource Response**: 303, `Location` header will contain `/volumes/{id}`. See [Volume Info](#volume_info) for JSON response.
 * **JSON Request**:
     * expand_size: _uint64_, Amount of storage to add to the existing volume in KB
 
@@ -447,61 +420,13 @@ These APIs inform Heketi to create a network file system of a certain size avail
 { "expand_size" : 1000000 }
 ```
 
-* **JSON Response**:
-    * New size will be reflected in the volume information.
-    * See [Volume Information](#volume_info)
-    * Example:
-
-```
-{
-    "name": "vol_70927734601288237463aa",
-    "id": "70927734601288237463aa",
-    "cluster" : "67e267ea403dfcdf80731165b300d1ca",
-    "size": 12345678,
-    "replica": 2,
-    "mount": {
-        "glusterfs": "192.168.1.103:vol_70927734601288237463aa"
-    },
-    "bricks": [
-        {
-            "id": "aaaaaad2e40df882180479024ac4c24c8",
-            "path": "/gluster/brick_aaaaaad2e40df882180479024ac4c24c8/brick",
-            "size": 0,
-            "node": "892761012093474071983852",
-            "device": "ff2137326add231578ffa7234"
-        },
-        {
-            "id": "ccbbbbd2e40df882180479024ac4c24c8",
-            "path": "/gluster/brick_ccbbbbd2e40df882180479024ac4c24c8/brick",
-            "size": 0,
-            "node": "714c510140c20e808002f2b074bc0c50",
-            "device": "49a9bd2e40df882180479024ac4c24c8"
-        },
-        {
-            "id": "ccaaaad2e40df882180479024ac4c24c8",
-            "path": "/gluster/brick_ccaaaad2e40df882180479024ac4c24c8/brick",
-            "size": 0,
-            "node": "892761012093474071983852",
-            "device": "ff2137326add231578ffa7234"
-        },
-        {
-            "id": "ffbbbbd2e40df882180479024ac4c24c8",
-            "path": "/gluster/brick_ffbbbbd2e40df882180479024ac4c24c8/brick",
-            "size": 0,
-            "node": "714c510140c20e808002f2b074bc0c50",
-            "device": "49a9bd2e40df882180479024ac4c24c8"
-        }
-    ]
-}
-```
-
 <a name="volume_delete" />
 ### Volume Delete
 When a volume is deleted, Heketi will first stop, then destroy the volume.  Once destroyed, it will remove the allocated bricks and free the allocated space.
 * **Method:** _DELETE_  
 * **Endpoint**:`/volumes/{id}`
-* **Response HTTP Status Code**: 200
-
+* **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
+* **Temporary Resource Response**: 204
 
 <a name="volume_list" />
 ### Volume List
