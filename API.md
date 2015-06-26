@@ -3,6 +3,7 @@
 # Contents
 * [Overview](#overview)
 * [Authentication](#authentication)
+* [Asynchronous Operations](#async)
 * [API](#api)
     * [Clusters](#clusters)
         * [Create Cluster](#cluster_create)
@@ -31,6 +32,16 @@ Heketi is provides a RESTful management interface which can be used to manage th
 <a name="authentication" />
 # Authentication
 The plan is to use Basic HTTP authentication over HTTPS, but it could change.  This is TBD.
+
+<a name="async" />
+# Asynchronous Operations
+Some operations may take a long time to process.  For these operations, Heketi will return [202 Accepted](http://httpstatus.es/202) with a temporary resource set inside the `Location` header.  A client can then issue a _GET_ on this temporary resource and receive the following:
+
+* **HTTP Status 200**: Request is still in progress. _We may decide to add some JSON ETA data here in future releases_.
+* **HTTP Status 4xx/5xx**: Request completed and has failed.  Body will be filled in with error information.
+* **HTTP Status [303 See Other](http://httpstatus.es/303)**: Request has been completed successfully and the response resource with the information requested is set inside the `Location` header.
+* **HTTP Status [204 Done](http://httpstatus.es/204)**: Request has been completed successfully and there is no data to return.
+
 
 <a name="api" />
 # API
