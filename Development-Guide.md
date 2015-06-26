@@ -1,6 +1,8 @@
-Heketi is written in Go and if you are new to go, it is *highly* encouraged you take [A Tour of Go](http://tour.golang.org/welcome/1).
+Heketi is written in Go and if you are new to the language, it is *highly* encouraged you take [A Tour of Go](http://tour.golang.org/welcome/1).
 
-### Setup
+## Getting The Source
+
+### Workspace Setup
 
 1. Fork the heketi Github project
 1. Download latest Go to your system
