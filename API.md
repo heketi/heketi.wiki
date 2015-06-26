@@ -39,8 +39,8 @@ Some operations may take a long time to process.  For these operations, Heketi w
 
 * **HTTP Status 200**: Request is still in progress. _We may decide to add some JSON ETA data here in future releases_.
 * **HTTP Status 4xx/5xx**: Request completed and has failed.  Body will be filled in with error information.
-* **HTTP Status [303 See Other](http://httpstatus.es/303)**: Request has been completed successfully and the response resource with the information requested is set inside the `Location` header.
-* **HTTP Status [204 Done](http://httpstatus.es/204)**: Request has been completed successfully and there is no data to return.
+* **HTTP Status [303 See Other](http://httpstatus.es/303)**: Request has been completed successfully. The information requested can be retrieved by issuing a _GET_ on the resource set inside the `Location` header.
+* **HTTP Status [204 Done](http://httpstatus.es/204)**: Request has been completed successfully. There is no data to return.
 
 
 <a name="api" />
@@ -158,7 +158,8 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Method:** _POST_  
 * **Endpoint**:`/nodes`
 * **Content-Type**: `application/json`
-* **Response HTTP Status Code**: 201
+* **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
+* **Temporary Resource Response**: 303, `Location` header will contain `/nodes/{id}`. See [Node Info](#node_info) for JSON response.
 * **JSON Request**:
     * name: _string_, _optional_, Name of node. If omitted, the UUID will be used as the name of the node.
     * zone: _int_, failure domain.
@@ -175,37 +176,6 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
         "192.168.11.100"
     ],
     "cluster": "67e267ea403dfcdf80731165b300d1ca"
-}
-```
-
-* **JSON Response**:
-    * name: _string_, IP address of node
-    * zone: _int_, Failure Domain
-    * id: _string_, UUID for node
-    * cluster: _string_, UUID of cluster
-    * storage: _map_
-        * total: _uint64_, Total storage size of node in KB
-        * free: _uint64_, Amount of storage available in KB
-        * used: _uint64_, Amount of storage allocated in KB
-    * devices: _array of maps_, On registration, this list will be empty.
-    * Example:
-
-```
-{
-    "name": "somenode",
-    "zone": 1,
-    "id": "88ddb76ad403dfcdf80731165b300d1ca",
-    "cluster": "67e267ea403dfcdf80731165b300d1ca",
-    "ips": [
-        "192.168.10.100",
-        "192.168.11.100"
-    ],
-    "storage": {
-        "total": 0,
-        "free": 0,
-        "used": 0
-    },
-    "devices": []
 }
 ```
 
