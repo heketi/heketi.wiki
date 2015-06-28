@@ -31,7 +31,12 @@ Heketi is provides a RESTful management interface which can be used to manage th
 
 <a name="authentication" />
 # Authentication
-The plan is to use Basic HTTP authentication over HTTPS, but it could change.  This is TBD.
+Heketi uses the JSON Web Token (JWT) standard as proposed to the [IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-25).  It is still TBD which sections of the _Claims_ to use, but most likely it will be _iss_, _iat_, _exp_, and a probably custom one called _qsh_ (following the example on [Atlassian](https://developer.atlassian.com/static/connect/docs/latest/concepts/understanding-jwt.html)].
+
+## Clients
+There are many clients available for most languages as highlighted on [jwt.io](http://jwt.io).  These clients will allow you to create a token and pass it to Heketi in the `Authetication: bearer {token}` header.  Here is an example:
+
+`Authentication: bearer eyJhb[...omitted for brevity...]HgQ`
 
 <a name="async" />
 # Asynchronous Operations
