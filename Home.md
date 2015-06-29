@@ -4,3 +4,8 @@ Heketi provides a RESTful management interface which can be used to manage the l
 
 # Demo
 Please visit [Vagrant-Heketi](https://github.com/heketi/vagrant-heketi) for demo information
+
+# Heketi Sources
+![under_construction](https://upload.wikimedia.org/wikipedia/commons/f/f5/CanaleteConstru%C3%A7%C3%A3o.png)
+
+The sources for the prototype version of Heketi used in the demo are under the [prototype](https://github.com/heketi/heketi/tree/prototype) branch.  The version of Heketi to for regular use is under heavy construction in the _master_ branch.
