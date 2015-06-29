@@ -34,7 +34,7 @@ Heketi provides a RESTful management interface which can be used to manage the l
 Heketi uses a stateless authentication model based on the JSON Web Token (JWT) standard as proposed to the [IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-25).  As specified by the specification, a JWT token has a set of _claims_ which can be added to a token to determine its correctness.  Heketi requires the use of the standard claims [_iat_](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html#rfc.section.4.1.6) and [_exp_](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html#rfc.section.4.1.4), and a custom one called _qsh_ (following the model as described on [Atlassian](https://developer.atlassian.com/static/connect/docs/latest/concepts/understanding-jwt.html)).  Heketi supports token signatures encrypted using the HMAC SHA-256 algorithm which is specified by the specification as `HS256`.
 
 ## Clients
-There are JWT libraries available for most languages as highlighted on [jwt.io](http://jwt.io).  The client libraries will allow you to create a token and store it in the `Authetication: bearer {token}` header on every REST call to Heketi.  Here is an example of the header:
+There are JWT libraries available for most languages as highlighted on [jwt.io](http://jwt.io).  For each REST call, the client libraries allow you to create a new token and store it in the `Authetication: bearer {token}` header.  Here is an example of the header:
 
 `Authentication: bearer eyJhb[...omitted for brevity...]HgQ`
 
