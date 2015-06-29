@@ -31,12 +31,40 @@ Heketi is provides a RESTful management interface which can be used to manage th
 
 <a name="authentication" />
 # Authentication
-Heketi uses the JSON Web Token (JWT) standard as proposed to the [IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-25).  It is still TBD which sections of the _Claims_ to use, but most likely it will be _iss_, _iat_, _exp_, and a probably custom one called _qsh_ (following the example on [Atlassian](https://developer.atlassian.com/static/connect/docs/latest/concepts/understanding-jwt.html)].
+Heketi uses the JSON Web Token (JWT) standard as proposed to the [IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-25).  It is still TBD which sections of the _Claims_ to use, but most likely it will be _iat_, _exp_, and a probably custom one called _qsh_ (following the example on [Atlassian](https://developer.atlassian.com/static/connect/docs/latest/concepts/understanding-jwt.html)).
 
 ## Clients
 There are many clients available for most languages as highlighted on [jwt.io](http://jwt.io).  These clients will allow you to create a token and pass it to Heketi in the `Authetication: bearer {token}` header.  Here is an example:
 
 `Authentication: bearer eyJhb[...omitted for brevity...]HgQ`
+
+## Python Client Example
+
+```python
+import jwt
+import datetime
+import hashlib
+
+method = 'GET'
+uri = '/volumes'
+secret = 'My secret'
+
+claims = {}
+claims['iat'] = datetime.datetime.utcnow()  # Issued at time
+claims['exp'] = datetime.datetime.utcnow() + datetime.timedelta(minutes=10)  # Expiration time
+claims['qsh'] = hashlib.sha256(method + '&' + uri).hexdigest() # URI tampering protection
+
+print jwt.encode(claims, secret, algorithm='HS256')
+```
+
+Example output:
+
+```
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE0MzU1NDIxMDIsInFzaCI6ImMxNjJhY2M5MDI0MjcyMTIwYmFjZmZmNzcwOWM5MzJjYzI1MjMzN2QwYTMwZmExNWIwMjUwMTAwNjY2NjJiZWEiLCJleHAiOjE0MzU1NDI3MDJ9._HZXRo04ToXBuy8jVF0pCqWur_JICVCabm21xEtJ3e4
+```
+
+You can decode this token in [jwt.io](http://jwt.io) and change the secret to `My secret`.
+
 
 <a name="async" />
 # Asynchronous Operations
@@ -81,7 +109,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
         * On registration, this list will be empty.
     * Example:
 
-```
+```json
     {
         "name": "67e267ea403dfcdf80731165b300d1ca",
         "id": "67e267ea403dfcdf80731165b300d1ca",
@@ -100,7 +128,8 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     * id: _string_, UUID for node
     * nodes: _array of strings_, UUIDs of each node in the cluster
     * Example:
-```
+
+```json
     {
         "name": "67e267ea403dfcdf80731165b300d1ca",
         "id": "67e267ea403dfcdf80731165b300d1ca",
@@ -121,7 +150,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     * clusters: _array of cluster information_, See [Cluster Information](#cluster_info)
     * Example:
 
-```
+```json
 {
     "clusters": [
         {
@@ -172,7 +201,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     * cluster: _string_, UUID of cluster to whom this node should be part of.
     * Example:
 
-```
+```json
 {
     "name": "somenode",
     "zone": 1,
@@ -202,7 +231,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     * devices: _array maps_, See [Device Information](#device_info)
     * Example:
 
-```
+```json
 {
     "name": "192.168.1.103",
     "zone": 1,
@@ -272,7 +301,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
         * weight: _int_, Device weight.  The relative weight of the device in comparison to other devices.  See [Ring](http://docs.openstack.org/developer/swift/overview_ring.html#list-of-devices).
     * Example:
 
-```
+```json
 {
     "node" : "714c510140c20e808002f2b074bc0c50",
     "devices": [
@@ -307,7 +336,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
         * size: _uint64_, Size of brick in KB
     * Example:
 
-```
+```json
 {
     "name": "/dev/sdh",
     "weight": 100,
@@ -360,7 +389,8 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * snapshot: _bool_, _optional_, Snapshot support requested for this volume.  If omitted, it will default to `true`.
     * cluster: _string_, _optional_, UUID of cluster where the volume should be created.  If omitted, each cluster will be checked until one is found that can satisfy the request.
     * Example:
-```
+
+```json
 { "size" : 10000000 }
 ```
 
@@ -381,7 +411,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * brick: _array of maps_, Bricks used to create volume.
     * Example:
 
-```
+```json
 {
     "name": "vol_70927734601288237463aa",
     "id": "70927734601288237463aa",
@@ -421,7 +451,7 @@ New volume size will be reflected in the volume information.
 * **JSON Request**:
     * expand_size: _uint64_, Amount of storage to add to the existing volume in KB
 
-```
+```json
 { "expand_size" : 1000000 }
 ```
 
@@ -442,7 +472,7 @@ When a volume is deleted, Heketi will first stop, then destroy the volume.  Once
     * volumes: _array of maps_, Volumes.  See [Volume Information](#volume_info)
     * Example:
 
-```
+```json
 {
     "volumes": [
         {
