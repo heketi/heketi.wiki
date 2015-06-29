@@ -31,7 +31,7 @@ Heketi is provides a RESTful management interface which can be used to manage th
 
 <a name="authentication" />
 # Authentication
-Heketi uses the JSON Web Token (JWT) standard as proposed to the [IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-25) using HMAC SHA-256 algorithm which is specified by the specification as `HS256`.  Required _Claims_ to use are _iat_, _exp_, and a custom one called _qsh_ (following the example on [Atlassian](https://developer.atlassian.com/static/connect/docs/latest/concepts/understanding-jwt.html)).
+Heketi uses the JSON Web Token (JWT) standard as proposed to the [IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-25) using HMAC SHA-256 algorithm which is specified by the specification as `HS256`.  As specified by the specification, a JWT token has a set of _claims_ which can be added to a token.  Heketi requires the use of the standard claims [_iat_](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html#rfc.section.4.1.6), [_exp_](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html#rfc.section.4.1.4), and a custom one called _qsh_ (following the model as described on [Atlassian](https://developer.atlassian.com/static/connect/docs/latest/concepts/understanding-jwt.html)).
 
 ## Clients
 There are JWT libraries available for most languages as highlighted on [jwt.io](http://jwt.io).  The client libraries will allow you to create a token and store it in the `Authetication: bearer {token}` header on every REST call to Heketi.  Here is an example of the header:
