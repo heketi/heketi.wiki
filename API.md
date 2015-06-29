@@ -31,14 +31,15 @@ Heketi is provides a RESTful management interface which can be used to manage th
 
 <a name="authentication" />
 # Authentication
-Heketi uses the JSON Web Token (JWT) standard as proposed to the [IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-25).  It is still TBD which sections of the _Claims_ to use, but most likely it will be _iat_, _exp_, and a probably custom one called _qsh_ (following the example on [Atlassian](https://developer.atlassian.com/static/connect/docs/latest/concepts/understanding-jwt.html)).
+Heketi uses the JSON Web Token (JWT) standard as proposed to the [IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-25) using HMAC SHA-256 algorithm which is specified by the specification as `HS256`.  Required _Claims_ to use are _iat_, _exp_, and a custom one called _qsh_ (following the example on [Atlassian](https://developer.atlassian.com/static/connect/docs/latest/concepts/understanding-jwt.html)).
 
 ## Clients
-There are many clients available for most languages as highlighted on [jwt.io](http://jwt.io).  These clients will allow you to create a token and pass it to Heketi in the `Authetication: bearer {token}` header.  Here is an example:
+There are JWT libraries available for most languages as highlighted on [jwt.io](http://jwt.io).  The client libraries will allow you to create a token and store it in the `Authetication: bearer {token}` header on every REST call to Heketi.  Here is an example of the header:
 
 `Authentication: bearer eyJhb[...omitted for brevity...]HgQ`
 
-## Python Client Example
+### Example
+Here is an example of how to create a token using Python:
 
 ```python
 import jwt
@@ -50,9 +51,16 @@ uri = '/volumes'
 secret = 'My secret'
 
 claims = {}
-claims['iat'] = datetime.datetime.utcnow()  # Issued at time
-claims['exp'] = datetime.datetime.utcnow() + datetime.timedelta(minutes=10)  # Expiration time
-claims['qsh'] = hashlib.sha256(method + '&' + uri).hexdigest() # URI tampering protection
+
+# Issued at time
+claims['iat'] = datetime.datetime.utcnow()
+
+# Expiration time
+claims['exp'] = datetime.datetime.utcnow() \
+	+ datetime.timedelta(minutes=10)
+
+# URI tampering protection
+claims['qsh'] = hashlib.sha256(method + '&' + uri).hexdigest()
 
 print jwt.encode(claims, secret, algorithm='HS256')
 ```
@@ -63,7 +71,13 @@ Example output:
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE0MzU1NDIxMDIsInFzaCI6ImMxNjJhY2M5MDI0MjcyMTIwYmFjZmZmNzcwOWM5MzJjYzI1MjMzN2QwYTMwZmExNWIwMjUwMTAwNjY2NjJiZWEiLCJleHAiOjE0MzU1NDI3MDJ9._HZXRo04ToXBuy8jVF0pCqWur_JICVCabm21xEtJ3e4
 ```
 
-You can decode this token in [jwt.io](http://jwt.io) and change the secret to `My secret`.
+Copy this example token and decode it in [jwt.io](http://jwt.io) by pasting it in the token area and changing the secret to `My secret`.
+
+## More Information
+* [JWT Specification](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html)
+* [Python JWT client](https://github.com/jpadilla/pyjwt)
+* [Java JWT client](https://bitbucket.org/b_c/jose4j/wiki/Home)
+* [Debugger and clients at jwt.io](http://jwt.io)
 
 
 <a name="async" />
