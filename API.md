@@ -75,9 +75,12 @@ Copy this example token and decode it in [jwt.io](http://jwt.io) by pasting it i
 
 ## More Information
 * [JWT Specification](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html)
-* [Python JWT client](https://github.com/jpadilla/pyjwt)
-* [Java JWT client](https://bitbucket.org/b_c/jose4j/wiki/Home)
 * [Debugger and clients at jwt.io](http://jwt.io)
+* [Stateless tokens with JWT](http://jonatan.nilsson.is/stateless-tokens-with-jwt/)
+* Clients
+    * [Go JWT client](https://github.com/auth0/go-jwt-middleware)
+    * [Python JWT client](https://github.com/jpadilla/pyjwt)
+    * [Java JWT client](https://bitbucket.org/b_c/jose4j/wiki/Home)
 
 
 <a name="async" />
