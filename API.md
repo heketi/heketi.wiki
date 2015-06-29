@@ -39,7 +39,7 @@ There are JWT libraries available for most languages as highlighted on [jwt.io](
 `Authentication: bearer eyJhb[...omitted for brevity...]HgQ`
 
 ### Example
-Here is an example of how to create a token using Python:
+Here is an example of how to create a token as Python client:
 
 ```python
 import jwt
