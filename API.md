@@ -31,7 +31,19 @@ Heketi provides a RESTful management interface which can be used to manage the l
 
 <a name="authentication" />
 # Authentication Model
-Heketi uses a stateless authentication model based on the JSON Web Token (JWT) standard as proposed to the [IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-25).  As specified by the specification, a JWT token has a set of _claims_ which can be added to a token to determine its correctness.  Heketi requires the use of the standard claims [_iat_](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html#rfc.section.4.1.6) and [_exp_](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html#rfc.section.4.1.4), and a custom one called _qsh_ (following the model as described on [Atlassian](https://developer.atlassian.com/static/connect/docs/latest/concepts/understanding-jwt.html)).  Heketi supports token signatures encrypted using the HMAC SHA-256 algorithm which is specified by the specification as `HS256`.
+Heketi uses a stateless authentication model based on the JSON Web Token (JWT) standard as proposed to the [IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-25).  As specified by the specification, a JWT token has a set of _claims_ which can be added to a token to determine its correctness.  Heketi requires the use of the following standard claims:
+
+* [_iss_](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html#rfc.section.4.1.1): Issuer.  Heketi supports two types of issuers:
+    * _admin_: Has access to all APIs
+    * _user_: Has access to only _Volume_ APIs     
+* [_iat_](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html#rfc.section.4.1.6): Issued-at-time
+* [_exp_](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html#rfc.section.4.1.4): Time when the token should expire
+
+And a custom one following the model as described on [Atlassian](https://developer.atlassian.com/static/connect/docs/latest/concepts/understanding-jwt.html): 
+
+* _qsh_.  URL Tampering prevention.
+
+Heketi supports token signatures encrypted using the HMAC SHA-256 algorithm which is specified by the specification as `HS256`.
 
 ## Clients
 There are JWT libraries available for most languages as highlighted on [jwt.io](http://jwt.io).  The client libraries allow you to easily create a JWT token which must be stored in the `Authetication: bearer {token}` header.  A new token will need to be created for each REST call.  Here is an example of the header:
@@ -52,6 +64,9 @@ secret = 'My secret'
 
 claims = {}
 
+# Issuer
+claims['iss'] = 'admin'
+
 # Issued at time
 claims['iat'] = datetime.datetime.utcnow()
 
@@ -68,7 +83,7 @@ print jwt.encode(claims, secret, algorithm='HS256')
 Example output:
 
 ```
-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE0MzU1NDIxMDIsInFzaCI6ImMxNjJhY2M5MDI0MjcyMTIwYmFjZmZmNzcwOWM5MzJjYzI1MjMzN2QwYTMwZmExNWIwMjUwMTAwNjY2NjJiZWEiLCJleHAiOjE0MzU1NDI3MDJ9._HZXRo04ToXBuy8jVF0pCqWur_JICVCabm21xEtJ3e4
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZG1pbiIsImlhdCI6MTQzNTY4MTY4OSwicXNoIjoiYzE2MmFjYzkwMjQyNzIxMjBiYWNmZmY3NzA5YzkzMmNjMjUyMzM3ZDBhMzBmYTE1YjAyNTAxMDA2NjY2MmJlYSIsImV4cCI6MTQzNTY4MjI4OX0.ZBd_NgzEoGckcnyY4_ypgJsN6Oi7x0KxX2w8AXVyiS8
 ```
 
 Copy this example token and decode it in [jwt.io](http://jwt.io) by pasting it in the token area and changing the secret to `My secret`.
