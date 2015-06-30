@@ -50,7 +50,10 @@ There are JWT libraries available for most languages as highlighted on [jwt.io](
 
 `Authentication: bearer eyJhb[...omitted for brevity...]HgQ`
 
-### Example
+### Exampleer/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
+            "size": 0
+            "node" : "714c510140c20e808002f2b074bc0c50",
+            "device" : "49a9bd2e40df8821804
 Here is an example of how to create a token as Python client:
 
 ```python
@@ -159,17 +162,22 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     * name: _string_, Name of cluster
     * id: _string_, UUID for node
     * nodes: _array of strings_, UUIDs of each node in the cluster
+    * volumes: _array of strings, UUIDs of each volume in the cluster
     * Example:
 
 ```json
-    {
-        "name": "67e267ea403dfcdf80731165b300d1ca",
-        "id": "67e267ea403dfcdf80731165b300d1ca",
-        "nodes": [
-             "78696abbba372659effa",
-             "799029acaa867a66934"
-        ]
-    }
+{
+    "name": "67e267ea403dfcdf80731165b300d1ca",
+    "id": "67e267ea403dfcdf80731165b300d1ca",
+    "nodes": [
+        "78696abbba372659effa",
+        "799029acaa867a66934"
+    ],
+    "volumes": [
+        "aa927734601288237463aa",
+        "70927734601288237463aa"
+    ]
+}
 ```
 
 <a name="cluster_list" />
