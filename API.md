@@ -207,6 +207,10 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
             "nodes": [
                 "78696abbba372659effa",
                 "799029acaa867a66934"
+            ],
+            "volumes": [
+                "aa927734601288237463aa",
+                "70927734601288237463aa"
             ]
         },
         {
@@ -216,6 +220,10 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
                 "9783abbba372659effa",
                 "aabe29acaa867a66934",
                 "239829aaabb978ef98e"
+            ],
+            "volumes": [
+                "f4a27734601288237463aa",
+                "ee527734601288237463aa"
             ]
         }
     ]
