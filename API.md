@@ -501,64 +501,14 @@ When a volume is deleted, Heketi will first stop, then destroy the volume.  Once
 * **Endpoint**:`/volumes`
 * **Response HTTP Status Code**: 200
 * **JSON Response**:
-    * volumes: _array of maps_, Volumes.  See [Volume Information](#volume_info)
+    * volumes: _array strings_, List of volume UUIDs.
     * Example:
 
 ```json
 {
     "volumes": [
-        {
-            "name": "vol_aa927734601288237463aa",
-            "id": "aa927734601288237463aa",
-            "cluster" : "67e267ea403dfcdf80731165b300d1ca",
-            "size": 123456,
-            "replica": 2,
-            "mount": {
-                "glusterfs": "192.168.1.103:vol_aa927734601288237463aa"
-            },
-            "bricks": [
-                {
-                    "id": "bbaaaad2e40df882180479024ac4c24c8",
-                    "path": "/gluster/brick_bbaaaad2e40df882180479024ac4c24c8/brick",
-                    "size": 0,
-                    "node": "bb2761012093474071983852",
-                    "device": "dd2137326add231578ffa7234"
-                },
-                {
-                    "id": "234bbbd2e40df882180479024ac4c24c8",
-                    "path": "/gluster/brick_234bbbd2e40df882180479024ac4c24c8/brick",
-                    "size": 0,
-                    "node": "662c510140c20e808002f2b074bc0c50",
-                    "device": "652a9bd2e40df882180479024ac4c24c8"
-                }
-            ]
-        },
-        {
-            "name": "vol_70927734601288237463aa",
-            "id": "70927734601288237463aa",
-            "cluster" : "67e267ea403dfcdf80731165b300d1ca",
-            "size": 123456,
-            "replica": 2,
-            "mount": {
-                "glusterfs": "192.168.1.103:vol_70927734601288237463aa"
-            },
-            "bricks": [
-                {
-                    "id": "aaaaaad2e40df882180479024ac4c24c8",
-                    "path": "/gluster/brick_aaaaaad2e40df882180479024ac4c24c8/brick",
-                    "size": 0,
-                    "node": "892761012093474071983852",
-                    "device": "ff2137326add231578ffa7234"
-                },
-                {
-                    "id": "bbbbbbd2e40df882180479024ac4c24c8",
-                    "path": "/gluster/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
-                    "size": 0,
-                    "node": "714c510140c20e808002f2b074bc0c50",
-                    "device": "49a9bd2e40df882180479024ac4c24c8"
-                }
-            ]
-        }
+        "aa927734601288237463aa",
+        "70927734601288237463aa"
     ]
 }
 ```
