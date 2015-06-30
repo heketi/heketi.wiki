@@ -387,7 +387,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
         {
             "id": "bbbbbbd2e40df882180479024ac4c24c8",
             "path": "/gluster/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
-            "size": 0
+            "size": 0,
             "node" : "714c510140c20e808002f2b074bc0c50",
             "device" : "49a9bd2e40df882180479024ac4c24c8"
         }
