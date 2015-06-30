@@ -50,21 +50,7 @@ There are JWT libraries available for most languages as highlighted on [jwt.io](
 
 `Authentication: bearer eyJhb[...omitted for brevity...]HgQ`
 
-### Exampleer/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
-            "size": 0
-            "node" : "714{
-    "name": "67e267ea403dfcdf80731165b300d1ca",
-    "id": "67e267ea403dfcdf80731165b300d1ca",
-    "nodes": [
-        "78696abbba372659effa",
-        "799029acaa867a66934"
-    ],
-    "volumes": [
-        "aa927734601288237463aa",
-        "70927734601288237463aa"
-    ]
-}c510140c20e808002f2b074bc0c50",
-            "device" : "49a9bd2e40df8821804
+### Example
 Here is an example of how to create a token as Python client:
 
 ```python
