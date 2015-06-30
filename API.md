@@ -104,7 +104,7 @@ Some operations may take a long time to process.  For these operations, Heketi w
 
 * **HTTP Status 200**: Request is still in progress. _We may decide to add some JSON ETA data here in future releases_.
 * **HTTP Status 404**: Temporary resource requested is not found.
-* **HTTP Status 4xx/5xx**: Request completed and has failed.  Body will be filled in with error information.
+* **HTTP Status [500](http://httpstatus.es/500)**: Request completed and has failed.  Body will be filled in with error information.
 * **HTTP Status [303 See Other](http://httpstatus.es/303)**: Request has been completed successfully. The information requested can be retrieved by issuing a _GET_ on the resource set inside the `Location` header.
 * **HTTP Status [204 Done](http://httpstatus.es/204)**: Request has been completed successfully. There is no data to return.
 
