@@ -8,8 +8,8 @@ Heketi is written in Go and if you are new to the language, it is *highly* encou
 1. Download latest Go to your system
 1. Setup your [GOPATH](http://www.g33knotes.org/2014/07/60-second-count-down-to-go.html) environment
 1. Type: `go get github.com/heketi/heketi`
-1. `cd $GOPATH/src/github.com/heketi/heketi`
-1. `go get -v ./...`
+1. Type: `go get github.com/robfig/glock`
+1  Type: `glock sync github.com/heketi/heketi`
 
 Now you need to setup your repo where you will be pushing your changes into:
 
@@ -24,6 +24,7 @@ Here is a guide on how to work on a new patch.  In this example, we will work on
 
 1. `git checkout master`
 1. `git pull`
+1. `glock sync github.com/heketi/heketi`
 1. `git checkout -b hellopatch`
 
 Do you work here and commit.  Make sure to add unit tests to test your work.  To run the unit tests, you can type `go test -v ./...` from the top of the tree.  Once you are read to push, you will type the following:
