@@ -158,6 +158,10 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     * id: _string_, UUID for node
     * nodes: _array of strings_, UUIDs of each node in the cluster
     * volumes: _array of strings_, UUIDs of each volume in the cluster
+    * storage: _map_
+        * total: _uint64_, Total storage size of node in KB
+        * free: _uint64_, Amount of storage available in KB
+        * used: _uint64_, Amount of storage allocated in KB
     * Example:
 
 ```json
@@ -171,7 +175,12 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     "volumes": [
         "aa927734601288237463aa",
         "70927734601288237463aa"
-    ]
+    ],
+    "storage": {
+        "total": 2000000,
+        "free": 2000000,
+        "used": 0
+    },
 }
 ```
 
@@ -182,37 +191,14 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 * **Response HTTP Status Code**: 200
 * **JSON Request**: None
 * **JSON Response**:
-    * clusters: _array of cluster information_, See [Cluster Information](#cluster_info)
+    * clusters: _array of strings_, UUIDs of clusters
     * Example:
 
 ```json
 {
     "clusters": [
-        {
-            "name": "67e267ea403dfcdf80731165b300d1ca",
-            "id": "67e267ea403dfcdf80731165b300d1ca",
-            "nodes": [
-                "78696abbba372659effa",
-                "799029acaa867a66934"
-            ],
-            "volumes": [
-                "aa927734601288237463aa",
-                "70927734601288237463aa"
-            ]
-        },
-        {
-            "name": "ff6667ea403dfcdf80731165b300d1ca",
-            "id": "ff6667ea403dfcdf80731165b300d1ca",
-            "nodes": [
-                "9783abbba372659effa",
-                "aabe29acaa867a66934",
-                "239829aaabb978ef98e"
-            ],
-            "volumes": [
-                "f4a27734601288237463aa",
-                "ee527734601288237463aa"
-            ]
-        }
+        "67e267ea403dfcdf80731165b300d1ca",
+        "ff6667ea403dfcdf80731165b300d1ca"
     ]
 }
 ```
@@ -240,7 +226,8 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **JSON Request**:
     * name: _string_, _optional_, Name of node. If omitted, the UUID will be used as the name of the node.
     * zone: _int_, failure domain.
-    * ips: _array of strings_, List of node IP addresses.  Heketi needs to be able to SSH to the host on any of the supplied IP addresses.
+    * manage_ips: _array of strings_, List of node management IP addresses.  Heketi needs to be able to SSH to the host on any of the supplied management IP addresses.
+    * storage_ips: _array of strings_, List of node storage network IP addresses.  These storage network ip addresses will be used to create and access the volume.  _NOTE:_  Even though it takes a list of IP addresses, only one storage IP address is supported at the moment.  The plan is to support multiple ip address when glusterd-2 is used.
     * cluster: _string_, UUID of cluster to whom this node should be part of.
     * Example:
 
@@ -248,9 +235,11 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 {
     "name": "somenode",
     "zone": 1,
-    "ips": [
-        "192.168.10.100",
-        "192.168.11.100"
+    "manage_ips": [
+        "192.168.10.100"
+    ],
+    "storage_ips": [
+        "10.15.30.22"
     ],
     "cluster": "67e267ea403dfcdf80731165b300d1ca"
 }
@@ -267,6 +256,8 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     * zone: _int_, Failure Domain
     * id: _string_, UUID for node
     * cluster: _string_, UUID of cluster
+    * manage_ips: _array of strings_, List of node management IP addresses.  Heketi needs to be able to SSH to the host on any of the supplied management IP addresses.
+    * storage_ips: _array of strings_, List of node storage network IP addresses.  These storage network ip addresses will be used to create and access the volume.  _NOTE:_  Even though it takes a list of IP addresses, only one storage IP address is supported at the moment.  The plan is to support multiple ip address when glusterd-2 is used.
     * storage: _map_
         * total: _uint64_, Total storage size of node in KB
         * free: _uint64_, Amount of storage available in KB
@@ -280,6 +271,12 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     "zone": 1,
     "id": "88ddb76ad403dfcdf80731165b300d1ca",
     "cluster": "67e267ea403dfcdf80731165b300d1ca",
+    "manage_ips": [
+        "192.168.10.100"
+    ],
+    "storage_ips": [
+        "10.15.30.22"
+    ],
     "storage": {
         "total": 2000000,
         "free": 2000000,
@@ -450,7 +447,10 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * cluster: _string_, UUID of cluster which contains this volume
     * replica: _int_, Replica count
     * mounts: _map_, Information used to mount or gain access to the network volume file system
-        * glusterfs: _string_, Mount point used for native GlusterFS FUSE mount
+        * glusterfs: _map_, Mount point information for native GlusterFS FUSE mount
+            * device: _string_, Mount point used for native GlusterFS FUSE mount
+            * options: _map_, Optional mount options to use
+                * backupvolfile-servers: _string_, List of backup volfile servers [[1](https://www.mankier.com/8/mount.glusterfs)] [[2](https://access.redhat.com/documentation/en-US/Red_Hat_Storage/2.0/html/Administration_Guide/chap-Administration_Guide-GlusterFS_Client.html#sect-Administration_Guide-GlusterFS_Client-GlusterFS_Client-Mounting_Volumes)] [[3](http://blog.gluster.org/category/mount-glusterfs/)]
     * brick: _array of maps_, Bricks used to create volume.
     * Example:
 
@@ -458,11 +458,16 @@ These APIs inform Heketi to create a network file system of a certain size avail
 {
     "name": "vol_70927734601288237463aa",
     "id": "70927734601288237463aa",
-    "cluster" : "67e267ea403dfcdf80731165b300d1ca",
+    "cluster": "67e267ea403dfcdf80731165b300d1ca",
     "size": 123456,
     "replica": 2,
     "mount": {
-        "glusterfs": "192.168.1.103:vol_70927734601288237463aa"
+        "glusterfs": {
+            "device": "192.168.1.103:vol_70927734601288237463aa",
+            "options": {
+                "backupvolfile-servers": "192.168.1.103,192.168.101"
+            }
+        }
     },
     "bricks": [
         {
