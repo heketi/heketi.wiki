@@ -139,12 +139,17 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     * Example:
 
 ```json
-    {
-        "name": "67e267ea403dfcdf80731165b300d1ca",
-        "id": "67e267ea403dfcdf80731165b300d1ca",
-        "nodes": [],
-        "volumes": []
+{
+    "name": "67e267ea403dfcdf80731165b300d1ca",
+    "id": "67e267ea403dfcdf80731165b300d1ca",
+    "nodes": [],
+    "volumes": [],
+    "storage": {
+        "total": 0,
+        "free": 0,
+        "used": 0
     }
+}
 ```
 
 <a name="cluster_info" />
