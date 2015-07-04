@@ -135,6 +135,12 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 * **Response HTTP Status Code**: 201
 * **JSON Request**: 
     * name: _string_, _optional_, Name of cluster.  If omitted, the `id` of the cluster will be used as the name.
+    * Example:
+
+```json
+{}
+```
+
 * **JSON Response**: See [Cluster Information](#cluster_info)
     * Example:
 
