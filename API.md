@@ -133,8 +133,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 * **Endpoint**:`/clusters`
 * **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 201
-* **JSON Request**: 
-    * name: _string_, _optional_, Name of cluster.  If omitted, the `id` of the cluster will be used as the name.
+* **JSON Request**: Empty body, or an empty JSON request
     * Example:
 
 ```json
@@ -146,7 +145,6 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 
 ```json
 {
-    "name": "67e267ea403dfcdf80731165b300d1ca",
     "id": "67e267ea403dfcdf80731165b300d1ca",
     "nodes": [],
     "volumes": [],
@@ -165,7 +163,6 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 * **Response HTTP Status Code**: 200
 * **JSON Request**: None
 * **JSON Response**:
-    * name: _string_, Name of cluster
     * id: _string_, UUID for node
     * nodes: _array of strings_, UUIDs of each node in the cluster
     * volumes: _array of strings_, UUIDs of each volume in the cluster
@@ -177,7 +174,6 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 
 ```json
 {
-    "name": "67e267ea403dfcdf80731165b300d1ca",
     "id": "67e267ea403dfcdf80731165b300d1ca",
     "nodes": [
         "78696abbba372659effa",
