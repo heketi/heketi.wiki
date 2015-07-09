@@ -260,12 +260,12 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Response HTTP Status Code**: 200
 * **JSON Request**: None
 * **JSON Response**:
-    * name: _string_, IP address of node
     * zone: _int_, Failure Domain
     * id: _string_, UUID for node
     * cluster: _string_, UUID of cluster
-    * manage_ips: _array of strings_, List of node management IP addresses.  Heketi needs to be able to SSH to the host on any of the supplied management IP addresses.
-    * storage_ips: _array of strings_, List of node storage network IP addresses.  These storage network ip addresses will be used to create and access the volume.  _NOTE:_  Even though it takes a list of IP addresses, only one storage IP address is supported at the moment.  The plan is to support multiple ip address when glusterd-2 is used.
+    * hostnames: _map of strings_
+        * manage: _array of strings_, List of node management hostnames.  Heketi needs to be able to SSH to the host on any of the supplied management hostnames.
+        * storage: _array of strings_, List of node storage network hostnames.  These storage network addresses will be used to create and access the volume.
     * storage: _map_
         * total: _uint64_, Total storage size of node in KB
         * free: _uint64_, Amount of storage available in KB
@@ -275,16 +275,17 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 
 ```json
 {
-    "name": "192.168.1.103",
     "zone": 1,
     "id": "88ddb76ad403dfcdf80731165b300d1ca",
     "cluster": "67e267ea403dfcdf80731165b300d1ca",
-    "manage_ips": [
-        "192.168.10.100"
-    ],
-    "storage_ips": [
-        "10.15.30.22"
-    ],
+    "hostnames": {
+        "manage": [
+            "node1-manage.gluster.lab.com"
+        ],
+        "storage": [
+            "node1-storage.gluster.lab.com"
+        ]
+    },
     "storage": {
         "total": 2000000,
         "free": 2000000,
