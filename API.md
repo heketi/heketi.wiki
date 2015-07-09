@@ -231,23 +231,24 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
 * **Temporary Resource Response HTTP Status Code**: 303, `Location` header will contain `/nodes/{id}`. See [Node Info](#node_info) for JSON response.
 * **JSON Request**:
-    * name: _string_, _optional_, Name of node. If omitted, the UUID will be used as the name of the node.
     * zone: _int_, failure domain.
-    * manage_ips: _array of strings_, List of node management IP addresses.  Heketi needs to be able to SSH to the host on any of the supplied management IP addresses.
-    * storage_ips: _array of strings_, List of node storage network IP addresses.  These storage network ip addresses will be used to create and access the volume.  _NOTE:_  Even though it takes a list of IP addresses, only one storage IP address is supported at the moment.  The plan is to support multiple ip address when glusterd-2 is used.
+    * hostnames: _map of strings_
+        * manage: _array of strings_, List of node management hostnames.  Heketi needs to be able to SSH to the host on any of the supplied management hostnames.  It is *highly* recommended to use hostnames instead of IP addresses. _NOTE:_  Even though it takes a list of hostnames, only one is supported at the moment.  The plan is to support multiple hostnames when glusterd-2 is used.
+        * storage: _array of strings_, List of node storage network hostnames.  These storage network addresses will be used to create and access the volume.  It is *highly* recommended to use hostnames instead of IP addresses. _NOTE:_  Even though it takes a list of hostnames, only one is supported at the moment.  The plan is to support multiple ip address when glusterd-2 is used.
     * cluster: _string_, UUID of cluster to whom this node should be part of.
     * Example:
 
 ```json
 {
-    "name": "somenode",
     "zone": 1,
-    "manage_ips": [
-        "192.168.10.100"
-    ],
-    "storage_ips": [
-        "10.15.30.22"
-    ],
+    "hostnames": {
+        "manage": [
+            "node1-manage.gluster.lab.com"
+        ],
+        "storage": [
+            "node1-storage.gluster.lab.com"
+        ]
+    },
     "cluster": "67e267ea403dfcdf80731165b300d1ca"
 }
 ```
