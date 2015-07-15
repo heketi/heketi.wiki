@@ -103,6 +103,7 @@ Copy this example token and decode it in [jwt.io](http://jwt.io) by pasting it i
 Some operations may take a long time to process.  For these operations, Heketi will return [202 Accepted](http://httpstatus.es/202) with a temporary resource set inside the `Location` header.  A client can then issue a _GET_ on this temporary resource and receive the following:
 
 * **HTTP Status 200**: Request is still in progress. _We may decide to add some JSON ETA data here in future releases_.
+    * **Header** _X-Pending_ will be set to the value of _true_
 * **HTTP Status 404**: Temporary resource requested is not found.
 * **HTTP Status [500](http://httpstatus.es/500)**: Request completed and has failed.  Body will be filled in with error information.
 * **HTTP Status [303 See Other](http://httpstatus.es/303)**: Request has been completed successfully. The information requested can be retrieved by issuing a _GET_ on the resource set inside the `Location` header.
