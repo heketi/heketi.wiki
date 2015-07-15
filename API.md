@@ -350,7 +350,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
     * node: _string_, UUID of node which the devices belong to.
     * devices: _string_, Array of devices
         * name: _string_, Device name
-        * weight: _int_, _optional_, Device weight.  The relative weight of the device in comparison to other devices. If it is omitted, then the default value of _100_ will be used. See [Ring](http://docs.openstack.org/developer/swift/overview_ring.html#list-of-devices).
+        * weight: _int_, Device weight.  The relative weight of the device in comparison to other devices. See [Ring](http://docs.openstack.org/developer/swift/overview_ring.html#list-of-devices).
     * Example:
 
 ```json
