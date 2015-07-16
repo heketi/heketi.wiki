@@ -147,11 +147,6 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     "id": "67e267ea403dfcdf80731165b300d1ca",
     "nodes": [],
     "volumes": [],
-    "storage": {
-        "total": 0,
-        "free": 0,
-        "used": 0
-    }
 }
 ```
 
@@ -165,10 +160,6 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
     * id: _string_, UUID for node
     * nodes: _array of strings_, UUIDs of each node in the cluster
     * volumes: _array of strings_, UUIDs of each volume in the cluster
-    * storage: _map_
-        * total: _uint64_, Total storage size of node in KB
-        * free: _uint64_, Amount of storage available in KB
-        * used: _uint64_, Amount of storage allocated in KB
     * Example:
 
 ```json
@@ -182,11 +173,6 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
         "aa927734601288237463aa",
         "70927734601288237463aa"
     ],
-    "storage": {
-        "total": 2000000,
-        "free": 2000000,
-        "used": 0
-    },
 }
 ```
 
@@ -265,10 +251,6 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     * hostnames: _map of strings_
         * manage: _array of strings_, List of node management hostnames.  Heketi needs to be able to SSH to the host on any of the supplied management hostnames.
         * storage: _array of strings_, List of node storage network hostnames.  These storage network addresses will be used to create and access the volume.
-    * storage: _map_
-        * total: _uint64_, Total storage size of node in KB
-        * free: _uint64_, Amount of storage available in KB
-        * used: _uint64_, Amount of storage allocated in KB
     * devices: _array maps_, See [Device Information](#device_info)
     * Example:
 
@@ -284,11 +266,6 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
         "storage": [
             "node1-storage.gluster.lab.com"
         ]
-    },
-    "storage": {
-        "total": 2000000,
-        "free": 2000000,
-        "used": 0
     },
     "devices": [
         {
