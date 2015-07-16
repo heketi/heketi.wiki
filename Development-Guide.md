@@ -27,7 +27,7 @@ Here is a guide on how to work on a new patch.  In this example, we will work on
 1. `glock sync github.com/heketi/heketi`
 1. `git checkout -b hellopatch`
 
-Do you work here and commit.  Make sure to add unit tests to test your work.  To run the unit tests, you can type `go test -v ./...` from the top of the tree.  Once you are read to push, you will type the following:
+Do your work here and commit.  Make sure to add unit tests to test your work.  To run the unit tests, you can type `go test -v ./...` from the top of the tree.  Once you are read to push, you will type the following:
 
 1. `git push github hellopatch`
 
