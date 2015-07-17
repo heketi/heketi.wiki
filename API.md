@@ -502,7 +502,7 @@ New volume size will be reflected in the volume information.
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
 * **Temporary Resource Response HTTP Status Code**: 303, `Location` header will contain `/volumes/{id}`. See [Volume Info](#volume_info) for JSON response.
 * **JSON Request**:
-    * expand_size: _uint64_, Amount of storage to add to the existing volume in KB
+    * expand_size: _int_, Amount of storage to add to the existing volume in GB
 
 ```json
 { "expand_size" : 1000000 }
