@@ -443,9 +443,9 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * size: _int_, Size of volume in GB
     * id: _string_, Volume UUID
     * cluster: _string_, UUID of cluster which contains this volume
-    * snapshot: _map_, _optional_, If omitted, snapshots are disabled.
-        * enable: _bool_, _optional_, Snapshot support requested for this volume.
-        * factor: _float32_, _optional_, Snapshot reserved space factor.
+    * snapshot: _map_, If omitted, snapshots are disabled.
+        * enable: _bool_, Snapshot support requested for this volume.
+        * factor: _float32_, _optional_, Snapshot reserved space factor if enabled
     * replica: _int_, Replica count
     * mounts: _map_, Information used to mount or gain access to the network volume file system
         * glusterfs: _map_, Mount point information for native GlusterFS FUSE mount
@@ -462,6 +462,10 @@ These APIs inform Heketi to create a network file system of a certain size avail
     "cluster": "67e267ea403dfcdf80731165b300d1ca",
     "size": 123456,
     "replica": 2,
+    "snapshot": {
+        "enable": true,
+        "factor": 1.2
+    },
     "mount": {
         "glusterfs": {
             "device": "192.168.1.103:vol_70927734601288237463aa",
