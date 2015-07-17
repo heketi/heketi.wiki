@@ -412,15 +412,24 @@ These APIs inform Heketi to create a network file system of a certain size avail
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
 * **Temporary Resource Response HTTP Status Code**: 303, `Location` header will contain `/volumes/{id}`. See [Volume Info](#volume_info) for JSON response.
 * **JSON Request**:
-    * size: _uint64_, Size of volume requested in KB
+    * size: _int_, Size of volume requested in GB
     * name: _string_, _optional_, Name of volume.  If not provided, the name of the volume will be `vol_{id}`, for example `vol_728faa5522838746abce2980`
     * replica: _int_, _optional_, Number of replica used for volume.  If replica is not provided, then it will default to `2`.
-    * snapshot: _bool_, _optional_, Snapshot support requested for this volume.  If omitted, it will default to `true`.
+    * snapshot: _map_ 
+        * enable: _bool_, _optional_, Snapshot support requested for this volume.  If omitted, it will default to `false`.
+        * factor: _float32_, _optional_, Snapshot reserved space factor.  When creating a volume with snapshot enabled, the size of the brick will be set to _factor * brickSize_, where brickSize is automatically determined to satisfy the volume size request.  If omitted, it will default to _1.5_.
+            * Requirement: Value must be greater than one.
     * cluster: _string_, _optional_, UUID of cluster where the volume should be created.  If omitted, each cluster will be checked until one is found that can satisfy the request.
     * Example:
 
 ```json
-{ "size" : 10000000 }
+{
+    "size": 10000000,
+    "snapshot": {
+        "enable": true,
+        "factor": 1.2
+    }
+}
 ```
 
 <a name="volume_info" />
@@ -431,16 +440,19 @@ These APIs inform Heketi to create a network file system of a certain size avail
 * **JSON Request**: None
 * **JSON Response**:
     * name: _string_, Name of volume
-    * size: _uint64_, Size of volume in KB
+    * size: _int_, Size of volume in GB
     * id: _string_, Volume UUID
     * cluster: _string_, UUID of cluster which contains this volume
+    * snapshot: _map_, _optional_, If omitted, snapshots are disabled.
+        * enable: _bool_, _optional_, Snapshot support requested for this volume.
+        * factor: _float32_, _optional_, Snapshot reserved space factor.
     * replica: _int_, Replica count
     * mounts: _map_, Information used to mount or gain access to the network volume file system
         * glusterfs: _map_, Mount point information for native GlusterFS FUSE mount
             * device: _string_, Mount point used for native GlusterFS FUSE mount
             * options: _map_, Optional mount options to use
                 * backupvolfile-servers: _string_, List of backup volfile servers [[1](https://www.mankier.com/8/mount.glusterfs)] [[2](https://access.redhat.com/documentation/en-US/Red_Hat_Storage/2.0/html/Administration_Guide/chap-Administration_Guide-GlusterFS_Client.html#sect-Administration_Guide-GlusterFS_Client-GlusterFS_Client-Mounting_Volumes)] [[3](http://blog.gluster.org/category/mount-glusterfs/)]
-    * brick: _array of maps_, Bricks used to create volume.
+    * brick: _array of maps_, Bricks used to create volume. See [Device Information](#device_info) for brick JSON description
     * Example:
 
 ```json
