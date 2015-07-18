@@ -419,7 +419,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
         * enable: _bool_, _optional_, Snapshot support requested for this volume.  If omitted, it will default to `false`.
         * factor: _float32_, _optional_, Snapshot reserved space factor.  When creating a volume with snapshot enabled, the size of the brick will be set to _factor * brickSize_, where brickSize is automatically determined to satisfy the volume size request.  If omitted, it will default to _1.5_.
             * Requirement: Value must be greater than one.
-    * cluster: _string_, _optional_, UUID of cluster where the volume should be created.  If omitted, each cluster will be checked until one is found that can satisfy the request.
+    * clusters: _array of string_, _optional_, UUIDs of clusters where the volume should be created.  If omitted, each cluster will be checked until one is found that can satisfy the request.
     * Example:
 
 ```json
@@ -428,7 +428,11 @@ These APIs inform Heketi to create a network file system of a certain size avail
     "snapshot": {
         "enable": true,
         "factor": 1.2
-    }
+    },
+    "clusters": [
+        "2f84c71240f43e16808bc64b05ad0d06",
+        "5a2c52d04075373e80dbfa1e291ba0de"
+    ]
 }
 ```
 
