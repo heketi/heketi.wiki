@@ -19,7 +19,7 @@
 #### Remove a cluster
 ```heketi cluster remove <id>```
 
-:+1: Looks good.  No options in this one
+:speech_balloon: Since we `create` then we should `destroy` or `delete`. So this one should probably be `cluster destroy` or `cluster delete`
 
 #### Add a node to cluster
 ```heketi node add <int zone> <host1> <ip1>, <host2> <ip2>```
@@ -97,7 +97,7 @@ No need to add -snap bool, since providing a snap factor must enable snapping.  
 #### Delete an existing volume
 ```heketi volume remove <id>```
 
-:+1: 
+:speech_balloon: Same as cluster, since we use the verb `create` we should use `delete` or `destroy`.
 
 #### Get list of volumes
 ```heketi volume list```
