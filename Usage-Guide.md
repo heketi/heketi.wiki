@@ -3,22 +3,27 @@
 
 ####Create a new cluster
 ```heketi cluster add```
+
 :speech_balloon:  Maybe `cluster create` because we are not adding a new cluster
 
 #### Get cluster information
 ```heketi cluster info <id>```
+
 :+1: Looks good.  No options in this one
 
 #### Get list of clusters
 ```heketi cluster list```
+
 :+1: Looks good.  No options in this one
 
 #### Remove a cluster
 ```heketi cluster remove <id>```
+
 :+1: Looks good.  No options in this one
 
 #### Add a node to cluster
 ```heketi node add <int zone> <host1> <ip1>, <host2> <ip2>```
+
 :speech_balloon: I think this one will require options as follows:
 
 ```
@@ -31,14 +36,17 @@ heketi node add \
 
 #### Get node information
 ```heketi node info <id>```
+
 :+1: Looks good
 
 #### Remove a node
 ```heketi node remove <id>```
+
 :+1: Looks good
 
 ####  Add device(s) to node
 ```heketi device add <node id> <name1> <weight1>, <name2> <weight2>```
+
 :speech_balloon: I am going to change the API to only add one device at a time since it is asynchronous anyways.  From client point of view you can add multiple devices at a time, or one at a time to keep things simple.
 
 Example:
@@ -52,10 +60,12 @@ I would also make weight optional. If not supplied, use a value of `100`.
 
 #### Get device information
 ```heketi device info <id>```
+
 :+1: 
 
 #### Remove device
 ```heketi device remove <id>```
+
 :+1: 
 
 #### Create a new volume
@@ -76,16 +86,20 @@ No need to add -snap bool, since providing a snap factor must enable snapping.  
 
 #### Get volume information
 ```heketi volume info <id>```
+
 :+1: 
 
 #### Expand an existing volume
 ```heketi volume expand <id> <int>```
+
 :+1: 
 
 #### Delete an existing volume
 ```heketi volume remove <id>```
+
 :+1: 
 
 #### Get list of volumes
 ```heketi volume list```
+
 :+1: 
