@@ -20,10 +20,10 @@
 #### Add a node to cluster
 ```
 heketi node add \
-  -zone ZONE \
-  -management-host-name HOSTNAME \
-  -storage-host-name HOSTNAME \
-  -clusterid CLUSTER
+  -zone <zone> \
+  -management-host-name <hostname> \
+  -storage-host-name <hostname> \
+  -clusterid <cluster>
 ```
 
 #### Get node information
