@@ -1,7 +1,7 @@
 # New to Go?
 Heketi is written in Go and if you are new to the language, it is *highly* encouraged you take [A Tour of Go](http://tour.golang.org/welcome/1).
 
-# Development Environment Setup
+# Development
 
 ## Workspace Setup
 
