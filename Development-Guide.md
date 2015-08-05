@@ -1,8 +1,9 @@
+# New to Go?
 Heketi is written in Go and if you are new to the language, it is *highly* encouraged you take [A Tour of Go](http://tour.golang.org/welcome/1).
 
-## Getting The Source
+# Development Environment Setup
 
-### Workspace Setup
+## Workspace Setup
 
 1. Fork the heketi Github project
 1. Download latest Go to your system
@@ -18,8 +19,10 @@ Now you need to setup your repo where you will be pushing your changes into:
 
 For more information about working with Github and Go please visit [blog.campoy.cat](http://blog.campoy.cat/2014/03/github-and-go-forking-pull-requests-and.html).
 
-### Workflow
+## Editors
+Our favorite editor is Sublime Text using the GoSublime package, but there are many others.  Please see [Geekmonkey.org](http://geekmonkey.org/2012/09/comparison-of-ides-for-google-go/) for an introduction to Go editors.
 
+## Workflow
 Here is a guide on how to work on a new patch.  In this example, we will work on a patch called *hellopatch*:
 
 1. `git checkout master`
@@ -31,10 +34,59 @@ Do your work here and commit.  Make sure to add unit tests to test your work.  T
 
 1. `git push github hellopatch`
 
-If you have enabled [Travis CI](https://travis-ci.org) on your repo, then the patch will be checked automatically.  When you are satisfied, you may then go to your repo in GitHub.com create a pull request.
+If you have enabled [Travis CI](https://travis-ci.org) on your repo, then the patch will be checked automatically.  
 
-> NOTE: You will need to provide unit tests for your changes.
+## Creating A Pull Request 
+When you are satisfied with your changes, you will then need to go to your repo in GitHub.com create a pull request for your branch. 
 
-### Running the server.
+> NOTE: You will need to provide unit tests for your changes. 
+
+### Squashing multiple commits into one 
+If your branch has more than 5 commits, you may want to squash your many commits into a single commit to send as your pull request.  To do this, we will create a new branch from the one which has the change, squash the commits into one, then submit this new branch as a pull request.  Here are the steps for a branch called `hellopatch`:
+
+* First, sync branch with master
+
+1. `git checkout master`
+1. `git pull`
+1. `glock sync github.com/heketi/heketi`
+1. `git checkout hellopatch`
+1. `git merge master`
+
+* Now create new squash branch
+
+1. `git checkout -b hellopatch_pr`
+1. `git rebase -i master`
+
+* This will bring up an editor with something like:
+
+```
+pick e405b76 one
+pick ac78522 two
+...
+pick bf34223 twentythree
+
+# Rebase d03eaf9..bf34223 onto d03eaf9
+#
+# Commands:
+#  p, pick = use commit
+#  r, reword = use commit, but edit the commit message
+#  e, edit = use commit, but stop for amending
+#  s, squash = use commit, but meld into previous commit
+#  f, fixup = like "squash", but discard this commit's log message
+#  x, exec = run command (the rest of the line) using shell
+...
+```
+
+* Leave the first line with `pick` then change the rest of the lines with `pick` to `f` if you do not care about the commit messages, or `s` if you want to save the commit messages, and save.
+* Update and cleanup the commit message of the newly created squashed commit:
+
+1. `git commit -as --amend`
+
+* Push this branch to the private repo and create a pull request.
+
+1. `git push github hellopatch_pr`
+
+
+## Running the server.
 
 Use [vagrant-heketi](https://github.com/heketi/vagrant-heketi) to setup a demo cluster.  Build heketi, and copy into `storage0` replacing the version that came with the demo.
