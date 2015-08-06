@@ -31,7 +31,7 @@ heketi node add \
 
 
 #### Remove a node
-```heketi node remove <id>```
+```heketi node destroy <id>```
 
 
 ####  Add device(s) to node
@@ -47,7 +47,7 @@ heketi device add -nodeid <node> \
 
 
 #### Remove device
-```heketi device remove <id>```
+```heketi device destroy <id>```
  
 
 #### Create a new volume
