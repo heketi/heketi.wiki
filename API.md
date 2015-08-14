@@ -323,18 +323,15 @@ The `devices` endpoint allows management of raw devices in the cluster.
 * **Temporary Resource Response HTTP Status Code**: 204
 * **JSON Request**:
     * node: _string_, UUID of node which the devices belong to.
-    * device: _map_
-        * name: _string_, Device name
-        * weight: _int_, Device weight.  The relative weight of the device in comparison to other devices. See [Ring](http://docs.openstack.org/developer/swift/overview_ring.html#list-of-devices).
+    * name: _string_, Device name
+    * weight: _int_, Device weight.  The relative weight of the device in comparison to other devices. See [Ring](http://docs.openstack.org/developer/swift/overview_ring.html#list-of-devices).
     * Example:
 
 ```json
 {
     "node": "714c510140c20e808002f2b074bc0c50",
-    "device": {
-        "name": "/dev/sdb",
-        "weight": 100
-    }
+    "name": "/dev/sdb",
+    "weight": 100
 }
 ```
 
