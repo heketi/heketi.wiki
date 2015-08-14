@@ -13,7 +13,7 @@
         * [Node Information](#node_info)
         * [Delete node](#node_delete)
     * [Devices](#devices)
-        * [Add devices](#devices_add)
+        * [Add device](#device_add)
         * [Device Information](#device_info)
         * [Delete device](#device_delete)
     * [Volumes](#volumes)
@@ -314,7 +314,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 ## Devices
 The `devices` endpoint allows management of raw devices in the cluster.
 
-<a name="devices_add" />
+<a name="device_add" />
 ### Add Device
 * **Method:** _POST_  
 * **Endpoint**:`/devices`
