@@ -269,14 +269,6 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     },
     "devices": [
         {
-            "name": "/dev/sdc",
-            "weight": 100,
-            "total": 1000000,
-            "free": 1000000,
-            "used": 0,
-            "id": "385fd26b40bfe81d806964ecae919501"
-        },
-        {
             "name": "/dev/sdh",
             "weight": 100,
             "storage": {
