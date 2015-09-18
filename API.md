@@ -443,6 +443,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * size: _int_, Size of volume in GB
     * id: _string_, Volume UUID
     * cluster: _string_, UUID of cluster which contains this volume
+    * durability: _map_, Durability settings.  See [Volume Create](#volume_create) for more information.
     * snapshot: _map_, If omitted, snapshots are disabled.
         * enable: _bool_, Snapshot support requested for this volume.
         * factor: _float32_, _optional_, Snapshot reserved space factor if enabled
@@ -461,7 +462,12 @@ These APIs inform Heketi to create a network file system of a certain size avail
     "id": "70927734601288237463aa",
     "cluster": "67e267ea403dfcdf80731165b300d1ca",
     "size": 123456,
-    "replica": 2,
+    "durability": {
+        "type": "replicate",
+        "replicate": {
+            "replica": 3
+        }
+    },
     "snapshot": {
         "enable": true,
         "factor": 1.2
