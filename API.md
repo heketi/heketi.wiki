@@ -398,6 +398,14 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * size: _int_, Size of volume requested in GB
     * name: _string_, _optional_, Name of volume.  If not provided, the name of the volume will be `vol_{id}`, for example `vol_728faa5522838746abce2980`
     * replica: _int_, _optional_, Number of replica used for volume.  If replica is not provided, then it will default to `2`.
+
+    * durability: _map_, _optional_, Durability Settings
+        * type: _string_, optional, Durability type.  Choices are **none** (Distributed Only), **replicate** (Distributed-Replicated), **disperse** (Distributed-Disperse).
+        * replicate: _map_, _optional_, Replica settings
+            * replica: _int_, _optional_, Number of replica per brick. If omitted, it will default to `2`.  Only used if `type` is set to *replicate*.
+        * disperse: _map_, _optional_, Erasure Code settings
+            * data: _int_, _optional_ Number of dispersed data volumes. If omitted, it will default to `8`.
+            * redundancy: _int_, _optional_, Level of redundancy. If omitted, it will default to `2`.
     * snapshot: _map_ 
         * enable: _bool_, _optional_, Snapshot support requested for this volume.  If omitted, it will default to `false`.
         * factor: _float32_, _optional_, Snapshot reserved space factor.  When creating a volume with snapshot enabled, the size of the brick will be set to _factor * brickSize_, where brickSize is automatically determined to satisfy the volume size request.  If omitted, it will default to _1.5_.
