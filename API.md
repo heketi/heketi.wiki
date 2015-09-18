@@ -400,9 +400,9 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * replica: _int_, _optional_, Number of replica used for volume.  If replica is not provided, then it will default to `2`.
     * durability: _map_, _optional_, Durability Settings
         * type: _string_, optional, Durability type.  Choices are **none** (Distributed Only), **replicate** (Distributed-Replicated), **disperse** (Distributed-Disperse).
-        * replicate: _map_, _optional_, Replica settings
-            * replica: _int_, _optional_, Number of replica per brick. If omitted, it will default to `2`.  Only used if `type` is set to *replicate*.
-        * disperse: _map_, _optional_, Erasure Code settings
+        * replicate: _map_, _optional_, Replica settings, only used if `type` is set to *replicate*.
+            * replica: _int_, _optional_, Number of replica per brick. If omitted, it will default to `2`.
+        * disperse: _map_, _optional_, Erasure Code settings, only used if `type` is set to *disperse*.
             * data: _int_, _optional_ Number of dispersed data volumes. If omitted, it will default to `8`.
             * redundancy: _int_, _optional_, Level of redundancy. If omitted, it will default to `2`.
     * snapshot: _map_ 
