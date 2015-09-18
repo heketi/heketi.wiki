@@ -398,7 +398,6 @@ These APIs inform Heketi to create a network file system of a certain size avail
     * size: _int_, Size of volume requested in GB
     * name: _string_, _optional_, Name of volume.  If not provided, the name of the volume will be `vol_{id}`, for example `vol_728faa5522838746abce2980`
     * replica: _int_, _optional_, Number of replica used for volume.  If replica is not provided, then it will default to `2`.
-
     * durability: _map_, _optional_, Durability Settings
         * type: _string_, optional, Durability type.  Choices are **none** (Distributed Only), **replicate** (Distributed-Replicated), **disperse** (Distributed-Disperse).
         * replicate: _map_, _optional_, Replica settings
