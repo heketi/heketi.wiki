@@ -1,0 +1,3 @@
+There are currently no RPMs (see [Milestone](https://github.com/heketi/heketi/milestones/Fedora/CentOS%20Support)) or DEB packages to install Heketi.  Instead, please follow the instructions below to easily install Heketi onto a system.
+
+Heketi can be installed on any system as long as it has access to all storage nodes that it will be required to manage.  Also, please keep in mind that the database today is a single point of failure, so it must be installed in a safe location (see [#208](https://github.com/heketi/heketi/issues/208)).
