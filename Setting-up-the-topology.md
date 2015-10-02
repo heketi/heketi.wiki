@@ -7,4 +7,9 @@ You also need to determine which nodes would constitute a cluster.  Heketi suppo
 
 In the [demo](https://github.com/heketi/vagrant-heketi), the topology is setup of a single cluster composed of four nodes across two zones.
 
+# Topology setup
+Cloud services can provide their own method of informing Heketi of the topology by using the REST API.  For simplicity, the `heketi-cli` client can be use as an example of how to interact with Heketi.
+
+## Loading a topology
+
 
