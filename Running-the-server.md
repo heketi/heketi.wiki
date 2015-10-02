@@ -18,7 +18,10 @@ The config file has information required to run the Heketi server.  The config f
     * user: _map_, Settings for the Heketi volume requests access user
         * key: _string_, Shared secret
 * glusterfs: _map_, GlusterFS settings
-    * executor: _string_, Determines the type of command executor to use.  Current values are **mock**, where it does not send any commands out to servers and can be used for development and tests, and **ssh**, where it sends commands to real systems.
-
+    * executor: _string_, Determines the type of command executor to use.  Possible values are:
+        * **mock**: Does not send any commands out to servers. Can be used for development and tests
+        * **ssh**: Sends commands to real systems over ssh
+    * db: _string_, Location of Heketi database
+    
 # Example
 An example file can be found here: https://github.com/heketi/heketi/blob/master/etc/heketi.json .
