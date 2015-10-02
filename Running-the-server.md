@@ -1,0 +1,24 @@
+# Starting the server
+To run the server you run the following command:
+
+```
+$ heketi -config=<config file>
+```
+
+The server will continue running in the foreground with all logs printed to standard output.
+
+# Config file
+The config file has information required to run the Heketi server.  The config file must be in JSON format with the following settings:
+
+* port: _string_, Heketi REST service port number
+* use_auth: _bool_, Enable JWT Authentication.  See [API/Authentication](https://github.com/heketi/heketi/wiki/API#authentication)
+* jwt: _map_, JWT Authentication settings
+    * admin: _map_, Settings for the Heketi administrator
+        * key: _string_, Shared secret
+    * user: _map_, Settings for the Heketi volume requests access user
+        * key: _string_, Shared secret
+* glusterfs: _map_, GlusterFS settings
+    * executor: _string_, Determines the type of command executor to use.  Current values are **mock**, where it does not send any commands out to servers and can be used for development and tests, and **ssh**, where it sends commands to real systems.
+
+# Example
+An example file can be found here: https://github.com/heketi/heketi/blob/master/etc/heketi.json .
