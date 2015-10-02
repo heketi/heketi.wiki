@@ -5,5 +5,6 @@
     * [Installation](Installation)
     * [Running the server](Running-the-server)
     * [Topology setup](Setting-up-the-topology)
+    * [heketi-cli](heketi-cli)
 * [Demo](Demo)
 * [API](API)
