@@ -14,6 +14,6 @@ Heketi requires ssh access to the nodes that it will manage.  For that reason, H
 
 * [Installation](Installation)
 * [Running the server](Running-the-server)
-* Setting up the topology
+* [Setting up the topology](Setting-up-the-topology)
 * Creating a volume
 
