@@ -1,77 +1,19 @@
-##CLI
+# Example
+An example of the usage workflow can be seen by visiting the [Demo](https://github.com/heketi/vagrant-heketi).
 
+# Requirements
+Heketi requires ssh access to the nodes that it will manage.  For that reason, Heketi has the following requirements:
 
-####Create a new cluster
-```heketi cluster create```
+* SSH Access
+    * SSh user and public key already setup on the node
+    * SSH user must have password-less sudo
+* System must have glusterd service enabled and glusterfs-server installed
+* Disks registered with Heketi must be in raw format.
 
+# Workflow
 
-#### Get cluster information
-```heketi cluster info <id>```
-
-
-#### Get list of clusters
-```heketi cluster list```
-
-
-#### Remove a cluster
-```heketi cluster destroy <id>```
-
-
-#### Add a node to cluster
-```
-heketi node add \
-  -zone <zone> \
-  -management-host-name <hostname> \
-  -storage-host-name <hostname> \
-  -clusterid <cluster>
-```
-
-#### Get node information
-```heketi node info <id>```
-
-
-#### Remove a node
-```heketi node destroy <id>```
-
-
-####  Add device(s) to node
-```
-heketi device add -nodeid <node> \
-  -device-name <device> \
-  -weight <weight> <--Optional
-
-```
-
-#### Get device information
-```heketi device info <id>```
-
-
-#### Remove device
-```heketi device destroy <id>```
- 
-
-#### Create a new volume
-```
-heketi volume add -size <sizegb> \
-  -name <name> \ <-- Optional
-  -replica <replica> \ <-- Optional
-  -snap-factor <factor> \ Optional
-  -clusters <clusterid>,<clusterid2>,...
-```
-
-
-#### Get volume information
-```heketi volume info <id>```
-
-
-#### Expand an existing volume
-```heketi volume expand <id> <int>```
-
-
-#### Delete an existing volume
-```heketi volume destroy <id>```
-
-
-#### Get list of volumes
-```heketi volume list```
+* Installation
+* Running the server
+* Setting up the topology
+* Creating a volume
 
