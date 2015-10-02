@@ -11,7 +11,7 @@ Please visit [Vagrant-Heketi](https://github.com/heketi/vagrant-heketi) for demo
 # Screencasts
 
 ### Talk: Heketi Introduction @ Gluster.Next: September 28, 2015
-[![heketi_intro](http://img.youtube.com/vi/iBFfHv4bne8/1.jpg)](https://youtu.be/iBFfHv4bne8?t=230)
+[![heketi_intro](http://img.youtube.com/vi/iBFfHv4bne8/1.jpg)](https://youtu.be/iBFfHv4bne8?t=225)
 
 # Notes
 > [1] https://github.com/heketi/heketi/issues/207
