@@ -1,5 +1,3 @@
-Welcome to the heketi wiki!
-
 
 ![overview](https://github.com/heketi/heketi/wiki/images/overview.png)
 
