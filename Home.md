@@ -1,7 +1,7 @@
 
 ![overview](https://github.com/heketi/heketi/wiki/images/overview.png)
 
-Heketi provides a RESTful management interface which can be used to manage the life cycle of GlusterFS volumes. The goal of Heketi is to provide a simple way to create, list, and delete GlusterFS volumes in multiple storage clusters. Heketi intelligently will manage the allocation, creation, and deletion of bricks throughout the disks in the cluster.
+Heketi provides a RESTful management interface which can be used to manage the life cycle of GlusterFS volumes. With Heketi, cloud services like OpenStack Manila, Kubernetes, and OpenShift can dynamically provision GlusterFS volumes with any of the supported durability types.  Heketi will automatically determine the location for bricks across the cluster, making sure to place bricks and its replicas across different failure domains.  Heketi also supports any number of GlusterFS clusters, allowing cloud services to provide network file storage without being limited to a single GlusterFS cluster.
 
 Currently, Heketi only provides volume create, delete, and expand commands.  Any other commands, like snapshots[1], volume options, etc, must be sent directly to GlusterFS.  We are currently investigating including the snapshot services in a future release.
 
