@@ -8,6 +8,5 @@
     * [Running the server](Running-the-server)
     * [Topology setup](Setting-up-the-topology)
     * [Creating a volume](Create-a-volume)
-    * [heketi-cli](heketi-cli)
 * [Demo](Demo)
 
