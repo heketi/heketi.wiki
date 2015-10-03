@@ -1,5 +1,5 @@
 # Example
-An example of the usage workflow can be seen by visiting the [Demo](https://github.com/heketi/vagrant-heketi).
+An example of the usage workflow can be seen by visiting the [Demo](Demo).
 
 # Requirements
 Heketi requires ssh access to the nodes that it will manage.  For that reason, Heketi has the following requirements:
