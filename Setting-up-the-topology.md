@@ -10,6 +10,24 @@ In the [demo](Demo), the topology is setup of a single cluster composed of four 
 # Topology setup
 Cloud services can provide their own method of informing Heketi of the topology by using the REST API.  For simplicity, the [heketi-cli](heketi-cli) client can be use as an example of how to interact with Heketi.
 
-## Loading a topology
-...
+## Loading a topology with heketi-cli
+You can use the command line client to create a cluster, then add nodes to that cluster, then add disks to each one of those nodes.  This process can be quite tedious from the command line.  For that reason, the command line client supports the option of loading this information to Heketi using a _topology_ file, which describes clusters, their nodes and disks on each node.
+
+To load a topology file with heketi-cli, you would type the following:
+
+```
+$ export HEKETI_CLI_SERVER=http://<heketi server and port>
+$ heketi-cli load -json=<topology>
+```
+
+Where _topology_ is a file in JSON format describing the clusters, nodes, and disks to add to Heketi.  The format of the file is as follows:
+
+* clusters: _array of clusters_, Array of clusters
+    * Each element on the array is a _map_ which describes the cluster as follows
+        * nodes: _array of nodes_, Array of nodes in a cluster
+            * Each element on the array is a _map_ which describes the node as follows
+                * node: _map_, Same map as [Node Add](https://github.com/heketi/heketi/wiki/API#node_add) except there is no need to supply the cluster id.
+                * devices: _array of strings_, Name of each disk to be added
+
+An example of a topology file is available in the [demo](https://github.com/heketi/vagrant-heketi/blob/master/roles/heketi/files/topology_virtualbox.json).
 
