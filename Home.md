@@ -6,7 +6,7 @@ Heketi provides a RESTful management interface which can be used to manage the l
 Currently, Heketi only provides volume create, delete, and expand commands.  Any other commands, like snapshots[1], volume options, etc, must be sent directly to GlusterFS.  We are currently investigating including the snapshot services in a future release.
 
 # Demo
-Please visit [Vagrant-Heketi](https://github.com/heketi/vagrant-heketi) for demo information
+See [Demo](Demo)
 
 # Screencasts
 
