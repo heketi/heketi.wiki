@@ -22,6 +22,10 @@ The config file has information required to run the Heketi server.  The config f
         * **mock**: Does not send any commands out to servers. Can be used for development and tests
         * **ssh**: Sends commands to real systems over ssh
     * db: _string_, Location of Heketi database
+    * sshexec: _map_, SSH configuration
+        * keyfile: _string_, File with private ssh key
+        * user: _string_, SSH user
     
-# Example
-An example file can be found here: https://github.com/heketi/heketi/blob/master/etc/heketi.json .
+# Examples
+* [Mock setup](https://github.com/heketi/heketi/blob/master/etc/heketi.json)
+* [Functional test setup](https://github.com/heketi/heketi/blob/master/tests/functional/small/config/heketi.json)
