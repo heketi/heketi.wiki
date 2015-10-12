@@ -7,6 +7,7 @@ Heketi requires ssh access to the nodes that it will manage.  For that reason, H
 * SSH Access
     * SSH user and public key already setup on the node
     * SSH user must have password-less sudo
+    * Must be able to run sudo commands from ssh.  This requires disabling `requiretty` in the /etc/sudoers file
 * System must have glusterd service enabled and glusterfs-server installed
 * Disks registered with Heketi must be in raw format.
 
