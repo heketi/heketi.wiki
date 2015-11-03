@@ -216,7 +216,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
 * **Temporary Resource Response HTTP Status Code**: 303, `Location` header will contain `/nodes/{id}`. See [Node Info](#node_info) for JSON response.
 * **JSON Request**:
-    * zone: _int_, failure domain.
+    * zone: _int_, failure domain.  Value of `0` is not allowed.
     * hostnames: _map of strings_
         * manage: _array of strings_, List of node management hostnames.  Heketi needs to be able to SSH to the host on any of the supplied management hostnames.  It is *highly* recommended to use hostnames instead of IP addresses. _NOTE:_  Even though it takes a list of hostnames, only one is supported at the moment.  The plan is to support multiple hostnames when glusterd-2 is used.
         * storage: _array of strings_, List of node storage network hostnames.  These storage network addresses will be used to create and access the volume.  It is *highly* recommended to use hostnames instead of IP addresses. _NOTE:_  Even though it takes a list of hostnames, only one is supported at the moment.  The plan is to support multiple ip address when glusterd-2 is used.
