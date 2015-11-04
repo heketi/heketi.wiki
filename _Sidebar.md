@@ -1,6 +1,7 @@
 **Contents**
 * [Home](https://github.com/heketi/heketi/wiki)
 * [Filing a bug](Filing-a-bug)
+* [Architecture](Architecture)
 * [Development Guide](Development-Guide)
     * [API](API)
     * [Client Libraries](Client-libraries)
