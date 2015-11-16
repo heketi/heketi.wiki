@@ -1,11 +1,5 @@
-# Starting the server
-To run the server you run the following command:
-
-```
-$ heketi -config=<config file>
-```
-
-The server will continue running in the foreground with all logs printed to standard output.
+# Overview
+Before starting the service for the first time, you need to setup the configuration file accordingly.  On EPEL/Fedora systems, the file is located in `/etc/heketi/heketi.json`.  On other Linux systems, the an example configuration file comes as part of the tar file.
 
 # Config file
 The config file has information required to run the Heketi server.  The config file must be in JSON format with the following settings:
@@ -26,6 +20,17 @@ The config file has information required to run the Heketi server.  The config f
         * keyfile: _string_, File with private ssh key
         * user: _string_, SSH user
     
-# Examples
+## Examples
 * [Mock setup](https://github.com/heketi/heketi/blob/master/etc/heketi.json)
 * [Functional test setup](https://github.com/heketi/heketi/blob/master/tests/functional/small/config/heketi.json)
+
+# Starting the server
+
+## Other Linux Systems
+To run the server you run the following command:
+
+```
+$ heketi -config=<config file>
+```
+
+The server will continue running in the foreground with all logs printed to standard output.
