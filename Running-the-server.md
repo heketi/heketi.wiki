@@ -19,12 +19,44 @@ The config file has information required to run the Heketi server.  The config f
     * sshexec: _map_, SSH configuration
         * keyfile: _string_, File with private ssh key
         * user: _string_, SSH user
-    
+
+## Notes
+* On EPEL/Fedora systems, the private ssh keyfile must be readable by `heketi` user.    
+
 ## Examples
 * [Mock setup](https://github.com/heketi/heketi/blob/master/etc/heketi.json)
 * [Functional test setup](https://github.com/heketi/heketi/blob/master/tests/functional/small/config/heketi.json)
 
 # Starting the server
+
+## EPEL7/Fedora
+To start Heketi, simply type:
+
+```
+# systemctl enable heketi
+# systemctl start heketi
+# systemctl status heketi
+```
+
+To see the logs, type:
+
+```
+journalctl -u heketi
+```
+
+## EPEL6
+To start Heketi, type:
+
+```
+# chkconfig --add heketi
+# service heketi start
+```
+
+To see the logs, type:
+
+```
+# less /var/log/heketi/heketi
+```
 
 ## Other Linux Systems
 To run the server you run the following command:
