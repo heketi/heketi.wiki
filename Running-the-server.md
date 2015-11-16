@@ -85,3 +85,6 @@ $ curl http://<server:port>/hello
 ```
 $ heketi-cli -server http://<server:port> -user <user> -secret <secret> cluster list
 ```
+
+# Next
+Please see [Topology Setup](Setting-up-the-topology)
