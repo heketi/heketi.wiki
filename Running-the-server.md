@@ -66,3 +66,18 @@ $ heketi -config=<config file>
 ```
 
 The server will continue running in the foreground with all logs printed to standard output.
+
+# Testing the configuration
+To test that the server is running, please type the following:
+
+* Using `curl` can be used if Heketi has not been setup with authentication:
+
+```
+$ curl http://<server:port>/hello
+```
+
+* Using heketi-cli
+
+```
+$ heketi-cli -server http://<server:port> -user <user> -secret <secret> cluster list
+```
