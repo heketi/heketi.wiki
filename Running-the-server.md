@@ -44,6 +44,8 @@ To see the logs, type:
 journalctl -u heketi
 ```
 
+The database will be installed in `/var/lib/heketi`.
+
 ## EPEL6
 To start Heketi, type:
 
@@ -57,6 +59,8 @@ To see the logs, type:
 ```
 # less /var/log/heketi/heketi
 ```
+
+The database will be installed in `/var/lib/heketi`.
 
 ## Other Linux Systems
 To run the server you run the following command:
