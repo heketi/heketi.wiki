@@ -10,7 +10,7 @@ The simple ring allocator is Heketi's first algorithm used to determine where to
 
 # Algorithm
 * Add the _Devices_ in the cluster are inserted into the _Db_.
-* Convert the _Db_ into _ClusterDevices_ using the following model:
+* Convert the _Db_ into _ClusterDevices_.  Using this new model, allows the algorithm to traverse the devices in the cluster to create _SortedList_.  The purpose of this list is to collect, and group on the elements according to their node location and failure domain.  The outcome is a list of lists of lists, portrayed as follows:
 
 ```
 +---------------------+
