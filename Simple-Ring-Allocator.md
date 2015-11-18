@@ -5,8 +5,9 @@ The simple ring allocator is Heketi's first algorithm used to determine where to
 * _Node_ = `[ D0, D1,... Dn ]`. A node is a list of Devices on that system.
 * _Zone_ = `[ N0, N1,... Nn ]`. A zone is a list of Nodes in a failure domain.
 * _Db_ = `[ Zone ][ Node ]( Device )`. The database contains all the devices in the cluster in an unordered format.
+* _ClusterDevices_ = `[ Z0, Z1,... Zn ]`. The entire database _Db_ is organized as a single list of _Zones_, which have a list of _Nodes_, which have _Devices_.  This is done for convenience as we organize the devices and create _SortedList_.
 * _SortedList_ = `[ D0, D1,... Dn ]`. The sorted list is what is returned to the caller where each device is ordered in the list according to its failure domain.  The caller is guaranteed that any device picked in the list, the next device in the list will be in a different failure domain (as long as there are multiple failure domains in the cluster).
 
 # Algorithm
-1. All the _Devices_ in the cluster are inserted into the _Db_.
-1. 
+* Add the _Devices_ in the cluster are inserted into the _Db_.
+* Convert 
