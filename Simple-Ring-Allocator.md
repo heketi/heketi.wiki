@@ -1,7 +1,7 @@
 The simple ring allocator is Heketi's first algorithm used to determine where to place bricks across a single cluster.  This algorithm will return Heketi a list of devices, where the order of devices have been arrange according to their failure domain.
 
 # Structures
-* _Device_ = `( Z, N, D )`.  A device is a tuple composed of `Zone`, `Node`, and `Device name` which uniquely identify the device across the cluster.
+* _Device_ = `( Z, N, D )`.  A device is a tuple composed of `Zone`, `Node`, and `Device` identifiers which uniquely identify the device across the cluster.
 * _Node_ = `[ D0, D1,... Dn ]`. A node is a list of Devices on that system.
 * _Zone_ = `[ N0, N1,... Nn ]`. A zone is a list of Nodes in a failure domain.
 * _Db_ = `[ Zone ][ Node ]( Device )`. The database contains all the devices in the cluster in an unordered format.
@@ -10,4 +10,26 @@ The simple ring allocator is Heketi's first algorithm used to determine where to
 
 # Algorithm
 * Add the _Devices_ in the cluster are inserted into the _Db_.
-* Convert 
+* Convert the _Db_ into _ClusterDevices_ using the following model:
+
+```
++---------------------+
+|                     |
+|   Z0, Z1, ... Zn    |
+|    +                |
++---------------------+
+     |
+     |
+     +-----> +------------------+
+             |                  |
+             |  N0, N1, ... Nn  |
+             |   +              |
+             +------------------+
+                 |
+                 |
+                 +----->+------------------+
+                        |                  |
+                        |  D0, D1, ... Dn  |
+                        |                  |
+                        +------------------+
+```
