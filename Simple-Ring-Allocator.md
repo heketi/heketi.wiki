@@ -12,6 +12,8 @@ The simple ring allocator is Heketi's algorithm used to determine where to place
 ]
 ```
 
+The caller would then go through the list, starting at index `0` to the end of the list, looking for disks which have the appropriate amount of space needed to allocate the brick.
+
 # Structures
 * _Device_ = `( Z, N, D )`.  A device is a tuple composed of `Zone`, `Node`, and `Device` identifiers which uniquely identify the device across the cluster. For example `(3, 'mynode', '/dev/sdc')`.
 * _Node_ = `[ D0, D1,... Dn ]`. A node is a list of _Devices_ on that system.
