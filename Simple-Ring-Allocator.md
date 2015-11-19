@@ -13,7 +13,7 @@ The simple ring allocator is Heketi's first algorithm used to determine where to
 # Algorithm
 Before starting, the database needs to be filled with _Devices_.  Each of these _Devices_ are added to _Db_ until a _DeviceList_ is requested.  Once a _DeviceList_ is requested, the allocator determines if it needs to calculate a new _Ring_.
 
-To create a new _Ring_, the allocator first reorganizes the information in the _Db_ as _ClusterDevices_.  Using this new model, allows the algorithm to traverse the devices in the cluster to create _SortedList_.  The purpose of this list is to collect, and group on the elements according to their node location and failure domain.  The outcome is a list of lists of lists, portrayed as follows:
+To create a new _Ring_, the allocator first reorganizes the information in the _Db_ as _ClusterDevices_.  Using this new model, allows the allocator to collect, and group on the elements according to their node location and failure domain.  The outcome is a list of lists of lists, portrayed as follows:
 
 ```
 +---------------------+
@@ -30,3 +30,5 @@ To create a new _Ring_, the allocator first reorganizes the information in the _
                         |  D0, D1, ... Dn  |
                         +------------------+
 ```
+
+Once _ClusterDevices_ have been created, a _Ring_ can be built ...
