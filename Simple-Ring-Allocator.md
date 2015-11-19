@@ -82,7 +82,7 @@ The new is calculated using the following algorithm shown in go-pseudo-code:
 
 ```go
 	// Determine position in the ring
-	index = Convert(UUID) % len(ring)
+	index = ConvertToInt(UUID) % len(ring)
 
 	// Create a new list starting at position
 	// 'index' in the ring.
