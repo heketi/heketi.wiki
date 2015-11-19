@@ -26,7 +26,7 @@ The caller would then go through the list, starting at index `0` to the end of t
 # Algorithm
 Before starting, the database needs to be filled with _Devices_, each of these added to _Db_. Once a _DeviceList_ is requested, the allocator determines if it needs to calculate a new _Ring_ according to the last time the _Db_ was modified.
 
-To create a new _Ring_, the allocator first reorganizes the information in the _Db_ as _ClusterDevices_.  Using this new model, allows the allocator to collect, and group all the elements according to their node location and failure domain.  The outcome is a list of lists of lists, portrayed as follows:
+To create a new _Ring_, the allocator first reorganizes the information in the _Db_ as _ClusterDevices_.  Using this new model, it allows the allocator to collect, and group all the elements according to their node location and failure domain.  The outcome is a list of lists of lists, portrayed as follows:
 
 ```
 +---------------------+
@@ -74,7 +74,7 @@ Once _ClusterDevices_ have been created, a _Ring_ is created using the following
 	}
 ```
 
-Once the algorithm is executed, the allocator saves this new _Ring_ until new devices are added to the _Db_.  As shown in the Overview, the ring contains the sequence of devices organized according to their failure domain.  This cannot be simple given to the caller, because it could cause an unbalanced utilization of the devices in the cluster.  To approximate a balance utilization, a new _DeviceList_ list based on the _Ring_ is returned to the caller.  The allocator is given a UUID by the caller which it uses to hash to an element location in the ring as shown in the figure below:
+Once the algorithm is executed, the allocator saves this new _Ring_ until new devices are added to the _Db_.  As shown in the Overview, the ring contains the sequence of devices organized according to their failure domain.  This list cannot be simply given to the caller, because it could cause an unbalanced utilization of the devices in the cluster.  To approximate a balance utilization, a new _DeviceList_ list based on the _Ring_ is returned to the caller using a UUID given by the caller which is used to hash to an element location in the ring as shown in the figure below:
 
 ![ring](https://github.com/heketi/heketi/wiki/images/ring.png)
 
