@@ -3,12 +3,12 @@ The simple ring allocator is Heketi's algorithm used to determine where to place
 
 ```
 [ 
-    {Zone3, Node 192.168.13.100, Device /dev/sda}, 
-    {Zone2, Node 192.168.12.100, Device /dev/sda}, 
-    {Zone4, Node 192.168.14.100, Device /dev/sda}, 
-    {Zone1, Node 192.168.11.100, Device /dev/sda}, 
-    {Zone3, Node 192.168.13.100, Device /dev/sdb}, 
-    {Zone2, Node 192.168.12.100, Device /dev/sdb}, 
+    {Zone3, Node 192.168.13.100, Device /dev/sda},
+    {Zone2, Node 192.168.12.100, Device /dev/sda},
+    {Zone4, Node 192.168.14.100, Device /dev/sda},
+    {Zone1, Node 192.168.11.100, Device /dev/sda},
+    {Zone3, Node 192.168.13.100, Device /dev/sdb},
+    {Zone2, Node 192.168.12.100, Device /dev/sdb}
 ]
 ```
 
