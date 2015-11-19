@@ -82,11 +82,11 @@ The new is calculated using the following algorithm shown in go-pseudo-code:
 
 ```go
 	// Determine position in the ring
-	index = ConvertToInt(UUID) % len(ring)
+	index := ConvertToInt(UUID) % len(ring)
 
 	// Create a new list starting at position
 	// 'index' in the ring.
-	DeviceList = ring[index:] + ring[:index]
+	DeviceList := ring[index:] + ring[:index]
 ```
 
 The caller is guaranteed that any device on any location in the list has the next device in the list will on a different failure domain..
