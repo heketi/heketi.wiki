@@ -21,7 +21,7 @@ The caller would then go through the list, starting at index `0` to the end of t
 * _Db_ = `{ Zone }{ Node }[ D0, D1,... Dn ]`. The database contains all the devices in the cluster in an unordered format.
 * _ClusterDevices_ = `[ Z0, Z1,... Zn ]`. The entire database _Db_ is organized as a single list of _Zones_, which have a list of _Nodes_, which have _Devices_.  This is done for convenience as we organize the devices and create _SortedList_.
 * _Ring_ = `[ D0, D1,... Dn ]`. The ring is a single list composed of all the _Devices_ available in the cluster.  It is ordered in such a manner that each contiguous element is on a different failure domain.  
-* _DeviceList_ = `[ D0, D1,... Dn ]`.  A list returned to the caller according to the hash pointer index location in the _Ring_. The caller provides a UUID which is used to determine the index to an element of _Ring_, where **_DeviceList_ = _Ring_[index:] + _Ring_[:index]**.  The caller is guaranteed that any device on any location in the list has the next device in the list will on a different failure domain (as long as there are multiple failure domains in the cluster).
+* _DeviceList_ = `[ D0, D1,... Dn ]`.  A list returned to the caller according to the hash pointer index location in the _Ring_.
 
 # Algorithm
 Before starting, the database needs to be filled with _Devices_, each of these added to _Db_. Once a _DeviceList_ is requested, the allocator determines if it needs to calculate a new _Ring_ according to the last time the _Db_ was modified.
@@ -77,3 +77,16 @@ Once _ClusterDevices_ have been created, a _Ring_ is created using the following
 Once the algorithm is executed, the allocator saves this new _Ring_ until new devices are added to the _Db_.  As shown in the Overview, the ring contains the sequence of devices organized according to their failure domain.  This cannot be simple given to the caller, because it could cause an unbalanced utilization of the devices in the cluster.  To approximate a balance utilization, a new _DeviceList_ list based on the _Ring_ is returned to the caller.  The allocator is given a UUID by the caller which it uses to hash to an element location in the ring as shown in the figure below:
 
 ![ring](https://github.com/heketi/heketi/wiki/images/ring.png)
+
+The new is calculated using the following algorithm shown in go-pseudo-code:
+
+```go
+	// Determine position in the ring
+	index = Convert(UUID) % len(ring)
+
+	// Create a new list starting at position
+	// 'index' in the ring.
+	DeviceList = ring[index:] + ring[:index]
+```
+
+The caller is guaranteed that any device on any location in the list has the next device in the list will on a different failure domain..
