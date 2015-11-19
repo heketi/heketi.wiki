@@ -2,7 +2,7 @@
 The simple ring allocator is Heketi's algorithm used to determine where to place bricks across a single cluster.  The goal of the algorithm is to return to the caller a list of devices, where the order of devices have been arrange according to their failure domain.  For example, the caller could receive a list like the following:
 
 ```
- [ 
+[ 
     {Zone3, Node 192.168.13.100, Device /dev/sda}, 
     {Zone2, Node 192.168.12.100, Device /dev/sda}, 
     {Zone4, Node 192.168.14.100, Device /dev/sda}, 
