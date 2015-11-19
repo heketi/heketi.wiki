@@ -47,7 +47,7 @@ To create a new _Ring_, the allocator first reorganizes the information in the _
 Once _ClusterDevices_ have been created, a _Ring_ is created using the following algorithm represented as go-pseudo-code:
 
 ```go
-	// Organize data
+		// Organize data
 	zones := ClusterDevices()
 
 	// Initialize ring
@@ -68,8 +68,8 @@ Once _ClusterDevices_ have been created, a _Ring_ is created using the following
 		node := i % len(zones[zone])
 
 		ring += zones[zone][node].pop()
-	}
 
-	// If zones[zone][node] is empty, delete it.
-	// If zones[zone] is empty, delete it.
+		// If zones[zone][node] is empty, delete it.
+		// If zones[zone] is empty, delete it.
+	}
 ```
