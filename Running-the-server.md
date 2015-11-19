@@ -25,7 +25,7 @@ The config file has information required to run the Heketi server.  The config f
 
 ## Examples
 * [Mock setup](https://github.com/heketi/heketi/blob/master/etc/heketi.json)
-* [Functional test setup](https://github.com/heketi/heketi/blob/master/tests/functional/small/config/heketi.json)
+* [Functional test setup](https://github.com/heketi/heketi/blob/master/tests/functional/large/config/heketi.json)
 
 # Starting the server
 
