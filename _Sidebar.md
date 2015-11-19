@@ -2,6 +2,7 @@
 * [Home](https://github.com/heketi/heketi/wiki)
 * [Filing a bug](Filing-a-bug)
 * [Architecture](Architecture)
+    * [Simple Allocator](Simple-Ring-Allocator)
 * [Development Guide](Development-Guide)
     * [API](API)
     * [Client Libraries](Client-libraries)
