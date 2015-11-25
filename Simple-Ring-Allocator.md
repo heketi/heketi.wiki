@@ -74,7 +74,7 @@ Once _ClusterDevices_ have been created, a _Ring_ is created using the following
 	}
 ```
 
-Once the algorithm is executed, the allocator saves this new _Ring_ until new devices are added to the _Db_.  As shown in the Overview, the ring contains the sequence of _Devices_ organized according to their failure domain.  This list cannot simply be given to the caller, because it would cause an unbalanced utilization of the devices in the cluster.  To approximate a balance utilization, a new _DeviceList_ list based on the _Ring_ is returned to the caller using a UUID given by the caller which is used to hash to an element location in the ring as shown in the figure below:
+Once the algorithm is executed, the allocator saves this new _Ring_ until new devices are added to the _Db_.  As shown in the Overview, the ring contains the sequence of _Devices_ organized according to their failure domain.  This list cannot simply be given to the caller, because it would cause an unbalanced utilization of the devices in the cluster.  Instead a new _DeviceList_ list based on the _Ring_ is returned to the caller to approximate a balance utilization.  This is achieved hashing the UUID given by the caller to an element location in the ring as shown in the figure below:
 
 ![ring](https://github.com/heketi/heketi/wiki/images/ring.png)
 
