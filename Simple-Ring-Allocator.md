@@ -89,4 +89,4 @@ The new list is calculated using the following algorithm shown in go-pseudo-code
 	DeviceList := ring[index:] + ring[:index]
 ```
 
-The caller is guaranteed that any device on any location in the list has the next device in the list will on a different failure domain..
+The caller is guaranteed that any device on any location in the list has the next device on a different failure domain.
