@@ -270,7 +270,6 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
     "devices": [
         {
             "name": "/dev/sdh",
-            "weight": 100,
             "storage": {
                 "total": 2000000,
                 "free": 2000000,
@@ -316,14 +315,12 @@ The `devices` endpoint allows management of raw devices in the cluster.
 * **JSON Request**:
     * node: _string_, UUID of node which the devices belong to.
     * name: _string_, Device name
-    * weight: _int_, Device weight.  The relative weight of the device in comparison to other devices. See [Ring](http://docs.openstack.org/developer/swift/overview_ring.html#list-of-devices).
     * Example:
 
 ```json
 {
     "node": "714c510140c20e808002f2b074bc0c50",
-    "name": "/dev/sdb",
-    "weight": 100
+    "name": "/dev/sdb"
 }
 ```
 
@@ -336,7 +333,6 @@ The `devices` endpoint allows management of raw devices in the cluster.
 * **JSON Response**:
     * name: _string_, Name of device
     * id: _string_, UUID of device
-    * weight: _int_, Weight of device relative to other devices.  See [Ring](http://docs.openstack.org/developer/swift/overview_ring.html#list-of-devices)
     * total: _uint64_, Total storage in KB
     * free: _uint64_, Available storage in KB
     * used: _uint64_, Allocated storage in KB
@@ -349,7 +345,6 @@ The `devices` endpoint allows management of raw devices in the cluster.
 ```json
 {
     "name": "/dev/sdh",
-    "weight": 100,
     "storage": {
         "total": 1000000,
         "free": 1000000,
