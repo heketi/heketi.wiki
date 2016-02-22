@@ -13,5 +13,8 @@ See [Demo](Demo)
 ### Talk: Heketi Introduction @ Gluster.Next: September 28, 2015
 [![heketi_intro](http://img.youtube.com/vi/iBFfHv4bne8/1.jpg)](https://youtu.be/iBFfHv4bne8?t=225)
 
+### Talk: Devconf.cz 2016
+[![image](https://img.youtube.com/vi/jpkG4wciy4U/3.jpg)](https://www.youtube.com/watch?v=jpkG4wciy4U) [Slides](https://github.com/lpabon/go-slides)
+
 # Notes
 > [1] https://github.com/heketi/heketi/issues/207
