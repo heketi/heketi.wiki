@@ -6,6 +6,7 @@
 * [Development Guide](Development-Guide)
     * [API](API)
     * [Client Libraries](Client-libraries)
+    * [Testing](Testing)
 * [Usage Guide](Usage-Guide)
     * [Installation](Installation)
     * [Running the server](Running-the-server)
