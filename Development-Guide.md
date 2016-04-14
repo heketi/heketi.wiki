@@ -41,7 +41,7 @@ If you have enabled [Travis CI](https://travis-ci.org) on your repo, then the pa
 ## Creating A Pull Request 
 When you are satisfied with your changes, you will then need to go to your repo in GitHub.com create a pull request for your branch. 
 
-> NOTE: You will need to provide unit tests for your changes. 
+> NOTE: You will need to provide unit tests for your changes.
 
 ### Squashing multiple commits into one 
 If your branch has more than 5 commits, you may want to squash your many commits into a single commit to send as your pull request.  To do this, we will create a new branch from the one which has the change, squash the commits into one, then submit this new branch as a pull request.  Here are the steps for a branch called `hellopatch`:
@@ -88,6 +88,14 @@ pick bf34223 twentythree
 
 1. `git push github hellopatch_pr`
 
+## Reviewing a patch request
+Let's say you want to verify a pull request in GitHub does what is supposed to.  You will need to get the pull request onto your local machine.  Let's say you want to download the pull request into a branch called pr_{id} where {id} is the pull request id.  Here is an example for downloading a pull request with the id of 5.
+
+```
+$ PULL_REQUEST_ID=5
+$ git fetch origin pull/${PULL_REQUEST_ID}/head:pr_${PULL_REQUEST_ID}
+$ git checkout pr_${PULL_REQUEST_ID}
+```
 
 ## Running the server.
 
