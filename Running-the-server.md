@@ -12,6 +12,8 @@ The config file has information required to run the Heketi server.  The config f
     * user: _map_, Settings for the Heketi volume requests access user
         * key: _string_, Shared secret
 * glusterfs: _map_, GlusterFS settings
+    * loglevel: _string_, Set log level.  Possible values are:
+        * none, critical, error, warning, info, debug
     * executor: _string_, Determines the type of command executor to use.  Possible values are:
         * **mock**: Does not send any commands out to servers. Can be used for development and tests
         * **ssh**: Sends commands to real systems over ssh
@@ -19,6 +21,7 @@ The config file has information required to run the Heketi server.  The config f
     * sshexec: _map_, SSH configuration
         * keyfile: _string_, File with private ssh key
         * user: _string_, SSH user
+        * port: _string_, SSH port number
 
 ## Advanced Options
 The following configuration options should only be set on advanced configurations.
