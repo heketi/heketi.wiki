@@ -14,7 +14,7 @@ The config file has information required to run the Heketi server.  The config f
 * glusterfs: _map_, GlusterFS settings
     * loglevel: _string_, Set log level.  Possible values are:
         * none, critical, error, warning, info, debug
-    * executor: _string_, Determines the type of command executor to use.  Possible values are:
+    * executor: _string_, Determines the type of command executor to use.  Environment variable HEKETI_EXECUTOR can also be used to customize executor type.  Possible values are:
         * **mock**: Does not send any commands out to servers. Can be used for development and tests
         * **ssh**: Sends commands to real systems over ssh
         * **kubernetes**: Communicate with GlusterFS containers over Kubernetes exec
