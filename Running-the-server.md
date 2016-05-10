@@ -17,11 +17,21 @@ The config file has information required to run the Heketi server.  The config f
     * executor: _string_, Determines the type of command executor to use.  Possible values are:
         * **mock**: Does not send any commands out to servers. Can be used for development and tests
         * **ssh**: Sends commands to real systems over ssh
+        * **kubernetes**: Communicate with GlusterFS containers over Kubernetes exec
     * db: _string_, Location of Heketi database
     * sshexec: _map_, SSH configuration
         * keyfile: _string_, File with private ssh key
         * user: _string_, SSH user
         * port: _string_, SSH port number
+        * fstab: _string_, Fstab file where to store mount points
+    * kubexec: _map_, Kubernetes configuration
+        * host: _string_, Kubernetes API host.  Example `https://myhost:8443`.  Can also be use using environment variable HEKETI_KUBE_APIHOST
+        * cert: _string_, Certificate file to for HTTPS connection. Can also be use using environment variable HEKETI_KUBE_CERTFILE
+        * insecure: _bool_, Insecure HTTPS access, only use during testing. Can also be use using environment variable HEKETI_KUBE_INSECURE to _y_.
+        * user: _string_, OpenShift/Kubernetes user to access Kubernetes API server. Can also be use using environment variable HEKETI_KUBE_USER.
+        * password: _string_, Password for _user_. Can also be use using environment variable HEKETI_KUBE_PASSWORD.
+        * namespace: _string_, Kubernetes namespace or OpenShift project where GlusterFS containers/Pods are running. Can also be use using environment variable HEKETI_KUBE_NAMESPACE.
+        * fstab: _string_, Fstab file where to store mount points
 
 ## Advanced Options
 The following configuration options should only be set on advanced configurations.
