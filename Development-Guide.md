@@ -24,6 +24,9 @@ For more information about working with Github and Go please visit [blog.campoy.
 ## Editors
 Our favorite editor is Sublime Text using the GoSublime package, but there are many others.  Please see [Geekmonkey.org](http://geekmonkey.org/2012/09/comparison-of-ides-for-google-go/) for an introduction to Go editors.
 
+## Builds
+If you use golang 1.6+ you will need to set the environment variable GO15VENDOREXPERIMENT=0.
+
 ## Workflow
 Here is a guide on how to work on a new patch.  In this example, we will work on a patch called *hellopatch*:
 
