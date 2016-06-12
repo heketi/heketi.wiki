@@ -446,7 +446,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
         * glusterfs: _map_, Mount point information for native GlusterFS FUSE mount
             * device: _string_, Mount point used for native GlusterFS FUSE mount
             * options: _map_, Optional mount options to use
-                * backupvolfile-servers: _string_, List of backup volfile servers [[1](https://www.mankier.com/8/mount.glusterfs)] [[2](https://access.redhat.com/documentation/en-US/Red_Hat_Storage/2.0/html/Administration_Guide/chap-Administration_Guide-GlusterFS_Client.html#sect-Administration_Guide-GlusterFS_Client-GlusterFS_Client-Mounting_Volumes)] [[3](http://blog.gluster.org/category/mount-glusterfs/)].  It is up to the calling service to determine which of the volfile servers to use in the actual mount command.
+                * backup-volfile-servers: _string_, List of backup volfile servers [[1](https://www.mankier.com/8/mount.glusterfs)] [[2](https://access.redhat.com/documentation/en-US/Red_Hat_Storage/2.0/html/Administration_Guide/chap-Administration_Guide-GlusterFS_Client.html#sect-Administration_Guide-GlusterFS_Client-GlusterFS_Client-Mounting_Volumes)] [[3](http://blog.gluster.org/category/mount-glusterfs/)].  It is up to the calling service to determine which of the volfile servers to use in the actual mount command.
     * brick: _array of maps_, Bricks used to create volume. See [Device Information](#device_info) for brick JSON description
     * Example:
 
@@ -470,7 +470,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
         "glusterfs": {
             "device": "192.168.1.103:vol_70927734601288237463aa",
             "options": {
-                "backupvolfile-servers": "192.168.1.103,192.168.101"
+                "backup-volfile-servers": "192.168.1.103,192.168.101"
             }
         }
     },
