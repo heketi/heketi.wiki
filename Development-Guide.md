@@ -35,8 +35,14 @@ Here is a guide on how to work on a new patch.  In this example, we will work on
 1. `glock sync github.com/heketi/heketi`
 1. `git checkout -b hellopatch`
 
-Do your work here and commit.  Make sure to add unit tests to test your work.  To run the unit tests, you can type `go test -v ./...` from the top of the tree.  You can also run just the new unit test by running the following command:  `go test -v -run <TestName>`
+Do your work here and commit.  
 
+### Tests
+Make sure to add unit tests to test your work.  To run the unit tests, you can type `go test -v ./...` from the top of the tree.  You can also run just the new unit test by running the following command:  `go test -v -run <TestName>`.
+
+You should also execute the functional tests on your system. Depending on the mount memory you have, if you have 16G or more, then you can run the entire suite.  If you have 8 G or less, only run the TestSmokeTest.  See [Functional Tests](https://github.com/heketi/heketi/tree/master/tests/functional) for more information.
+
+### Submitting the patch
 Once you are ready to push, you will type the following:
 
 1. `git push github hellopatch`
