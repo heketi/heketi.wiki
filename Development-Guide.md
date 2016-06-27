@@ -11,8 +11,7 @@ Heketi is written in Go and if you are new to the language, it is *highly* encou
 1. Type: `mkdir -p $GOPATH/src/github.com/heketi`
 1. Type: `cd $GOPATH/src/github.com/heketi`
 1. Type: `git clone https://github.com/heketi/heketi.git`
-1. Type: `go get github.com/robfig/glock`
-1.  Type: `glock sync github.com/heketi/heketi`
+1. Type: `go get github.com/tools/godep`
 
 Now you need to setup your repo where you will be pushing your changes into:
 
@@ -25,20 +24,19 @@ For more information about working with Github and Go please visit [blog.campoy.
 Our favorite editor is Sublime Text using the GoSublime package, but there are many others.  Please see [Geekmonkey.org](http://geekmonkey.org/2012/09/comparison-of-ides-for-google-go/) for an introduction to Go editors.
 
 ## Builds
-If you use golang 1.6+ you will need to set the environment variable GO15VENDOREXPERIMENT=0.
+From the top of the Heketi source tree, type: `make`
 
 ## Workflow
 Here is a guide on how to work on a new patch.  In this example, we will work on a patch called *hellopatch*:
 
 1. `git checkout master`
 1. `git pull`
-1. `glock sync github.com/heketi/heketi`
 1. `git checkout -b hellopatch`
 
 Do your work here and commit.  
 
 ### Tests
-Make sure to add unit tests to test your work.  To run the unit tests, you can type `go test -v ./...` from the top of the tree.  You can also run just the new unit test by running the following command:  `go test -v -run <TestName>`.
+Make sure to add unit tests to test your work.  To run the unit tests, you can type `godep go test -v ./...` from the top of the tree.  You can also run just the new unit test by running the following command:  `godep go test -v -run <TestName>`.
 
 You should also execute the functional tests on your system. Depending on the mount memory you have, if you have 16G or more, then you can run the entire suite.  If you have 8 G or less, only run the TestSmokeTest.  See [Functional Tests](https://github.com/heketi/heketi/tree/master/tests/functional) for more information.
 
@@ -61,7 +59,6 @@ If your branch has more than 5 commits, you may want to squash your many commits
 
 1. `git checkout master`
 1. `git pull`
-1. `glock sync github.com/heketi/heketi`
 1. `git checkout hellopatch`
 1. `git merge master`
 
