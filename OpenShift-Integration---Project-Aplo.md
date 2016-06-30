@@ -147,6 +147,9 @@ Create a sample `index.html` file:
 
 ```
 $ oc rsh nginx
-nginx $ echo 'I love GlusterFS!' > /usr/share/nginx/html
-
+# df -h
+# echo 'I love GlusterFS!' > /usr/share/nginx/html/index.html
+# exit
+$ curl http://<address to nginx service>
+I love GlusterFS!
 ```
