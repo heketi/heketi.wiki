@@ -33,8 +33,38 @@ The following setup assumes that you will be using a client machine to communica
 * Get the appropriate repo for your operating system from [Copr](https://copr.fedorainfracloud.org/coprs/lpabon/Heketi/).  Note, this is only temporary until the final version is available on the main Fedora/CentOS channels.
 * Install the packages `heketi-templates heketi-client`
 
-
 ## Deployment
+
+Create a project for the storage containers:
+
+```
+$ oc new-project aplo
+```
+
+Make sure to allow privileged containers in the new project (on Atomic, you may need to do this command on the master for the `aplo` project):
+
+```
+$ oadm policy add-scc-to-user privileged -z default
+```
+
+Register the Heketi and GlusterFS OpenShift templates:
+
+```
+$ oc create -f /usr/share/heketi/templates
+```
+
+Show the node names:
+
+```
+$ oc get nodes
+```
+
+Deploy GlusterFS container by doing the following for each node which will run GlusterFS:
+
+```
+$ oc process glusterfs -v GLUSTERFS_NODE=<node name as shown above> | oc create -f -
+```
+
 
 # Usage
 
