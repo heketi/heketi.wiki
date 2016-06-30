@@ -9,6 +9,7 @@
     * [Testing](Testing)
 * [Usage Guide](Usage-Guide)
     * [Installation](Installation)
+        * [Standalone Installation](Standalone-Installation)
     * [Running the server](Running-the-server)
     * [Topology setup](Setting-up-the-topology)
     * [Creating a volume](Create-a-volume)
