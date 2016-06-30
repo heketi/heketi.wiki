@@ -65,6 +65,59 @@ Deploy GlusterFS container by doing the following for each node which will run G
 $ oc process glusterfs -v GLUSTERFS_NODE=<node name as shown above> | oc create -f -
 ```
 
+Deploy the bootstrap Heketi container which will be used to setup the database:
+
+```
+$ oc process deploy-heketi -v \
+         HEKETI_KUBE_NAMESPACE=aplo \
+         HEKETI_KUBE_APIHOST=https://<host of OpenShift master and port> \
+         HEKETI_KUBE_INSECURE=y \
+         HEKETI_KUBE_USER=<cluster admin username> \
+         HEKETI_KUBE_PASSWORD=<cluster admin password> | oc create -f -
+```
+
+Wait until all services are up, check Heketi communication:
+
+```
+$ curl http://<address to deploy-heketi service>/hello
+```
+
+It should return:
+
+```
+Hello from Heketi
+```
+
+Register your [Topology](Setting-up-the-topology) with the bootstrap Heketi:
+
+```
+$ heketi-cli http://<address to deploy-heketi service> topology load --json=<topology file>
+```
+
+Setup storage volume for Heketi database:
+
+```
+$ heketi-cli http://<address to deploy-heketi service> setup-openshift-heketi-storage
+$ oc create -f heketi-storage.json
+```
+
+Wait until the job is complete then delete the bootstrap Heketi:
+
+```
+$ oc delete all,job,template,secret --selector="deploy-heketi"
+```
+
+Install Heketi service:
+
+```
+$ oc process deploy-heketi -v \
+         HEKETI_KUBE_NAMESPACE=aplo \
+         HEKETI_KUBE_APIHOST=https://<host of OpenShift master and port> \
+         HEKETI_KUBE_INSECURE=y \
+         HEKETI_KUBE_USER=<cluster admin username> \
+         HEKETI_KUBE_PASSWORD=<cluster admin password> | oc create -f -
+```
 
 # Usage
 
+Coming soon...
