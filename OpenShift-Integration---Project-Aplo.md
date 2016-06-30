@@ -30,7 +30,7 @@ The following setup assumes that you will be using a client machine to communica
 
 ## Installation
 
-* Get the appropriate repo for your operating system from [Copr](https://copr.fedorainfracloud.org/coprs/lpabon/Heketi/).  Note, this is only temporary until the final version is available on the main Fedora/CentOS channels.
+* Install the appropriate repo for your operating system from [Copr](https://copr.fedorainfracloud.org/coprs/lpabon/Heketi/).  Note, this is only temporary until the final version is available on the main Fedora/CentOS channels.
 * Install the packages `heketi-templates heketi-client`
 
 ## Deployment
@@ -76,6 +76,12 @@ $ oc process deploy-heketi -v \
          HEKETI_KUBE_PASSWORD=<cluster admin password> | oc create -f -
 ```
 
+Wait until the deploy-heketi pod is running, then note the exported name for your the deploy-heketi service:
+
+```
+$ oc status
+```
+
 Wait until all services are up, check Heketi communication:
 
 ```
@@ -113,9 +119,15 @@ Install Heketi service:
 $ oc process heketi -v \
          HEKETI_KUBE_NAMESPACE=aplo \
          HEKETI_KUBE_APIHOST=https://<host of OpenShift master and port> \
-         HEKETI_KUBE_INSECURE=y \
+         HEKETI_KUBE_INSECGetURE=y \
          HEKETI_KUBE_USER=<cluster admin username> \
          HEKETI_KUBE_PASSWORD=<cluster admin password> | oc create -f -
+```
+
+Wait until the Heketi service is up, then note the exported DNS name for Heketi:
+
+```
+$ oc status
 ```
 
 # Usage Example
@@ -126,6 +138,12 @@ Download the example application:
 
 ```
 $ wget https://raw.githubusercontent.com/lpabon/aplo-demo/master/nginx.yml
+```
+
+Because nginx container sets up a USER in their Dockerfile, you will need to run the following command on the master:
+
+```
+$ oadm policy add-scc-to-group anyuid system:authenticated
 ```
 
 Create a 100G volume for nginx:
@@ -141,6 +159,12 @@ Bring up nginx application:
 
 ```
 $ oc create -f nginx
+```
+
+Wait until the nginx application is up and running, then note the exported DNS name for the nginx service:
+
+```
+$ oc status
 ```
 
 Create a sample `index.html` file:
