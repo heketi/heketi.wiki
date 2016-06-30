@@ -9,7 +9,7 @@ Demo can be seen at [asciinema.org](https://asciinema.org/a/50531)
 * OpenShift cluster must be up and running
 * OpenShift router must be created and DNS setup
 * A cluster-admin user created
-* At least three OpenShift nodes must be storage nodes with at least one raw device per node[a]
+* At least three OpenShift nodes must be storage nodes with at least one raw device per node
 * Non-Atomic systems: All OpenShift nodes must have glusterfs-client RPM installed which should match the version of GlusterFS server running in the containers
 * OpenShift nodes which are to be used with GlusterFS must have the correct ports opened for GlusterFS communication. On each Openshift minion that will host a glusterfs container, add the following rules to `/etc/sysconfig/iptables`:
 
@@ -23,6 +23,7 @@ Demo can be seen at [asciinema.org](https://asciinema.org/a/50531)
 # Setup
 
 ## Installation
+
 
 ## Deployment
 
