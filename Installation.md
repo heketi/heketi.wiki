@@ -1,36 +1,5 @@
 # Overview
-Heketi can be installed on any system as long as it has access to all storage nodes that it will be required to manage.  Also, please keep in mind that the database today is a single point of failure, so it must be installed in a safe location (see [#208](https://github.com/heketi/heketi/issues/208)).
+There are two types of installations for Heketi:
 
-# EPEL/Fedora Installation
-To install Heketi on an EPEL/Fedora please type the following:
-
-* Fedora: 
-
-```
-# dnf install heketi
-```
-
-* EPEL
-
-```
-# yum install heketi
-```
-
-
-
-# Other Linux Systems
-Download the latest Heketi version from [Releases](https://github.com/heketi/heketi/releases). For example:
-
-```
-$ wget https://github.com/heketi/heketi/releases/download/1.0.0/heketi-1.0.0.linux.amd64.tar.gz
-$ tar xzvf heketi-1.0.1.linux.amd64.tar.gz
-$ cd heketi
-$ ./heketi -version
-Heketi v1.0.1
-```
-
-# Installing as a container
-You can also install Heketi as a container.  Please see https://hub.docker.com/r/heketi/heketi for more information
-
-# Next
-Please visit [Running the server](Running-the-server)
+* OpenShift Integration: New in v2.0, Heketi can now be used to manage GlusterFS containers deployed in an OpenShift Cluster.
+* Standalone Installation: This method allows a Heketi to be installed on a system to manage GlusterFS storage nodes.
