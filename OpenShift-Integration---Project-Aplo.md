@@ -110,7 +110,7 @@ $ oc delete all,job,template,secret --selector="deploy-heketi"
 Install Heketi service:
 
 ```
-$ oc process deploy-heketi -v \
+$ oc process heketi -v \
          HEKETI_KUBE_NAMESPACE=aplo \
          HEKETI_KUBE_APIHOST=https://<host of OpenShift master and port> \
          HEKETI_KUBE_INSECURE=y \
@@ -118,6 +118,35 @@ $ oc process deploy-heketi -v \
          HEKETI_KUBE_PASSWORD=<cluster admin password> | oc create -f -
 ```
 
-# Usage
+# Usage Example
 
-Coming soon...
+Normally you would need to setup another project for an applications, and setup the appropriate [endpoints and services](https://github.com/kubernetes/kubernetes/tree/master/examples/glusterfs).  As an example, you will create an application in the same project as above using the endpoints and service already registered.
+
+Download the example application:
+
+```
+$ wget https://raw.githubusercontent.com/lpabon/aplo-demo/master/nginx.yml
+```
+
+Create a 100G volume for nginx:
+
+```
+$ export HEKETI_CLI_SERVER=http://<address to heketi service>
+$ heketi-cli volume create --size=100 \
+  --persistent-volume \
+  --persistent-volume-endpoint=heketi-storage-endpoints | oc create -f -
+```
+
+Bring up nginx application:
+
+```
+$ oc create -f nginx
+```
+
+Create a sample `index.html` file:
+
+```
+$ oc rsh nginx
+nginx $ echo 'I love GlusterFS!' > /usr/share/nginx/html
+
+```
