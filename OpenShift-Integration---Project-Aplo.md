@@ -1,4 +1,7 @@
 # Overview
+
+![overview]([demo](https://github.com/heketi/heketi/wiki/images/aplo_arch.png)
+
 This guide enables the integration, deployment, and management of GlusterFS containerized storage nodes in an OpenShift cluster.  This will enables OpenShift administrators two provide their users with reliable, shared storage.
 
 # Demo
@@ -21,8 +24,14 @@ This guide enables the integration, deployment, and management of GlusterFS cont
 ```
 
 # Setup
+The following setup assumes that you will be using a client machine to communicate with the OpenShift cluser as shown:
+
+![setup](https://github.com/heketi/heketi/wiki/images/aplo_install.png)
 
 ## Installation
+
+* Get the appropriate repo for your operating system from [Copr](https://copr.fedorainfracloud.org/coprs/lpabon/Heketi/).  Note, this is only temporary until the final version is available on the main Fedora/CentOS channels.
+* Install the packages `heketi-templates heketi-client`
 
 
 ## Deployment
