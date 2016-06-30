@@ -62,7 +62,7 @@ $ oc get nodes
 Deploy GlusterFS container by doing the following for each node which will run GlusterFS:
 
 ```
-$ oc process glusterfs -v GLUSTERFS_NODE=<node name as shown above> | oc create -f -
+$ oc process glusterfs -v GLUSTERFS_NODE=<name of a node to use glusterfs as shown above> | oc create -f -
 ```
 
 Deploy the bootstrap Heketi container which will be used to setup the database:
