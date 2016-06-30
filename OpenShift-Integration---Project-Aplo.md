@@ -1,6 +1,6 @@
 # Overview
 
-![overview]([demo](https://github.com/heketi/heketi/wiki/images/aplo_arch.png)
+![overview](https://github.com/heketi/heketi/wiki/images/aplo_arch.png)
 
 This guide enables the integration, deployment, and management of GlusterFS containerized storage nodes in an OpenShift cluster.  This will enables OpenShift administrators two provide their users with reliable, shared storage.
 
