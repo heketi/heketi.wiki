@@ -7,6 +7,8 @@ This guide enables the integration, deployment, and management of GlusterFS cont
 # Demo
 [![demo](https://github.com/heketi/heketi/wiki/images/aplo_demo.png)](https://asciinema.org/a/50531)
 
+For simplicity, you can deploy an OpenShift cluster using the configured [Heketi Vagrant Demo](https://github.com/heketi/vagrant-heketi)
+
 # Requirements
 
 * OpenShift cluster must be up and running
