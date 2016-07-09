@@ -43,9 +43,10 @@ Create a project for the storage containers:
 $ oc new-project aplo
 ```
 
-Make sure to allow privileged containers in the new project (on Atomic, you may need to do this command on the master for the `aplo` project):
+Make sure to allow privileged containers in the new project (on Atomic, you may need to do this command on the master for the `aplo` project). On the master, run the following:
 
 ```
+$ oc project aplo
 $ oadm policy add-scc-to-user privileged -z default
 ```
 
