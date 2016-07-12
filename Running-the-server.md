@@ -102,7 +102,7 @@ $ curl http://<server:port>/hello
 * Using heketi-cli
 
 ```
-$ heketi-cli -server http://<server:port> -user <user> -secret <secret> cluster list
+$ heketi-cli --server http://<server:port> --user <user> --secret <secret> cluster list
 ```
 
 # Next
