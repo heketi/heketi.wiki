@@ -1,5 +1,5 @@
 # Overview
-The simple ring allocator is Heketi's algorithm used to determine where to place bricks across a single cluster.  The goal of the algorithm is to return to the caller a list of devices, where the order of devices have been arrange according to their failure domain.  For example, the caller could receive a list like the following:
+The simple ring allocator is Heketi's algorithm used to determine where to place bricks across a single cluster.  The goal of the algorithm is to return to the caller a list of devices, where the order of devices have been arranged according to their failure domain.  For example, the caller could receive a list like the following:
 
 ```
 [ 
