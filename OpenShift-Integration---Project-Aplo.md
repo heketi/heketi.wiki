@@ -122,7 +122,7 @@ Install Heketi service:
 $ oc process heketi -v \
          HEKETI_KUBE_NAMESPACE=aplo \
          HEKETI_KUBE_APIHOST=https://<host of OpenShift master and port> \
-         HEKETI_KUBE_INSECGetURE=y \
+         HEKETI_KUBE_INSECURE=y \
          HEKETI_KUBE_USER=<cluster admin username> \
          HEKETI_KUBE_PASSWORD=<cluster admin password> | oc create -f -
 ```
