@@ -58,7 +58,8 @@ func main() {
 }
 ```
 
-For more examples see the Heketi cli client: https://github.com/heketi/heketi/tree/master/client/cli/go/cmds.
+For more examples see the (Heketi cli client([https://github.com/heketi/heketi/tree/master/client/cli/go/cmds].
+
 * Source: https://github.com/heketi/heketi/tree/master/client/api/go-client
 
 ## Python Client Library
