@@ -1,5 +1,6 @@
 # Contents
 * [Overview](#overview)
+* [Development](#development)
 * [Authentication Model](#authentication)
 * [Asynchronous Operations](#async)
 * [API](#api)
@@ -26,6 +27,43 @@
 <a name="overview" />
 # Overview
 Heketi provides a RESTful management interface which can be used to manage the life cycle of GlusterFS volumes.  The goal of Heketi is to provide a simple way to create, list, and delete GlusterFS volumes in multiple storage clusters.  Heketi intelligently will manage the allocation, creation, and deletion of bricks throughout the disks in the cluster.  Heketi first needs to learn about the topologies of the clusters before satisfying any requests.  It organizes data resources into the following: Clusters, contain Nodes, which contain Devices, which will contain Bricks.
+
+<a name="development" />
+# Development
+To communicate with the Heketi service, you will need to either use a client library or directly communicate with the REST endpoints.  The following client libraries are supported: Go, Python
+
+## Go Client Library
+Here is a small example of how to use the Go client library:
+
+```go
+
+import (
+	"fmt"
+	"github.com/heketi/heketi/client/api/go-client"
+)
+
+func main() {
+	// Create a client
+	heketi := client.NewClient(options.Url, options.User, options.Key)
+
+	// List clusters
+	list, err := heketi.ClusterList()
+	if err != nil {
+		return err
+	}
+
+	output := strings.Join(list.Clusters, "\n")
+	fmt.Fprintf(stdout, "Clusters:\n%v\n", output)
+	return nil
+}
+```
+
+For more examples see the Heketi cli client: https://github.com/heketi/heketi/tree/master/client/cli/go/cmds.
+* Source: https://github.com/heketi/heketi/tree/master/client/api/go-client
+
+## Python Client Library
+The python client library can be installed either from the source or by installing the `python-heketi` package in Fedora/RHEL.  The source is available https://github.com/heketi/heketi/tree/master/client/api/python , and for examples, please check out the (unit tests)[https://github.com/heketi/heketi/blob/master/client/api/python/test/unit/test_client.py]
+
 
 <a name="authentication" />
 # Authentication Model
