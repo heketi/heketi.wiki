@@ -100,13 +100,13 @@ Hello from Heketi
 Register your [Topology](Setting-up-the-topology) with the bootstrap Heketi:
 
 ```
-$ heketi-cli http://<address to deploy-heketi service> topology load --json=<topology file>
+$ heketi-cli -s http://<address to deploy-heketi service> topology load --json=<topology file>
 ```
 
 Setup storage volume for Heketi database:
 
 ```
-$ heketi-cli http://<address to deploy-heketi service> setup-openshift-heketi-storage
+$ heketi-cli -s http://<address to deploy-heketi service> setup-openshift-heketi-storage
 $ oc create -f heketi-storage.json
 ```
 
