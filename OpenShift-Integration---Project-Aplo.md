@@ -161,7 +161,7 @@ $ heketi-cli volume create --size=100 \
 Bring up nginx application:
 
 ```
-$ oc create -f nginx
+$ cat nginx.yml | oc create -f -
 ```
 
 Wait until the nginx application is up and running, then note the exported DNS name for the nginx service:
