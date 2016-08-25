@@ -34,4 +34,30 @@ $ heketi-cli topology load --json=topology.json
 ```
 
 ### Increasing cluster size
-Another way to add storage to Heketi, is to 
+Another way to add storage to Heketi, is to add new nodes to the cluster.  Like adding devices, you can add a new node to an existing cluster by either using the [API](https://github.com/heketi/heketi/wiki/API#node_add), using the cli, or modifying your topology file.  You will need to add not just the new node to the cluster, but then you will need to register new devices to that node.  The following shows an example of how to add a new node using the cli:
+
+```
+$ heketi-cli node add \
+      --zone=3 \
+      --cluster=3e21671bc4f290fca6bce464ae7bb6e7 \
+      --management-host-name=node1-manage.gluster.lab.com \
+      --storage-host-name=node1-storage.gluster.lab.com
+
+Node information:
+Id: e0017385b683c10e4166492e78832d09
+State: online
+Cluster Id: 3e21671bc4f290fca6bce464ae7bb6e7
+Zone: 3
+Management Hostname node1-manage.gluster.lab.com
+Storage Hostname node1-storage.gluster.lab.com
+
+$ heketi-cli device add \
+      --name=/dev/sdb \
+      --node=e0017385b683c10e4166492e78832d09
+Device added successfully
+
+$ heketi-cli device add \
+      --name=/dev/sdc \
+      --node=e0017385b683c10e4166492e78832d09
+Device added successfully
+```
