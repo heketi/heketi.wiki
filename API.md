@@ -66,7 +66,13 @@ For more examples see the [Heketi cli client](https://github.com/heketi/heketi/t
 The python client library can be installed either from the source or by installing the `python-heketi` package in Fedora/RHEL.  The source is available https://github.com/heketi/heketi/tree/master/client/api/python , and for examples, please check out the [unit tests](https://github.com/heketi/heketi/blob/master/client/api/python/test/unit/test_client.py)
 
 ## Running the development server
-The simplest way to development a client for Heketi is to run the Heketi service in `mock` mode.  In this mode, Heketi will not need to communicate with any storage nodes, instead it mocks the communication, while still supporting all REST calls and maintaining state.  The simplest way to run the Heketi server is to run it from a container as documented in the [Heketi Docker Hub](https://hub.docker.com/r/heketi/heketi)
+The simplest way to development a client for Heketi is to run the Heketi service in `mock` mode.  In this mode, Heketi will not need to communicate with any storage nodes, instead it mocks the communication, while still supporting all REST calls and maintaining state.  The simplest way to run the Heketi server is to run it from a container as follows:
+
+```
+# docker run -d -p 8080:8080 heketi/heketi
+# curl http://localhost:8080/hello
+Hello from Heketi
+```
 
 <a name="authentication" />
 # Authentication Model
