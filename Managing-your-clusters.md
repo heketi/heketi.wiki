@@ -32,3 +32,6 @@ $ heketi-cli topology load --json=topology.json
                 Adding device /dev/sdj ... OK
 ...
 ```
+
+### Increasing cluster size
+Another way to add storage to Heketi, is to 
