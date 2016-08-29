@@ -4,7 +4,7 @@
 Heketi allows administrators to add and remove storage capacity by managing either a single or multiple GlusterFS clusters.
 
 ## Increasing Storage Capacity
-There are multiple ways to add storage to Heketi, by adding devices, increasing cluster size, or by adding an entirely new cluster.
+There are multiple ways to add storage to Heketi, either by adding devices, increasing cluster size, or by adding an entirely new cluster.
 
 ### Adding new devices
 One simple way is to add more devices to existing nodes.  When adding more devices, please keep in mind to add devices as a set.  For example, if volumes are using replica 2, then at least a device should be added at least two nodes.  If using replica 3, then at least one device should be added to at least three nodes.
