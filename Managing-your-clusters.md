@@ -4,6 +4,7 @@
 * [Increasing Storage Capacity](#increase)
     * [Adding new devices](#newdevices)
     * [Increasing cluster size](#incrcluster)
+    * [Adding a new cluster](#newcluster)
 
 
 <a name="overview" />
@@ -94,4 +95,4 @@ A much easier way is to expand a cluster by adding a new node to your topology J
 
 <a name="newcluster" />
 ## Adding a new cluster
-Storage capacity can also be increased by adding new clusters of GlusterFS.  Just as before, there are three ways to add a new cluster to Heketi.
+Storage capacity can also be increased by adding new clusters of GlusterFS.  Just as before, there are three ways to add a new cluster to Heketi.  One way is to use the [API](https://github.com/heketi/heketi/wiki/API#clusters), another is to use the `heketi-cli` program, but the easiest way is to create another topology JSON file which defines the new nodes and devices which will compose the cluster.
