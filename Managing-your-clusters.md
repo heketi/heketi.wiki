@@ -1,4 +1,3 @@
-[ Work in Progress ]
 # Contents
 * [Overview](#overview)
 * [Increasing Storage Capacity](#increase)
