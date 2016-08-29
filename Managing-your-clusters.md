@@ -1,12 +1,21 @@
 [ Work in Progress ]
+# Contents
+* [Overview](#overview)
+* [Increasing Storage Capacity](#increase)
+    * [Adding new devices](#newdevices)
+    * [Increasing cluster size](#incrcluster)
 
+
+<a name="overview" />
 # Overview
 Heketi allows administrators to add and remove storage capacity by managing either a single or multiple GlusterFS clusters.
 
-## Increasing Storage Capacity
+<a name="increase" />
+# Increasing Storage Capacity
 There are multiple ways to add storage to Heketi, either by adding devices, increasing cluster size, or by adding an entirely new cluster.
 
-### Adding new devices
+<a name="newdevices" />
+## Adding new devices
 One simple way is to add more devices to existing nodes.  When adding more devices, please keep in mind to add devices as a set.  For example, if volumes are using replica 2, then at least a device should be added at least two nodes.  If using replica 3, then at least one device should be added to at least three nodes.
 
 There are three ways to add a device.  One way is to use the [API](https://github.com/heketi/heketi/wiki/API#device_add).  Another way is to use the cli to register the specified device:
@@ -35,7 +44,8 @@ $ heketi-cli topology load --json=topology.json
 ...
 ```
 
-### Increasing cluster size
+<a name="incrcluster" />
+## Increasing cluster size
 Another way to add storage to Heketi, is to add new nodes to the cluster.  Like adding devices, you can add a new node to an existing cluster by either using the [API](https://github.com/heketi/heketi/wiki/API#node_add), using the cli, or modifying your topology file.  You will need to add not just the new node to the cluster, but then you will need to register new devices to that node.  The following shows an example of how to add a new node using the cli:
 
 ```
@@ -81,3 +91,7 @@ A much easier way is to expand a cluster by adding a new node to your topology J
                 Adding device /dev/sdb ... OK
                 Adding device /dev/sdc ... OK
 ```
+
+<a name="newcluster" />
+## Adding a new cluster
+Storage capacity can also be increased by adding new clusters of GlusterFS.  Just as before, there are three ways to add a new cluster to Heketi.
