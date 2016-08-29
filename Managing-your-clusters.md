@@ -5,6 +5,7 @@
     * [Adding new devices](#newdevices)
     * [Increasing cluster size](#incrcluster)
     * [Adding a new cluster](#newcluster)
+* [Reducing Storage Capacity](#reduce)
 
 
 <a name="overview" />
@@ -95,4 +96,60 @@ A much easier way is to expand a cluster by adding a new node to your topology J
 
 <a name="newcluster" />
 ## Adding a new cluster
-Storage capacity can also be increased by adding new clusters of GlusterFS.  Just as before, there are three ways to add a new cluster to Heketi.  One way is to use the [API](https://github.com/heketi/heketi/wiki/API#clusters), another is to use the `heketi-cli` program, but the easiest way is to create another topology JSON file which defines the new nodes and devices which will compose the cluster.
+Storage capacity can also be increased by adding new clusters of GlusterFS.  Just as before, there are three ways to add a new cluster to Heketi.  One way is to use the [API](https://github.com/heketi/heketi/wiki/API#clusters), another is to use `heketi-cli`, but the easiest way is to create another topology JSON file which defines the new nodes and devices which will compose the cluster.
+
+<a name="reduce" />
+# Reducing Storage Capacity
+Heketi also supports the reduction of storage capacity.  This is possible by deleting devices, nodes, and clusters.  These requests can only be performed by using the  from the command line [API](https://github.com/heketi/heketi/wiki/API) or by using `heketi-cli`.  Here is an example of how to delete devices with no volumes from Heketi:
+
+```
+sh-4.2$ heketi-cli topology info
+ 
+Cluster Id: 6fe4dcffb9e077007db17f737ed999fe
+ 
+    Volumes:
+ 
+    Nodes:
+ 
+        Node Id: 61d019bb0f717e04ecddfefa5555bc41
+        State: online
+        Cluster Id: 6fe4dcffb9e077007db17f737ed999fe
+        Zone: 1
+        Management Hostname: gprfc053.o.internal
+        Storage Hostname: 172.18.10.53
+        Devices:
+                Id:e4805400ffa45d6da503da19b26baad6   Name:/dev/sdc            State:online    Size (GiB):279     Used (GiB):0       Free (GiB):279
+                        Bricks:
+                Id:ecc3c65e4d22abf3980deba4ae90238c   Name:/dev/sdd            State:online    Size (GiB):279     Used (GiB):0       Free (GiB):279
+                        Bricks:
+ 
+        Node Id: e97d77d0191c26089376c78202ee2f20
+        State: online
+        Cluster Id: 6fe4dcffb9e077007db17f737ed999fe
+        Zone: 2
+        Management Hostname: gprfc054.o.internal
+        Storage Hostname: 172.18.10.54
+        Devices:
+                Id:3dc3b3f0dfd749e8dc4ee98ed2cc4141   Name:/dev/sdd            State:online    Size (GiB):279     Used (GiB):0       Free (GiB):279
+                        Bricks:
+                Id:4122bdbbe28017944a44e42b06755b1c   Name:/dev/sdc            State:online    Size (GiB):279     Used (GiB):0       Free (GiB):279
+                        Bricks:
+                Id:b5333d93446565243f1a7413be45292a   Name:/dev/sdb            State:online    Size (GiB):279     Used (GiB):0       Free (GiB):279
+                        Bricks:
+sh-4.2$
+sh-4.2$ d=`heketi-cli topology info | grep Size | awk '{print $1}' | cut -d: -f 2`
+sh-4.2$ for i in $d ; do
+> heketi-cli device delete $i
+> done
+Device e4805400ffa45d6da503da19b26baad6 deleted
+Device ecc3c65e4d22abf3980deba4ae90238c deleted
+Device 3dc3b3f0dfd749e8dc4ee98ed2cc4141 deleted
+Device 4122bdbbe28017944a44e42b06755b1c deleted
+Device b5333d93446565243f1a7413be45292a deleted
+sh-4.2$ heketi-cli node delete $node1
+Node 61d019bb0f717e04ecddfefa5555bc41 deleted
+sh-4.2$ heketi-cli node delete $node2
+Node e97d77d0191c26089376c78202ee2f20 deleted
+sh-4.2$ heketi-cli cluster delete $cluster
+Cluster 6fe4dcffb9e077007db17f737ed999fe deleted
+```
