@@ -30,10 +30,9 @@ The following setup assumes that you will be using a client machine to communica
 
 ![setup](https://github.com/heketi/heketi/wiki/images/aplo_install.png)
 
-## Installation
-
-* Install the appropriate repo for your operating system from [Copr](https://copr.fedorainfracloud.org/coprs/lpabon/Heketi/).  Note, this is only temporary until the final version is available on the main Fedora/CentOS channels.
-* Install the packages `heketi-templates heketi-client`
+## Client Setup
+* Install the following packages in Fedora/CentOS(EPEL): `heketi-templates heketi-client`
+* For other Linux systems or MacOS X, install from the [releases page](https://github.com/heketi/heketi/releases/tag/v2.0.6)
 
 ## Deployment
 
