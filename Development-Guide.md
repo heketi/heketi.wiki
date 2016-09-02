@@ -33,7 +33,33 @@ Here is a guide on how to work on a new patch.  In this example, we will work on
 1. `git pull`
 1. `git checkout -b hellopatch`
 
-Do your work here and commit.  
+Do your work here and commit.
+
+## Trying out your code
+
+Go to the top of the tree and type: `make`.
+
+This will build the server and the cli.  From one terminal type:
+
+```
+$ cp etc/heketi.json heketi.json
+$ vi heketi.json  <--- Change "db" to --> "db": "heketi.db",
+$ ./heketi -config=heketi.json
+Heketi v2.1.0-dev-2-gcb07059
+[heketi] INFO 2016/09/02 11:52:09 Loaded mock executor
+[heketi] INFO 2016/09/02 11:52:09 Loaded simple allocator
+[heketi] INFO 2016/09/02 11:52:09 GlusterFS Application Loaded
+Listening on port 8080
+```
+
+On another terminal:
+
+```
+$ export HEKETI_CLI_SERVER=http://localhost:8080
+$ cd client/cli/go
+$ ./heketi-cli cluster list
+...
+```
 
 ### Tests
 Make sure to add unit tests to test your work.  To run the unit tests, you can type `godep go test -v ./...` from the top of the tree.  You can also run just the new unit test by running the following command:  `godep go test -v -run <TestName>`.
