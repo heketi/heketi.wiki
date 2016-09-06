@@ -151,6 +151,26 @@ $ git fetch origin pull/${PULL_REQUEST_ID}/head:pr_${PULL_REQUEST_ID}
 $ git checkout pr_${PULL_REQUEST_ID}
 ```
 
+## Debugging a patch
+If a unit test fails, you need to debug and fix the issue. Some useful hints:
+
+### Locally increase debug level
+ Usually, an `Assert` will fail. Locate the place in the test file and insert this line some lines before the `Assert` to increase the logging verbosity just shortly before entering the critical path:
+```
+logger.SetLevel(utils.LEVEL_DEBUG)
+```
+
+### Improve usefulness of Assert printout
+Frequently, the `Assert` statements just get a bool expression and can't do more than list the location of failure in their output. In order to debug the problem, Assert can be given (an arbitrary number of) additional arguments that will be printed as info. E.g. if
+```
+Assert(t, err == nil)
+```
+fails, then it means that the error was _not_ nil. This modification will additionally print the actual value of err that led to the failure:
+```
+Assert(t, err == nil, err)
+```
+That makes the assert much more useful in debugging.
+
 ## Running the server.
 
 Use [vagrant-heketi](https://github.com/heketi/vagrant-heketi) to setup a demo cluster.  Build heketi, and copy into `storage0` replacing the version that came with the demo.
