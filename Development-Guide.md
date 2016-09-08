@@ -86,6 +86,9 @@ golang go test -v -run TestVolumeEntryCreateFourBricks github.com/heketi/heketi/
 ### Functional Tests
 You should also execute the functional tests on your system. Depending on the mount memory you have, if you have 16G or more, then you can run the entire suite.  If you have 8 G or less, only run the TestSmokeTest.  See [Functional Tests](https://github.com/heketi/heketi/tree/master/tests/functional) for more information.
 
+### Commit
+When you commit your change and it fixes or closes an existing issue, please use the [Github Keywords](https://help.github.com/articles/closing-issues-via-commit-messages/) in your commit log so that the issue and the PR are linked.
+
 ### Submitting the patch
 Once you are ready to push, you will type the following:
 
