@@ -16,4 +16,5 @@
     * [Creating a volume](Create-a-volume)
     * [Managing clusters](Managing-your-clusters)
 * [Demo](Demo)
+* [Troubleshooting Guide](Troubleshooting-Guide)
 
