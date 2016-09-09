@@ -150,8 +150,10 @@ Let's say you want to verify a pull request in GitHub does what is supposed to. 
 
 ```
 $ PULL_REQUEST_ID=5
+$ git checkout master && git pull
 $ git fetch origin pull/${PULL_REQUEST_ID}/head:pr_${PULL_REQUEST_ID}
 $ git checkout pr_${PULL_REQUEST_ID}
+$ git rebase master
 ```
 
 ## Debugging a patch
