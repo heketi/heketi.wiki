@@ -7,6 +7,7 @@
     * [API](API)
     * [Client Libraries](Client-libraries)
     * [Testing](Testing)
+    * [Proposed Changes](Proposed-Changes)
 * [Usage Guide](Usage-Guide)
     * [Installation](Installation)
         * [OpenShift Integration](OpenShift-Integration---Project-Aplo)
