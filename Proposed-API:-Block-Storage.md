@@ -66,26 +66,26 @@ New volume size will be reflected in the volume information.
 { "expand_size" : 1000000 }
 ```
 
-<a name="volume_delete" />
-### Volume Delete
-When a volume is deleted, Heketi will first stop, then destroy the volume.  Once destroyed, it will remove the allocated bricks and free the allocated space.
+<a name="block_delete" />
+### Block Delete
+Delete block device
 * **Method:** _DELETE_  
-* **Endpoint**:`/volumes/{id}`
+* **Endpoint**:`/blocks/{id}`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
 * **Temporary Resource Response HTTP Status Code**: 204
 
-<a name="volume_list" />
+<a name="block_list" />
 ### Volume List
 * **Method:** _GET_  
-* **Endpoint**:`/volumes`
+* **Endpoint**:`/blocks`
 * **Response HTTP Status Code**: 200
 * **JSON Response**:
-    * volumes: _array strings_, List of volume UUIDs.
+    * volumes: _array strings_, List of block UUIDs.
     * Example:
 
 ```json
 {
-    "volumes": [
+    "blocks": [
         "aa927734601288237463aa",
         "70927734601288237463aa"
     ]
