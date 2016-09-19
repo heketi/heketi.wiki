@@ -6,6 +6,10 @@ TBD
 
 # API
 
+<a name="clusters" />
+## Clusters
+Heketi Cluster API will have to be updated to show block devices a shown below.
+
 <a name="cluster_info" />
 ### Cluster Information
 Cluster Information will also return blocks in the specific cluster
