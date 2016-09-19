@@ -31,81 +31,34 @@ These APIs inform Heketi to create an iSCSI block device of a certain size avail
 }
 ```
 
-<a name="volume_info" />
-### Volume Information
+<a name="block_info" />
+### Block Information
 * **Method:** _GET_
-* **Endpoint**:`/volume/{id}`
+* **Endpoint**:`/blocks/{id}`
 * **Response HTTP Status Code**: 200
 * **JSON Request**: None
 * **JSON Response**:
-    * name: _string_, Name of volume
     * size: _int_, Size of volume in GB
     * id: _string_, Volume UUID
     * cluster: _string_, UUID of cluster which contains this volume
-    * durability: _map_, Durability settings.  See [Volume Create](#volume_create) for more information.
-    * snapshot: _map_, If omitted, snapshots are disabled.
-        * enable: _bool_, Snapshot support requested for this volume.
-        * factor: _float32_, _optional_, Snapshot reserved space factor if enabled
-    * replica: _int_, Replica count
-    * mounts: _map_, Information used to mount or gain access to the network volume file system
-        * glusterfs: _map_, Mount point information for native GlusterFS FUSE mount
-            * device: _string_, Mount point used for native GlusterFS FUSE mount
-            * options: _map_, Optional mount options to use
-                * backup-volfile-servers: _string_, List of backup volfile servers [[1](https://www.mankier.com/8/mount.glusterfs)] [[2](https://access.redhat.com/documentation/en-US/Red_Hat_Storage/2.0/html/Administration_Guide/chap-Administration_Guide-GlusterFS_Client.html#sect-Administration_Guide-GlusterFS_Client-GlusterFS_Client-Mounting_Volumes)] [[3](http://blog.gluster.org/category/mount-glusterfs/)].  It is up to the calling service to determine which of the volfile servers to use in the actual mount command.
-    * brick: _array of maps_, Bricks used to create volume. See [Device Information](#device_info) for brick JSON description
     * Example:
 
 ```json
 {
-    "name": "vol_70927734601288237463aa",
     "id": "70927734601288237463aa",
     "cluster": "67e267ea403dfcdf80731165b300d1ca",
-    "size": 123456,
-    "durability": {
-        "type": "replicate",
-        "replicate": {
-            "replica": 3
-        }
-    },
-    "snapshot": {
-        "enable": true,
-        "factor": 1.2
-    },
-    "mount": {
-        "glusterfs": {
-            "device": "192.168.1.103:vol_70927734601288237463aa",
-            "options": {
-                "backup-volfile-servers": "192.168.1.103,192.168.101"
-            }
-        }
-    },
-    "bricks": [
-        {
-            "id": "aaaaaad2e40df882180479024ac4c24c8",
-            "path": "/gluster/brick_aaaaaad2e40df882180479024ac4c24c8/brick",
-            "size": 0,
-            "node": "892761012093474071983852",
-            "device": "ff2137326add231578ffa7234"
-        },
-        {
-            "id": "bbbbbbd2e40df882180479024ac4c24c8",
-            "path": "/gluster/brick_bbbbbbd2e40df882180479024ac4c24c8/brick",
-            "size": 0,
-            "node": "714c510140c20e808002f2b074bc0c50",
-            "device": "49a9bd2e40df882180479024ac4c24c8"
-        }
-    ]
+    "size": 100
 }
 ```
 
-<a name="volume_expand" />
-### Expand a Volume
+<a name="block_expand" />
+### Expand a block device
 New volume size will be reflected in the volume information.
 * **Method:** _POST_  
-* **Endpoint**:`/volumes/{id}/expand`
+* **Endpoint**:`/blocks/{id}/expand`
 * **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
-* **Temporary Resource Response HTTP Status Code**: 303, `Location` header will contain `/volumes/{id}`. See [Volume Info](#volume_info) for JSON response.
+* **Temporary Resource Response HTTP Status Code**: 303, `Location` header will contain `/volumes/{id}`. See [Block Info](#Block_info) for JSON response.
 * **JSON Request**:
     * expand_size: _int_, Amount of storage to add to the existing volume in GB
 
