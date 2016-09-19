@@ -5,7 +5,40 @@ This API would enable callers to create block storage from Gluster clusters whic
 TBD
 
 # API
-<a name="volumes" />
+
+<a name="cluster_info" />
+### Cluster Information
+Cluster Information will also return blocks in the specific cluster
+* **Method:** _GET_  
+* **Endpoint**:`/clusters/{id}`
+* **Response HTTP Status Code**: 200
+* **JSON Request**: None
+* **JSON Response**:
+    * id: _string_, UUID for node
+    * nodes: _array of strings_, UUIDs of each node in the cluster
+    * volumes: _array of strings_, UUIDs of each volume in the cluster
+    * blocks: _array of strings_, UUIDs of each block device in the cluster
+    * Example:
+
+```json
+{
+    "id": "67e267ea403dfcdf80731165b300d1ca",
+    "nodes": [
+        "78696abbba372659effa",
+        "799029acaa867a66934"
+    ],
+    "volumes": [
+        "aa927734601288237463aa",
+        "70927734601288237463aa"
+    ],
+    "blocks": [
+        "cc927734601288237463aa",
+        "dd927734601288237463aa"
+    ]
+}
+```
+
+<a name="blocks" />
 ## Block Storage API
 These APIs inform Heketi to create an iSCSI block device of a certain size available to be used by clients.
 
