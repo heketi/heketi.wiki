@@ -95,7 +95,7 @@ New volume size will be reflected in the volume information.
 * **Endpoint**:`/blocks/{id}/expand`
 * **Content-Type**: `application/json`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
-* **Temporary Resource Response HTTP Status Code**: 303, `Location` header will contain `/volumes/{id}`. See [Block Info](#Block_info) for JSON response.
+* **Temporary Resource Response HTTP Status Code**: 303, `Location` header will contain `/blocks/{id}`. See [Block Info](#Block_info) for JSON response.
 * **JSON Request**:
     * expand_size: _int_, Amount of storage to add to the existing volume in GB
 
@@ -112,12 +112,12 @@ Delete block device
 * **Temporary Resource Response HTTP Status Code**: 204
 
 <a name="block_list" />
-### Volume List
+### Block Device List
 * **Method:** _GET_  
 * **Endpoint**:`/blocks`
 * **Response HTTP Status Code**: 200
 * **JSON Response**:
-    * volumes: _array strings_, List of block UUIDs.
+    * blocks: _array strings_, List of block UUIDs.
     * Example:
 
 ```json
