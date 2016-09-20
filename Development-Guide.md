@@ -89,7 +89,7 @@ You should also execute the functional tests on your system. Depending on the mo
 ### Commit
 When you commit your change and it fixes or closes an existing issue, please use the [Github Keywords](https://help.github.com/articles/closing-issues-via-commit-messages/) in your commit log so that the issue and the PR are linked.
 
-*DO NOT USE GIT COMMIT --AMEND!* If you do, we will loose the ability to see changes from patch to patch.  That is a Gerrit thing which is not needed in a normal git workflow.
+**DO NOT USE GIT COMMIT --AMEND!** If you do, we will loose the ability to see changes from patch to patch.  That is a Gerrit thing which is not needed in a normal git workflow.
 
 ### Submitting the patch
 Once you are ready to push, you will type the following:
