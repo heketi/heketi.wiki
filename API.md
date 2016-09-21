@@ -265,7 +265,10 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 * **JSON Request**:
     * zone: _int_, failure domain.  Value of `0` is not allowed.
     * hostnames: _map of strings_
-        * manage: _array of strings_, List of node management hostnames.  Heketi needs to be able to SSH to the host on any of the supplied management hostnames.  It is *highly* recommended to use hostnames instead of IP addresses. _NOTE:_  Even though it takes a list of hostnames, only one is supported at the moment.  The plan is to support multiple hostnames when glusterd-2 is used.  For Kubernetes and OpenShift, this must be the name of the Pod file, not the name of the node.
+        * manage: _array of strings_, List of node management hostnames.  
+            * In SSH configurations, Heketi needs to be able to SSH to the host on any of the supplied management hostnames.  It is *highly* recommended to use hostnames instead of IP addresses.
+            * For Kubernetes and OpenShift, this must be the name of the node as shown in `kubectl get nodes` which is running the Gluster POD
+            * _NOTE:_  Even though it takes a list of hostnames, only one is supported at the moment.  The plan is to support multiple hostnames when glusterd-2 is used.  For Kubernetes and OpenShift, this must be the name of the Pod file, not the name of the node.
         * storage: _array of strings_, List of node storage network hostnames.  These storage network addresses will be used to create and access the volume.  It is *highly* recommended to use hostnames instead of IP addresses. _NOTE:_  Even though it takes a list of hostnames, only one is supported at the moment.  The plan is to support multiple ip address when glusterd-2 is used.
     * cluster: _string_, UUID of cluster to whom this node should be part of.
     * Example:
