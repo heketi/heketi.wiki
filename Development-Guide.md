@@ -1,6 +1,9 @@
 # New to Go?
 Heketi is written in Go and if you are new to the language, it is *highly* encouraged you take [A Tour of Go](http://tour.golang.org/welcome/1).
 
+# New to Github?
+If you are new to the Github process, please see https://guides.github.com/introduction/flow/index.html.
+
 # Development
 
 ## Workspace Setup
