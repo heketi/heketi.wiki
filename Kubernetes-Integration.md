@@ -44,7 +44,7 @@ gstorage-token-dz077   kubernetes.io/service-account-token   3         25s
 Example:
 `# sed 's/<hostname>/192\.168\.121\.89/g' glusterfs-deployment.json | kubectl create -f -`
 
-note:
+# Note:
 > make sure hostname or IP must match the value for the label(kubernetes.io/hostname=<hostname or IP>) of node.
 
 In deploy-heketi-deployment.json, change the following as required.
