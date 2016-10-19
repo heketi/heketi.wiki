@@ -60,7 +60,7 @@ Note:
 
 Deploy the bootstrap Heketi container which will be used to setup the database:
 In deploy-heketi-deployment.json, change the following as required.
-
+```
 * <User Key> - Heketi User Key (Leave it empty if not set)
 * <Admin Key> - Heketi Admin Key (Leave it empty if not set)
 * <Bool to use Secret> - Use kubernetes secrets for Authentication (y or n)
@@ -71,7 +71,7 @@ In deploy-heketi-deployment.json, change the following as required.
 * <Kube namespace> - Kubernetes namespace
 * <Kube ApiHost> - Kubernetes APIHost
 * <name of the secret> - Name of the secret for the serviceaccount created
-
+```
 > Username and Password must not be specified, if you are using secrets.
 
 ```
@@ -115,7 +115,7 @@ Wait until the job is complete then delete the bootstrap Heketi:
 Install Heketi service:
 
 In heketi-deployment.json, change the following as required.
-
+```
 * <User Key> - Heketi User Key (Leave it empty if not set)
 * <Admin Key> - Heketi Admin Key (Leave it empty if not set)
 * <Bool to use Secret> - Use kubernetes secrets for Authentication (y or n)
@@ -126,7 +126,7 @@ In heketi-deployment.json, change the following as required.
 * <Kube namespace> - Kubernetes namespace
 * <Kube ApiHost> - Kubernetes APIHost
 * <name of the secret> - Name of the secret for the serviceaccount created
-
+```
 > Username and Password must not be specified, if you are using secrets.
 
 ```
