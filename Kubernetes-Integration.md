@@ -134,3 +134,17 @@ In heketi-deployment.json, change the following as required.
 service "heketi" created
 deployment "heketi" created
 ```
+# Usage Example
+
+Normally you would need to setup another project for an applications, and setup the appropriate [endpoints and services](https://github.com/kubernetes/kubernetes/tree/master/examples/glusterfs).  This creates 100GB Persistent volume which can be claimed from any application.
+
+Create a 100G volume:
+
+```
+$ export HEKETI_CLI_SERVER=http://<address to heketi service>
+$ heketi-cli volume create --size=100 \
+  --persistent-volume \
+  --persistent-volume-endpoint=heketi-storage-endpoints | kubectl create -f -
+```
+
+http://kubernetes.io/docs/user-guide/persistent-volumes/#claims-as-volumes
