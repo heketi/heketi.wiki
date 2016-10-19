@@ -17,6 +17,13 @@ This guide enables the integration, deployment, and management of GlusterFS cont
 ```
 
 ## Setup
+
+* Install heketi-cli package in Client Machine.
+
+## Deployment
+
+Create a Service Account
+
 ```
 # cat storage-sa.yaml 
 apiVersion: v1
@@ -37,28 +44,33 @@ NAME                   TYPE                                  DATA      AGE
 default-token-4wtpz    kubernetes.io/service-account-token   3         27d
 gstorage-token-dz077   kubernetes.io/service-account-token   3         25s
 ```
+Show the node names:
+
 `# kubectl get nodes --show-labels`
+
+Deploy GlusterFS container by doing the following for each node which will run GlusterFS:
 
 `# sed 's/<hostname>/<hostname or IP>/g' glusterfs-deployment.json | kubectl create -f -`
 
 Example:
 `# sed 's/<hostname>/192\.168\.121\.89/g' glusterfs-deployment.json | kubectl create -f -`
 
-# Note:
+Note:
 > make sure hostname or IP must match the value for the label(kubernetes.io/hostname=<hostname or IP>) of node.
 
+Deploy the bootstrap Heketi container which will be used to setup the database:
 In deploy-heketi-deployment.json, change the following as required.
 
-<User Key> - Heketi User Key (Leave it empty if not set)
-<Admin Key> - Heketi Admin Key (Leave it empty if not set)
-<Bool to use Secret> - Use kubernetes secrets for Authentication (y or n)
-<Path to ca.crt> - Path to ca.crt (absolute path)
-<Bool to enable Insecure connection> - Use Insecure connection (y or n)
-<Kube username> - Kubernetes Username 
-<Kube password> - Kubernetes Password
-<Kube namespace> - Kubernetes namespace
-<Kube ApiHost> - Kubernetes APIHost
-<name of the secret> - Name of the secret for the serviceaccount created
+* <User Key> - Heketi User Key (Leave it empty if not set)
+* <Admin Key> - Heketi Admin Key (Leave it empty if not set)
+* <Bool to use Secret> - Use kubernetes secrets for Authentication (y or n)
+* <Path to ca.crt> - Path to ca.crt (absolute path)
+* <Bool to enable Insecure connection> - Use Insecure connection (y or n)
+* <Kube username> - Kubernetes Username 
+* <Kube password> - Kubernetes Password
+* <Kube namespace> - Kubernetes namespace
+* <Kube ApiHost> - Kubernetes APIHost
+* <name of the secret> - Name of the secret for the serviceaccount created
 
 > Username and Password must not be specified, if you are using secrets.
 
@@ -66,4 +78,59 @@ In deploy-heketi-deployment.json, change the following as required.
 # kubectl create -f deploy-heketi-deployment.json 
 service "deploy-heketi" created
 deployment "deploy-heketi" created
+```
+Wait until the deploy-heketi pod is running, then note the exported name for your the deploy-heketi service:
+
+`# kubectl get service`
+
+Wait until all services are up, check Heketi communication:
+
+```
+$ curl http://<address to deploy-heketi service>/hello
+```
+
+It should return:
+
+```
+Hello from Heketi
+```
+
+Register your [Topology](Setting-up-the-topology) with the bootstrap Heketi:
+
+```
+$ heketi-cli -s http://<address to deploy-heketi service> topology load --json=<topology file>
+```
+
+Setup storage volume for Heketi database:
+
+```
+$ heketi-cli -s http://<address to deploy-heketi service> setup-openshift-heketi-storage
+$ kubectl create -f heketi-storage.json
+```
+
+Wait until the job is complete then delete the bootstrap Heketi:
+
+`kubectl delete all,service,jobs,deployment,secret --selector="deploy-heketi" `
+
+Install Heketi service:
+
+In heketi-deployment.json, change the following as required.
+
+* <User Key> - Heketi User Key (Leave it empty if not set)
+* <Admin Key> - Heketi Admin Key (Leave it empty if not set)
+* <Bool to use Secret> - Use kubernetes secrets for Authentication (y or n)
+* <Path to ca.crt> - Path to ca.crt (absolute path)
+* <Bool to enable Insecure connection> - Use Insecure connection (y or n)
+* <Kube username> - Kubernetes Username 
+* <Kube password> - Kubernetes Password
+* <Kube namespace> - Kubernetes namespace
+* <Kube ApiHost> - Kubernetes APIHost
+* <name of the secret> - Name of the secret for the serviceaccount created
+
+> Username and Password must not be specified, if you are using secrets.
+
+```
+# kubectl create -f heketi-deployment.json 
+service "heketi" created
+deployment "heketi" created
 ```
