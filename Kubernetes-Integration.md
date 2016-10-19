@@ -86,7 +86,7 @@ Wait until the deploy-heketi pod is running, then note the exported name for you
 Wait until all services are up, check Heketi communication:
 
 ```
-$ curl http://<address to deploy-heketi service>/hello
+# curl http://<address to deploy-heketi service>/hello
 ```
 
 It should return:
@@ -98,19 +98,19 @@ Hello from Heketi
 Register your [Topology](Setting-up-the-topology) with the bootstrap Heketi:
 
 ```
-$ heketi-cli -s http://<address to deploy-heketi service> topology load --json=<topology file>
+# heketi-cli -s http://<address to deploy-heketi service> topology load --json=<topology file>
 ```
 
 Setup storage volume for Heketi database:
 
 ```
-$ heketi-cli -s http://<address to deploy-heketi service> setup-openshift-heketi-storage
-$ kubectl create -f heketi-storage.json
+# heketi-cli -s http://<address to deploy-heketi service> setup-openshift-heketi-storage
+# kubectl create -f heketi-storage.json
 ```
 
 Wait until the job is complete then delete the bootstrap Heketi:
 
-`kubectl delete all,service,jobs,deployment,secret --selector="deploy-heketi" `
+`# kubectl delete all,service,jobs,deployment,secret --selector="deploy-heketi" `
 
 Install Heketi service:
 
