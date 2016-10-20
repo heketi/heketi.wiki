@@ -34,10 +34,25 @@ The config file has information required to run the Heketi server.  The config f
         * fstab: _string_, Fstab file where to store mount points
 
 ## Advanced Options
-The following configuration options should only be set on advanced configurations.
+The following configuration options should only be set on advanced configurations under `glusterfs` section:
 * brick_max_size_gb: _int_, Maximum brick size (Gb)
 * brick_min_size_gb: _int_, Minimum brick size (Gb)
 * max_bricks_per_volume: _int_, Maximum number of bricks per volume
+
+Example:
+
+```
+...
+	"glusterfs" : {
+                ...
+		"db" : "/var/lib/heketi/heketi.db",
+		"brick_max_size_gb" : 1024,
+		"brick_min_size_gb" : 1,
+		"max_bricks_per_volume" : 33
+                ...
+	}
+...
+```
 
 ## Notes
 * On EPEL/Fedora systems, the private ssh keyfile must be readable by `heketi` user.    
