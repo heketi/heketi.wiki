@@ -54,7 +54,7 @@ $ heketi-cli node add \
       --zone=3 \
       --cluster=3e21671bc4f290fca6bce464ae7bb6e7 \
       --management-host-name=node1-manage.gluster.lab.com \
-      --storage-host-name=node1-storage.gluster.lab.com
+      --storage-host-name=172.18.10.53
 
 Node information:
 Id: e0017385b683c10e4166492e78832d09
@@ -62,7 +62,7 @@ State: online
 Cluster Id: 3e21671bc4f290fca6bce464ae7bb6e7
 Zone: 3
 Management Hostname node1-manage.gluster.lab.com
-Storage Hostname node1-storage.gluster.lab.com
+Storage Hostname 172.18.10.53
 
 $ heketi-cli device add \
       --name=/dev/sdb \
