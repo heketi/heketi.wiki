@@ -24,10 +24,10 @@ Now you need to setup your repo where you will be pushing your changes into:
 **Verify your setup:**
 
 1.  `git remote -v`
-2. `github https://github.com/<<yourGithubID>/heketi (fetch)`
-    `github https://github.com/<<yourGithubID>/heketi (push)`
-    `origin https://github.com/heketi/heketi.git (fetch)`
-    `origin https://github.com/heketi/heketi.git (push)`
+1.    `github https://github.com/<<yourGithubID>/heketi (fetch)`
+1.    `github https://github.com/<<yourGithubID>/heketi (push)`
+1.    `origin https://github.com/heketi/heketi.git (fetch)`
+1.    `origin https://github.com/heketi/heketi.git (push)`
 
 
 
