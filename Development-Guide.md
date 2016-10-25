@@ -21,13 +21,13 @@ Now you need to setup your repo where you will be pushing your changes into:
 1. `git remote add github <<your forked github repo information>>`
 1. `git fetch github`
 
-Verify your setup:
-1. `git remote -v`
-2. 
-`github https://github.com/<<yourGithubID>/heketi (fetch)
- github https://github.com/<<yourGithubID>/heketi (push)
- origin https://github.com/heketi/heketi.git (fetch)
- origin https://github.com/heketi/heketi.git (push)`
+**Verify your setup:**
+
+1.  `git remote -v`
+2. `github https://github.com/<<yourGithubID>/heketi (fetch)
+    github https://github.com/<<yourGithubID>/heketi (push)
+    origin https://github.com/heketi/heketi.git (fetch)
+    origin https://github.com/heketi/heketi.git (push)`
 
 
 
