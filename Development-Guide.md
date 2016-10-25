@@ -21,6 +21,16 @@ Now you need to setup your repo where you will be pushing your changes into:
 1. `git remote add github <<your forked github repo information>>`
 1. `git fetch github`
 
+Verify your setup:
+1. `git remote -v`
+2. 
+`github https://github.com/<<yourGithubID>/heketi (fetch)
+ github https://github.com/<<yourGithubID>/heketi (push)
+ origin https://github.com/heketi/heketi.git (fetch)
+ origin https://github.com/heketi/heketi.git (push)`
+
+
+
 For more information about working with Github and Go please visit [blog.campoy.cat](http://blog.campoy.cat/2014/03/github-and-go-forking-pull-requests-and.html).
 
 ## Editors
