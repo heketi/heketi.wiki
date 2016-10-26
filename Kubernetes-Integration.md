@@ -38,7 +38,7 @@ metadata:
 # kubectl get serviceaccount
 NAME       SECRETS   AGE
 default    1         27d
-heketi   1         15s
+heketi     1         15s
 ```
 ```
 # kubectl get secrets
