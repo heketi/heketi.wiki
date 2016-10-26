@@ -79,44 +79,54 @@ glusterfs-ip-172-20-0-217.ec2.internal   1         1         1            1     
 glusterfs-ip-172-20-0-218.ec2.internal   1         1         1            1           2m
 glusterfs-ip-172-20-0-219.ec2.internal   1         1         1            1           3m
 ```
-Deploy the bootstrap Heketi container which will be used to setup the database:
-In deploy-heketi-deployment.json, change the following as required.
+
+3) Next we need to deploy the Pod and Service Heketi Service Interface to the GlusterFS cluster. In the repo you cloned, there will be a deploy-heketi-deployment.json file. Edit the file and change the following JSON parameters.
 ```
-* <User Key> - Heketi User Key (Leave it empty if not set)
-* <Admin Key> - Heketi Admin Key (Leave it empty if not set)
-* <Bool to use Secret> - Use kubernetes secrets for Authentication (y or n)
-* <Path to ca.crt> - Path to ca.crt (absolute path)
-* <Bool to enable Insecure connection> - Use Insecure connection (y or n)
-* <Kube username> - Kubernetes Username 
-* <Kube password> - Kubernetes Password
-* <Kube namespace> - Kubernetes namespace
-* <Kube ApiHost> - Kubernetes APIHost
-* <name of the secret> - Name of the secret for the serviceaccount created
+* Kubernetes API Server URL. Example below:
+{
+  "name": "HEKETI_KUBE_APIHOST",
+  "value": "https://172.20.0.9"
+}
+
+* The name of the secret for the serviceaccount created. Example below:
+{
+  "name": "secret",
+  "secret": {
+      "secretName": "heketi-token-vyfzs"
+   }
+}
 ```
-> Username and Password must not be specified, if you are using secrets.
+
+Once you've saved your changes, go ahead and submit the file and verify everything is running properly as demonstrated below:
 
 ```
 # kubectl create -f deploy-heketi-deployment.json 
 service "deploy-heketi" created
 deployment "deploy-heketi" created
+
+# kubectl get pods
+NAME                                                      READY     STATUS    RESTARTS   AGE
+deploy-heketi-1211581626-2jotm                            1/1       Running   0          35m
+glusterfs-ip-172-20-0-217.ec2.internal-1217067810-4gsvx   1/1       Running   0          1h
+glusterfs-ip-172-20-0-218.ec2.internal-2001140516-i9dw9   1/1       Running   0          1h
+glusterfs-ip-172-20-0-219.ec2.internal-2785213222-q3hba   1/1       Running   0          1h
 ```
-Wait until the deploy-heketi pod is running, then note the exported name for your the deploy-heketi service:
+4) Now that the Bootstrap Heketi Service is running we are going to configure port-fowarding so that we can communicate with the service using the Heketi CLI. Using the name of the Heketi pod, run the command below:
 
-`# kubectl get service`
+`kubectl port-forward deploy-heketi-1211581626-2jotm :8080`
 
-Wait until all services are up, check Heketi communication:
-
-```
-# curl http://<address to deploy-heketi service>/hello
-```
-
-It should return:
+Now verify that the port forwarding is working, by running a sample query againt the Heketi Service. The command should return a local port that it will be forwarding from. Incorporate that into a localhost query to test the service, as demonstrated below:
 
 ```
+curl http://localhost:57598/hello
+Handling connection for 57598
 Hello from Heketi
 ```
+Lastly, set an environment variable for the Heketi CLI client so that it knows how to reach the Heketi Server.
 
-Register your [Topology](Setting-up-the-topology) with the bootstrap Heketi:
+`export HEKETI_CLI_SERVER=http://localhost:57598`
+
+5) Register your [Topology](Setting-up-the-topology) with the bootstrap Heketi:
 
 ```
 # heketi-cli -s http://<address to deploy-heketi service> topology load --json=<topology file>
