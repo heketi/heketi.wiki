@@ -126,16 +126,23 @@ Lastly, set an environment variable for the Heketi CLI client so that it knows h
 
 `export HEKETI_CLI_SERVER=http://localhost:57598`
 
-5) Register your [Topology](Setting-up-the-topology) with the bootstrap Heketi:
+5) Next we are going to provide Heketi with the information about the GlusterFS cluster it is to manage. We provide this information via [a topology file](https://github.com/heketi/heketi/wiki/Setting-up-the-topology). There is a sample topology file within the repo you cloned called topology-sample.json. Topologies primarily specify what Kubernetes Nodes the GlusterFS containers are to run on as well as the corresponding available raw block device for each of the nodes. Modify the topology file to reflect the choices you have made and then deploy it as demonstrated below:
 
 ```
-# heketi-cli -s http://<address to deploy-heketi service> topology load --json=<topology file>
+heketi-client/bin/heketi-cli topology load --json=topology-sample.json
+Handling connection for 57598
+	Found node ip-172-20-0-217.ec2.internal on cluster e6c063ba398f8e9c88a6ed720dc07dd2
+		Adding device /dev/xvdg ... OK
+	Found node ip-172-20-0-218.ec2.internal on cluster e6c063ba398f8e9c88a6ed720dc07dd2
+		Adding device /dev/xvdg ... OK
+	Found node ip-172-20-0-219.ec2.internal on cluster e6c063ba398f8e9c88a6ed720dc07dd2
+		Adding device /dev/xvdg ... OK
 ```
 
-Setup storage volume for Heketi database:
+6) Next we are going to use Heketi to provision a volume for it to storage its database:
 
 ```
-# heketi-cli -s http://<address to deploy-heketi service> setup-openshift-heketi-storage
+# heketi-client/bin/heketi-cli setup-openshift-heketi-storage
 # kubectl create -f heketi-storage.json
 ```
 
