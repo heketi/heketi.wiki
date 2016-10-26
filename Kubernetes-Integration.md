@@ -2,6 +2,8 @@
 
 This guide enables the integration, deployment, and management of GlusterFS containerized storage nodes in a Kubernetes cluster. This enables Kubernetes administrators to provide their users with reliable, shared storage.
 
+Examples used in this guide are available at https://github.com/wattsteve/glusterfs-kubernetes/tree/master/heketi-examples
+
 ## Infrastructure Requirements
 
 * A running Kubernetes cluster with at least three Kubernetes worker nodes that each have an available raw block device attached (like an EBS Volume or a local disk).
