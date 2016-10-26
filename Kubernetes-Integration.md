@@ -16,7 +16,7 @@ iptables -A HEKETI -p tcp -m state --state NEW -m tcp --dport 24008 -j ACCEPT
 iptables -A HEKETI -p tcp -m state --state NEW -m tcp --dport 2222 -j ACCEPT
 iptables -A HEKETI -p tcp -m state --state NEW -m multiport --dports 49152:49251 -j ACCEPT
 ```
-Be sure to persist your new iptables configuration so that it is still the same after a reboot of the host.
+**** TODO: Needs to be updated to demonstrate how to persist your new iptables configuration so that it is still the same after a reboot of the host. Also needs an update to link in the new HEKETI so that it is active. Right now it is not referenced so it is just set up but not being used.
 
 ## Setup
 
