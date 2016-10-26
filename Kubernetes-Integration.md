@@ -20,7 +20,7 @@ Be sure to persist your new iptables configuration so that it is still the same 
 
 ## Setup
 
-* Install heketi-cli package in Client Machine.
+* Heketi provides a CLI that provides users with a means to administer the deployment and configuration of GlusterFS in Kubernetes. [Download Install the heketi-cli](https://github.com/heketi/heketi/releases/tag/v3.0.0) on your client machine (usually your laptop).
 
 ## Deployment
 
