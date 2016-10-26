@@ -52,9 +52,9 @@ heketi-token-dz077     kubernetes.io/service-account-token   3         25s
 ```
 2) Deploy the GlusterFS ReplicaSets
 
-Show the node names:
+Next we are going to deploy the Heketi Service Interface for GlusterFS as well as the GlusterFS ReplicaSets. To do this, we need to know the Kubernetes worker nodes that we are going to be deploying to. Let's start by obtaining a list of all our Kubernetes worker nodes: 
 
-`# kubectl get nodes --show-labels`
+`# kubectl get nodes`
 
 Deploy GlusterFS container by doing the following for each node which will run GlusterFS:
 
