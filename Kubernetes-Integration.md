@@ -2,13 +2,10 @@
 
 This guide enables the integration, deployment, and management of GlusterFS containerized storage nodes in a Kubernetes cluster. This enables Kubernetes administrators to provide their users with reliable, shared storage.
 
-## Requirements
+## Infrastructure Requirements
 
-* Kubernetes cluster must be up and running.
-* A Service Account has to be created.
-* At least three Kubernetes nodes must be storage nodes with at least one raw device per node.
-* Non-Atomic systems: All Kubernetes nodes must have glusterfs-client RPM installed which should match the version of GlusterFS server running in the containers.
-* Kubernetes nodes which are to be used with GlusterFS must have the correct ports opened for GlusterFS communication. On each Kubernetes node that will host a glusterfs container, run the following commands: 
+* A running Kubernetes cluster with at least three Kubernetes worker nodes that each have an available raw block device attached (like an EBS Volume or a local disk).
+* The three Kubernetes nodes intended to run the GlusterFS Pods must have the appropriate ports opened for GlusterFS communication. Run the following commands on each of the nodes.
 ```
 iptables -N HEKETI
 iptables -A HEKETI -p tcp -m state --state NEW -m tcp --dport 24007 -j ACCEPT
@@ -16,15 +13,15 @@ iptables -A HEKETI -p tcp -m state --state NEW -m tcp --dport 24008 -j ACCEPT
 iptables -A HEKETI -p tcp -m state --state NEW -m tcp --dport 2222 -j ACCEPT
 iptables -A HEKETI -p tcp -m state --state NEW -m multiport --dports 49152:49251 -j ACCEPT
 ```
-**** TODO: Needs to be updated to demonstrate how to persist your new iptables configuration so that it is still the same after a reboot of the host. Also needs an update to link in the new HEKETI so that it is active. Right now it is not referenced so it is just set up but not being used.
+**** TODO: Needs to be updated to demonstrate how to persist your new iptables configuration so that it is still the same after a reboot of the host. Also needs an update to link in the new HEKETI so that it is active. Right now it is not referenced so it is just set up but not being used. ****
 
-## Setup
+## Client Setup
 
 Heketi provides a CLI that provides users with a means to administer the deployment and configuration of GlusterFS in Kubernetes. [Download and install the heketi-cli](https://github.com/heketi/heketi/releases/tag/v3.0.0) on your client machine (usually your laptop).
 
-## Deployment
+## Kubernetes Deployment
 
-Create a Service Account
+* Create a Service Account
 
 ```
 # cat storage-sa.yaml 
@@ -46,6 +43,8 @@ NAME                   TYPE                                  DATA      AGE
 default-token-4wtpz    kubernetes.io/service-account-token   3         27d
 heketi-token-dz077     kubernetes.io/service-account-token   3         25s
 ```
+* Deploy the GlusterFS ReplicaSets
+
 Show the node names:
 
 `# kubectl get nodes --show-labels`
