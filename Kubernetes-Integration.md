@@ -54,18 +54,32 @@ heketi-token-dz077     kubernetes.io/service-account-token   3         25s
 
 Next we are going to deploy the Heketi Service Interface for GlusterFS as well as the GlusterFS ReplicaSets. To do this, we need to know the Kubernetes worker nodes that we are going to be deploying to. Let's start by obtaining a list of all our Kubernetes worker nodes: 
 
-`# kubectl get nodes`
-
-Deploy GlusterFS container by doing the following for each node which will run GlusterFS:
+```
+# kubectl get nodes
+NAME                           STATUS    AGE
+ip-172-20-0-217.ec2.internal   Ready     3h
+ip-172-20-0-218.ec2.internal   Ready     3h
+ip-172-20-0-219.ec2.internal   Ready     3h
+ip-172-20-0-220.ec2.internal   Ready     3h
+```
+Within that node list you should see the servers you have identified to run GlusterFS (at least 3 of them). There is a  glusterfs-deployment.json file within this repo that you cloned. Run the following command for each of the 3 (or more) servers that you've set aside to run GlusterFS:
 
 `# sed 's/<hostname>/<hostname or IP>/g' glusterfs-deployment.json | kubectl create -f -`
 
 Example:
-`# sed 's/<hostname>/192\.168\.121\.89/g' glusterfs-deployment.json | kubectl create -f -`
+`# sed 's/<hostname>/ip-172-20-0-219\.ec2.internal/g' glusterfs-deployment.json | kubectl create -f -`
 
 Note:
 > make sure hostname or IP must match the value for the label(kubernetes.io/hostname=<hostname or IP>) of node.
 
+Verify that the deployments ran successfully by running the following command:
+```
+kubectl get deployments
+NAME                                     DESIRED   CURRENT   UP-TO-DATE   AVAILABLE   AGE
+glusterfs-ip-172-20-0-217.ec2.internal   1         1         1            1           2m
+glusterfs-ip-172-20-0-218.ec2.internal   1         1         1            1           2m
+glusterfs-ip-172-20-0-219.ec2.internal   1         1         1            1           3m
+```
 Deploy the bootstrap Heketi container which will be used to setup the database:
 In deploy-heketi-deployment.json, change the following as required.
 ```
