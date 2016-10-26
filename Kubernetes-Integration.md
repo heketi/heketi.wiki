@@ -8,13 +8,15 @@ This guide enables the integration, deployment, and management of GlusterFS cont
 * A Service Account has to be created.
 * At least three Kubernetes nodes must be storage nodes with at least one raw device per node.
 * Non-Atomic systems: All Kubernetes nodes must have glusterfs-client RPM installed which should match the version of GlusterFS server running in the containers.
-* Kubernetes nodes which are to be used with GlusterFS must have the correct ports opened for GlusterFS communication. On each Kubernetes node that will host a glusterfs container, add the following rules to `/etc/sysconfig/iptables`:
+* Kubernetes nodes which are to be used with GlusterFS must have the correct ports opened for GlusterFS communication. On each Kubernetes node that will host a glusterfs container, run the following commands: 
 ```
--A OS_FIREWALL_ALLOW -p tcp -m state --state NEW -m tcp --dport 24007 -j ACCEPT
--A OS_FIREWALL_ALLOW -p tcp -m state --state NEW -m tcp --dport 24008 -j ACCEPT
--A OS_FIREWALL_ALLOW -p tcp -m state --state NEW -m tcp --dport 2222 -j ACCEPT
--A OS_FIREWALL_ALLOW -p tcp -m state --state NEW -m multiport --dports 49152:49251 -j ACCEPT
+iptables -N HEKETI
+iptables -A HEKETI -p tcp -m state --state NEW -m tcp --dport 24007 -j ACCEPT
+iptables -A HEKETI -p tcp -m state --state NEW -m tcp --dport 24008 -j ACCEPT
+iptables -A HEKETI -p tcp -m state --state NEW -m tcp --dport 2222 -j ACCEPT
+iptables -A HEKETI -p tcp -m state --state NEW -m multiport --dports 49152:49251 -j ACCEPT
 ```
+Be sure to persist your new iptables configuration so that it is still the same after a reboot of the host.
 
 ## Setup
 
