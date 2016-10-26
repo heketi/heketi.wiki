@@ -31,20 +31,20 @@ Create a Service Account
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: gstorage
+  name: heketi
 ```
 
 ```
 # kubectl get serviceaccount
 NAME       SECRETS   AGE
 default    1         27d
-gstorage   1         15s
+heketi   1         15s
 ```
 ```
 # kubectl get secrets
 NAME                   TYPE                                  DATA      AGE
 default-token-4wtpz    kubernetes.io/service-account-token   3         27d
-gstorage-token-dz077   kubernetes.io/service-account-token   3         25s
+heketi-token-dz077     kubernetes.io/service-account-token   3         25s
 ```
 Show the node names:
 
