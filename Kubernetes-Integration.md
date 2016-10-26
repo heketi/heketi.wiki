@@ -21,29 +21,36 @@ Heketi provides a CLI that provides users with a means to administer the deploym
 
 ## Kubernetes Deployment
 
-* Create a Service Account
+1) The first thing we need to do is create a Service Account so that the GlusterFS containers can communicate securely with each other. 
+
+Create the serviceaccount file as demonstrated below
 
 ```
-# cat storage-sa.yaml 
+# vi heketi-serviceaccount.yaml 
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: heketi
+
+# kubectl create -f heketi-serviceaccount.yaml
 ```
 
+Verify the serviceaccount was created successfully
 ```
 # kubectl get serviceaccount
 NAME       SECRETS   AGE
 default    1         27d
 heketi     1         15s
 ```
+
+Verify the appropriate secrets were created with the serviceaccount
 ```
 # kubectl get secrets
 NAME                   TYPE                                  DATA      AGE
 default-token-4wtpz    kubernetes.io/service-account-token   3         27d
 heketi-token-dz077     kubernetes.io/service-account-token   3         25s
 ```
-* Deploy the GlusterFS ReplicaSets
+2) Deploy the GlusterFS ReplicaSets
 
 Show the node names:
 
