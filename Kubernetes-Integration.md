@@ -66,11 +66,11 @@ ip-172-20-0-220.ec2.internal   Ready     3h
 ```
 Within that node list you should see the servers you have identified to run GlusterFS (at least 3 of them). There is a  glusterfs-deployment.json file within this repo that you cloned. Run the following command for each of the 3 (or more) servers that you've set aside to run GlusterFS while making sure that the hostname or IP you provide matches the value for the node name returned from the previous command:
 
-`# sed 's/<hostname>/<hostname or IP>/g' glusterfs-deployment.json | kubectl create -f -`
+`# sed 's/<GLUSTERFS_NODE>/<hostname or IP>/g' glusterfs-deployment.json | kubectl create -f -`
 
 Example:
 
-`# sed 's/<hostname>/ip-172-20-0-219\.ec2.internal/g' glusterfs-deployment.json | kubectl create -f -`
+`# sed 's/<GLUSTERFS_NODE>/ip-172-20-0-219\.ec2.internal/g' glusterfs-deployment.json | kubectl create -f -`
 
 
 Verify that the deployments ran successfully by running the following command:
