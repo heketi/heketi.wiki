@@ -11,6 +11,7 @@
 * [Usage Guide](Usage-Guide)
     * [Installation](Installation)
         * [OpenShift Integration](OpenShift-Integration---Project-Aplo)
+        * [Kubernetes Integration](Kubernetes-Integration)
         * [Standalone Installation](Standalone-Installation)
     * [Running the server](Running-the-server)
     * [Topology setup](Setting-up-the-topology)
