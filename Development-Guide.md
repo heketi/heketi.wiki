@@ -75,10 +75,7 @@ $ ./heketi-cli cluster list
 ```
 
 ### Unit Tests
-Make sure to add unit tests to test your work or to adapt existing unit tests to cover the changed or extended behavior.  To run the unit tests, you can type `godep go test -v ./...` from the top of the tree.  Note that this will create a lot of noise while running through `vendor/`. In order to avoid this noise, use
-```
-godep go test -v $(go list ./... | grep -v /vendor/)
-```
+Make sure to add unit tests to test your work or to adapt existing unit tests to cover the changed or extended behavior.  To run the unit tests, you can type `make test` from the top of the tree.
 
 In order to only run the tests from a subdirectory, e.g. the `apps/gluster` directory, use
 ```
