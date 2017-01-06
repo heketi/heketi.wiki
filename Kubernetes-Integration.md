@@ -98,7 +98,7 @@ Handling connection for 57598
 		Adding device /dev/xvdg ... OK
 ```
 
-6) Next we are going to use Heketi to provision a volume for it to storage its database:
+* Next we are going to use Heketi to provision a volume for it to storage its database:
 
 ```
 # heketi-client/bin/heketi-cli setup-openshift-heketi-storage
@@ -107,41 +107,18 @@ Handling connection for 57598
 
 Wait until the job is complete then delete the bootstrap Heketi:
 
-`# kubectl delete all,service,jobs,deployment,secret --selector="deploy-heketi" `
-
-Install Heketi service:
-
-In heketi-deployment.json, change the following as required.
 ```
-* <User Key> - Heketi User Key (Leave it empty if not set)
-* <Admin Key> - Heketi Admin Key (Leave it empty if not set)
-* <Bool to use Secret> - Use kubernetes secrets for Authentication (y or n)
-* <Path to ca.crt> - Path to ca.crt (absolute path)
-* <Bool to enable Insecure connection> - Use Insecure connection (y or n)
-* <Kube username> - Kubernetes Username 
-* <Kube password> - Kubernetes Password
-* <Kube namespace> - Kubernetes namespace
-* <Kube ApiHost> - Kubernetes APIHost
-* <name of the secret> - Name of the secret for the serviceaccount created
+# kubectl delete all,service,jobs,deployment,secret --selector="deploy-heketi" 
 ```
-> Username and Password must not be specified, if you are using secrets.
+
+* Submit Heketi:
 
 ```
 # kubectl create -f heketi-deployment.json 
 service "heketi" created
 deployment "heketi" created
 ```
+
 # Usage Example
 
-Normally you would need to setup another project for an applications, and setup the appropriate [endpoints and services](https://github.com/kubernetes/kubernetes/tree/master/examples/glusterfs).  This creates 100GB Persistent volume which can be claimed from any application.
-
-Create a 100G volume:
-
-```
-$ export HEKETI_CLI_SERVER=http://<address to heketi service>
-$ heketi-cli volume create --size=100 \
-  --persistent-volume \
-  --persistent-volume-endpoint=heketi-storage-endpoints | kubectl create -f -
-```
-
-http://kubernetes.io/docs/user-guide/persistent-volumes/#claims-as-volumes
+There are two ways to provision storage.  The primary was is to setup StorageClass which lets Kubernetes automatically provision storage for an PersistentVolumeClaim submitted.  Another is to manually submit and create the volumes.
