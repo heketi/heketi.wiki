@@ -76,13 +76,16 @@ curl http://localhost:57598/hello
 Handling connection for 57598
 Hello from Heketi
 ```
+
 Lastly, set an environment variable for the Heketi CLI client so that it knows how to reach the Heketi Server.
 
 `export HEKETI_CLI_SERVER=http://localhost:57598`
 
-5) Next we are going to provide Heketi with the information about the GlusterFS cluster it is to manage. We provide this information via [a topology file](https://github.com/heketi/heketi/wiki/Setting-up-the-topology). There is a sample topology file within the repo you cloned called topology-sample.json. Topologies primarily specify what Kubernetes Nodes the GlusterFS containers are to run on as well as the corresponding available raw block device for each of the nodes. Modify the topology file to reflect the choices you have made and then deploy it as demonstrated below:
+* Next we are going to provide Heketi with the information about the GlusterFS cluster it is to manage. We provide this information via [a topology file](https://github.com/heketi/heketi/wiki/Setting-up-the-topology). There is a sample topology file within the repo you cloned called topology-sample.json. Topologies primarily specify what Kubernetes Nodes the GlusterFS containers are to run on as well as the corresponding available raw block device for each of the nodes. 
 
-MAKE SURE TO ONLY USE IP ADDRESSES IN THE HOSTNAMES SECTION
+> NOTE: Make sure that `hostnames/manage` points to the exact name as shown under `kubectl get nodes`, and `hostnames/storage` is the ip address of the storage network.
+
+Modify the topology file to reflect the choices you have made and then deploy it as demonstrated below:
 
 ```
 heketi-client/bin/heketi-cli topology load --json=topology-sample.json
