@@ -14,92 +14,43 @@ iptables -A HEKETI -p tcp -m state --state NEW -m tcp --dport 24007 -j ACCEPT
 iptables -A HEKETI -p tcp -m state --state NEW -m tcp --dport 24008 -j ACCEPT
 iptables -A HEKETI -p tcp -m state --state NEW -m tcp --dport 2222 -j ACCEPT
 iptables -A HEKETI -p tcp -m state --state NEW -m multiport --dports 49152:49251 -j ACCEPT
+service iptables save
 ```
-**** TODO: Needs to be updated to demonstrate how to persist your new iptables configuration so that it is still the same after a reboot of the host. Also needs an update to link in the new HEKETI iptables chain so that it is active. Right now the chain is not referenced so it is just set up but not being used. ****
 
 ## Client Setup
 
-Heketi provides a CLI that provides users with a means to administer the deployment and configuration of GlusterFS in Kubernetes. [Download and install the heketi-cli](https://github.com/heketi/heketi/releases/tag/v3.0.0) on your client machine (usually your laptop).
+Heketi provides a CLI that provides users with a means to administer the deployment and configuration of GlusterFS in Kubernetes. [Download and install the heketi-cli](https://github.com/heketi/heketi/releases) on your client machine (usually your laptop).
 
 ## Kubernetes Deployment
+All the following files are located under `extras/kubernetes`.
 
-1) The first thing we need to do is create a Service Account so that the GlusterFS containers can communicate securely with each other. 
-
-Create the serviceaccount file as demonstrated below
-
-```
-# vi heketi-serviceaccount.yaml 
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: heketi
-
-# kubectl create -f heketi-serviceaccount.yaml
-```
-
-Verify the serviceaccount was created successfully
-```
-# kubectl get serviceaccount
-NAME       SECRETS   AGE
-default    1         27d
-heketi     1         15s
-```
-
-Verify the appropriate secrets were created with the serviceaccount
-```
-# kubectl get secrets
-NAME                   TYPE                                  DATA      AGE
-default-token-4wtpz    kubernetes.io/service-account-token   3         27d
-heketi-token-dz077     kubernetes.io/service-account-token   3         25s
-```
-2) Deploy the GlusterFS ReplicaSets
-
-Next we are going to deploy the Heketi Service Interface for GlusterFS as well as the GlusterFS ReplicaSets. To do this, we need to know the Kubernetes worker nodes that we are going to be deploying to. Let's start by obtaining a list of all our Kubernetes worker nodes: 
+* Deploy the GlusterFS DaemonSet
 
 ```
-# kubectl get nodes
-NAME                           STATUS    AGE
-ip-172-20-0-217.ec2.internal   Ready     3h
-ip-172-20-0-218.ec2.internal   Ready     3h
-ip-172-20-0-219.ec2.internal   Ready     3h
-ip-172-20-0-220.ec2.internal   Ready     3h
-```
-Within that node list you should see the servers you have identified to run GlusterFS (at least 3 of them). There is a  glusterfs-deployment.json file within this repo that you cloned. Run the following command for each of the 3 (or more) servers that you've set aside to run GlusterFS while making sure that the hostname or IP you provide matches the value for the node name returned from the previous command:
-
-`# sed 's/<GLUSTERFS_NODE>/<hostname or IP>/g' glusterfs-deployment.json | kubectl create -f -`
-
-Example:
-
-`# sed 's/<GLUSTERFS_NODE>/ip-172-20-0-219\.ec2.internal/g' glusterfs-deployment.json | kubectl create -f -`
-
-
-Verify that the deployments ran successfully by running the following command:
-```
-kubectl get deployments
-NAME                                     DESIRED   CURRENT   UP-TO-DATE   AVAILABLE   AGE
-glusterfs-ip-172-20-0-217.ec2.internal   1         1         1            1           2m
-glusterfs-ip-172-20-0-218.ec2.internal   1         1         1            1           2m
-glusterfs-ip-172-20-0-219.ec2.internal   1         1         1            1           3m
+$ kubectl create -f gluster-daemonset.json
 ```
 
-3) Next we need to deploy the Pod and Service Heketi Service Interface to the GlusterFS cluster. In the repo you cloned, there will be a deploy-heketi-deployment.json file. Edit the file and change the following JSON parameters.
-```
-* Kubernetes API Server URL. Example below:
-{
-  "name": "HEKETI_KUBE_APIHOST",
-  "value": "https://172.20.0.9"
-}
+* Get node name by running:
 
-* The name of the secret for the serviceaccount created. Example below:
-{
-  "name": "secret",
-  "secret": {
-      "secretName": "heketi-token-vyfzs"
-   }
-}
+```
+$ kubectl get nodes
 ```
 
-Once you've saved your changes, go ahead and submit the file and verify everything is running properly as demonstrated below:
+* Deploy gluster container onto specified node by setting the label `storagenode=glusterfs` on that node
+
+```
+$ kubectl label node <...node...> storagenode=glusterfs
+```
+
+Repeat as needed.  Verify that the pods are running on the nodes.
+
+```
+$ kubectl get pods
+```
+
+* Next we need to deploy the Pod and Service Heketi Service Interface to the GlusterFS cluster. In the repo you cloned, there will be a deploy-heketi-deployment.json file. 
+
+Submit the file and verify everything is running properly as demonstrated below:
 
 ```
 # kubectl create -f deploy-heketi-deployment.json 
@@ -113,7 +64,8 @@ glusterfs-ip-172-20-0-217.ec2.internal-1217067810-4gsvx   1/1       Running   0 
 glusterfs-ip-172-20-0-218.ec2.internal-2001140516-i9dw9   1/1       Running   0          1h
 glusterfs-ip-172-20-0-219.ec2.internal-2785213222-q3hba   1/1       Running   0          1h
 ```
-4) Now that the Bootstrap Heketi Service is running we are going to configure port-fowarding so that we can communicate with the service using the Heketi CLI. Using the name of the Heketi pod, run the command below:
+
+* Now that the Bootstrap Heketi Service is running we are going to configure port-fowarding so that we can communicate with the service using the Heketi CLI. Using the name of the Heketi pod, run the command below:
 
 `kubectl port-forward deploy-heketi-1211581626-2jotm :8080`
 
