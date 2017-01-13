@@ -16,5 +16,9 @@ See [Demo](Demo)
 ### Talk: Devconf.cz 2016
 [![image](https://img.youtube.com/vi/jpkG4wciy4U/3.jpg)](https://www.youtube.com/watch?v=jpkG4wciy4U) [Slides](https://github.com/lpabon/go-slides)
 
+# Reach us on
+Freenode: #heketi
+Mail: heketi-devel@gluster.org
+
 # Notes
 > [1] https://github.com/heketi/heketi/issues/207
