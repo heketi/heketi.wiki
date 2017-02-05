@@ -14,7 +14,9 @@ If you are new to the Github process, please see https://guides.github.com/intro
 1. Type: `mkdir -p $GOPATH/src/github.com/heketi`
 1. Type: `cd $GOPATH/src/github.com/heketi`
 1. Type: `git clone https://github.com/heketi/heketi.git`
+1. Type: `cd heketi`
 1. Type: `go get github.com/tools/godep`
+1. To make builds faster (from 58s to 5s) type: `godep go install`
 
 Now you need to setup your repo where you will be pushing your changes into:
 
