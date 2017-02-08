@@ -23,7 +23,7 @@ To install Heketi on an EPEL/Fedora please type the following:
 Download the latest Heketi version from [Releases](https://github.com/heketi/heketi/releases). For example:
 
 ```
-$ wget https://github.com/heketi/heketi/releases/download/1.0.0/heketi-1.0.0.linux.amd64.tar.gz
+$ wget https://github.com/heketi/heketi/releases/download/1.0.1/heketi-1.0.1.linux.amd64.tar.gz
 $ tar xzvf heketi-1.0.1.linux.amd64.tar.gz
 $ cd heketi
 $ ./heketi -version
