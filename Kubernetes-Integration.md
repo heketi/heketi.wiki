@@ -4,8 +4,6 @@ This guide enables the integration, deployment, and management of GlusterFS cont
 
 There are other guides available, as well. The [gluster-kubernetes](https://github.com/gluster/gluster-kubernetes), includes a [setup guide](https://github.com/gluster/gluster-kubernetes/blob/master/docs/setup-guide.md) for running most of the directions in this guide through a deployment tool called [gk-deploy](https://github.com/gluster/gluster-kubernetes/blob/master/deploy/gk-deploy). It also includes a [Hello World](https://github.com/gluster/gluster-kubernetes/tree/master/docs/examples/hello_world) featuring an nginx pod using a dynamically-provisioned GlusterFS volume for storage. For those looking to test or play around with this quickly, follow the Quickstart instructions found in the main [README](https://github.com/gluster/gluster-kubernetes) for gluster-kubernetes
 
-Examples used in this guide are available at https://github.com/wattsteve/glusterfs-kubernetes/tree/master/heketi-examples
-
 ## Infrastructure Requirements
 
 * A running Kubernetes cluster with at least three Kubernetes worker nodes that each have an available raw block device attached (like an EBS Volume or a local disk).
