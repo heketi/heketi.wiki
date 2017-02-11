@@ -100,7 +100,7 @@ The database will be installed in `/var/lib/heketi`.
 To run the server you run the following command:
 
 ```
-$ heketi -config=<config file>
+$ heketi --config=<config file>
 ```
 
 The server will continue running in the foreground with all logs printed to standard output.
