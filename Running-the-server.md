@@ -59,7 +59,7 @@ Example:
 
 ## Examples
 * [Mock setup](https://github.com/heketi/heketi/blob/master/etc/heketi.json)
-* [Functional test setup](https://github.com/heketi/heketi/blob/master/tests/functional/large/config/heketi.json)
+* ~~[Functional test setup](https://github.com/heketi/heketi/blob/master/tests/functional/large/config/heketi.json)~~
 
 # Starting the server
 
