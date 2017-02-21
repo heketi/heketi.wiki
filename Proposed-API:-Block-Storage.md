@@ -95,10 +95,10 @@ type BlockVolumeInfo struct {
 			TargetPortals      []string `json:"hosts"`
                         Hacount            int `json:"hacount"`
                         Iqn                string `json:"iqn"`
-                        Lun                int `json:0`
+                        Lun                int `json:lun`
                         FStype             string `json:"ext4"
 			Options            map[string]string `json:"options"`
-		} `json:"blockvolume"`
+		} `json:"blockvolume"`,
 	} `json:"block"`
 }
 ```
@@ -109,14 +109,14 @@ Example:
     "id": "70927734601288237463aa",
     "size": 10,
     "cluster": "67e267ea403dfcdf80731165b300d1ca",
-    "block": blockvolume { Name: "demovol", 
-                           TargetPortals: ["10.0.0.1", "10.0.0.2", "10.0.0.3"],
-                           HaCount: 3,
-                           Iqn: "iqn.2016.12.gluster-block.org",
-                           Lun: 0,
-                           FStype: "ext4',
-                           Options:,
-                         },
+    "block": { Name: "demovol", 
+               TargetPortals: ["10.0.0.1", "10.0.0.2", "10.0.0.3"],
+               HaCount: 3,
+               Iqn: "iqn.2016.12.gluster-block.org",
+               Lun: 0,
+               FStype: "ext4',
+               Options:nil,
+              },
 }
 ```
 
