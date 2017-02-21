@@ -114,8 +114,8 @@ Example:
                "HaCount": 3,
                "Iqn": "iqn.2016.12.gluster-block.org",
                "Lun": 0,
-               "FStype": ext4,
-               "Options":nil,
+               "FStype": "ext4",
+               "Options": "nil",
               },
 }
 ```
