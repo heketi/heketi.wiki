@@ -83,8 +83,8 @@ These APIs inform Heketi to create an iSCSI block device of a certain size avail
       * FStype: _string_, optional, filesystem of the block.
       * Options: _key:value_, optional, Volume options if any.    
     
-* Example:
 
+```
 type BlockVolumeInfo struct {
 	Id      string `json:"id"`
         Size    int `json:"size"`
@@ -101,7 +101,8 @@ type BlockVolumeInfo struct {
 		} `json:"blockvolume"`
 	} `json:"block"`
 }
-
+```
+Example:
 
 ```json
 {
