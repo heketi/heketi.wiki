@@ -116,7 +116,7 @@ Example:
                "Lun": 0,
                "FStype": "ext4",
                "Options": "nil",
-              },
+             },
 }
 ```
 
@@ -129,8 +129,14 @@ Example:
 * **JSON Response**:
     * size: _int_, Size of volume in GB
     * id: _string_, Volume UUID
-    * name: _string_, Name of the Block Volume.
-    * blockhosts: _array of string_, IPs of block hosts or targets for this block volume.
+    * block: _struct blockvolume_, which will have below members in it.
+      * name: _string_, Name of the Block Volume.
+      * hosts: _array of string_, IPs of block hosts or targets for this block volume.
+      * hacount: _int_ , Number of paths to the Target.
+      * Iqn:   _string_, IQN of the Target.
+      * Lun:  _int_ , Lun number of the Target.
+      * FStype: _string_, optional, filesystem of the block.
+      * Options: _key:value_, optional, Volume options if any.    
     * cluster: _string_, UUID of cluster which contains this volume
     * Example:
 
@@ -138,7 +144,14 @@ Example:
 {
     "id": "70927734601288237463aa",
     "cluster": "67e267ea403dfcdf80731165b300d1ca",
-    "blockhosts": ["10.0.0.1", "10.0.0.2", "10.0.0.3"],
+    "block": { "Name": "demovol", 
+               "TargetPortals": ["10.0.0.1", "10.0.0.2", "10.0.0.3"],
+               "HaCount": 3,
+               "Iqn": "iqn.2016.12.gluster-block.org",
+               "Lun": 0,
+               "FStype": "ext4",
+               "Options": "nil",
+             },
     "size": 100
 }
 ```
