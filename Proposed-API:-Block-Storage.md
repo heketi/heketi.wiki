@@ -65,7 +65,8 @@ These APIs inform Heketi to create an iSCSI block device of a certain size avail
     "clusters": [
         "2f84c71240f43e16808bc64b05ad0d06",
         "5a2c52d04075373e80dbfa1e291ba0de"
-    ]
+    ],
+    "hacount": 3
 }
 ```
 
@@ -87,7 +88,7 @@ These APIs inform Heketi to create an iSCSI block device of a certain size avail
 {
     "id": "70927734601288237463aa",
     "cluster": "67e267ea403dfcdf80731165b300d1ca",
-    "blockhosts": "["10.0.0.1", "10.0.0.2", "10.0.0.3"]
+    "blockhosts": ["10.0.0.1", "10.0.0.2", "10.0.0.3"]
     "size": 100
 }
 ```
