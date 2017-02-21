@@ -69,6 +69,55 @@ These APIs inform Heketi to create an iSCSI block device of a certain size avail
     "hacount": 3
 }
 ```
+* **JSON Response**:
+{
+    * id: _string_, Volume UUID
+    * size: _int_, Size of volume in GB
+    * cluster: _string_, UUID of cluster which contains this volume
+    * block: _struct blockvolume_, which will have below members in it.
+      * name: _string_, Name of the Block Volume.
+      * hosts: _array of string_, IPs of block hosts or targets for this block volume.
+      * hacount: _int_ , Number of paths to the Target.
+      * Iqn:   _string_, IQN of the Target.
+      * Lun:  _int_ , Lun number of the Target.
+      * FStype: _string_, optional, filesystem of the block.
+      * Options: _key:value_, optional, Volume options if any.    
+    
+* Example:
+
+type BlockVolumeInfo struct {
+	Id      string `json:"id"`
+        Size    int `json:"size"`
+  	Cluster string `json:"cluster"`
+	Block   struct {
+		BlockVolume struct {
+                        Name               string `json:"name"`
+			TargetPortals      []string `json:"hosts"`
+                        Hacount            int `json:"hacount"`
+                        Iqn                string `json:"iqn"`
+                        Lun                int `json:0`
+                        FStype             string `json:"ext4"
+			Options            map[string]string `json:"options"`
+		} `json:"blockvolume"`
+	} `json:"block"`
+}
+
+
+```json
+{
+    "id": "70927734601288237463aa",
+    "size": 10,
+    "cluster": "67e267ea403dfcdf80731165b300d1ca",
+    "block": blockvolume { Name: "demovol", 
+                           TargetPortals: ["10.0.0.1", "10.0.0.2", "10.0.0.3"],
+                           HaCount: 3,
+                           Iqn: "iqn.2016.12.gluster-block.org",
+                           Lun: 0,
+                           FStype: "ext4',
+                           Options:,
+                         },
+}
+```
 
 <a name="block_info" />
 ### Block Information
