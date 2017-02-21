@@ -91,13 +91,13 @@ type BlockVolumeInfo struct {
   	Cluster string `json:"cluster"`
 	Block   struct {
 		BlockVolume struct {
-                        Name           string `json:"name"`
-                        TargetPortals  []string `json:"hosts"`
-                        Hacount        int `json:"hacount"`
-                        Iqn            string `json:"iqn"`
-                        Lun            int `json:lun`
-                        FStype         string `json:"ext4"
-			Options        map[string]string `json:"options"`
+                   Name           string `json:"name"`
+                   TargetPortals  []string `json:"hosts"`
+                   Hacount        int `json:"hacount"`
+                   Iqn            string `json:"iqn"`
+                   Lun            int `json:lun`
+                   FStype         string `json:"ext4"
+	           Options        map[string]string `json:"options"`
 		} `json:"blockvolume"`,
 	} `json:"block"`
 }
