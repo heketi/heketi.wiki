@@ -87,8 +87,8 @@ These APIs inform Heketi to create an iSCSI block device of a certain size avail
 ```
 type BlockVolumeInfo struct {
 	Id      string `json:"id"`
-        Cluster string `json:"cluster"`
         Size    int `json:"size"`
+        Cluster string `json:"cluster"`
 	Block   struct {
 		BlockVolume struct {
                    Name           string `json:"name"`
