@@ -73,7 +73,7 @@ These APIs inform Heketi to create an iSCSI block device of a certain size avail
 {
     * id: _string_, Volume UUID
     * size: _int_, Size of volume in GB
-    * cluster: _string_, UUID of cluster which contains this volume
+    * cluster: _string_, UUID of cluster which contains this volume  ( NOT NEEDED? )
     * block: _struct blockvolume_, which will have below members in it.
       * name: _string_, Name of the Block Volume.
       * hosts: _array of string_, IPs of block hosts or targets for this block volume.
