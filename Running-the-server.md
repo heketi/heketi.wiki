@@ -24,6 +24,7 @@ The config file has information required to run the Heketi server.  The config f
         * user: _string_, SSH user
         * port: _string_, SSH port number
         * fstab: _string_, Fstab file where to store mount points
+        * sudo: _bool_, set to true when SSHing as a non root user
     * kubexec: _map_, Kubernetes configuration
         * host: _string_, Kubernetes API host.  Example `https://myhost:8443`.  Can also be use using environment variable HEKETI_KUBE_APIHOST
         * cert: _string_, Certificate file to for HTTPS connection. Can also be use using environment variable HEKETI_KUBE_CERTFILE
