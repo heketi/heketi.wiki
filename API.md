@@ -95,7 +95,7 @@ There are JWT libraries available for most languages as highlighted on [jwt.io](
 
 `Authorization: Bearer eyJhb[...omitted for brevity...]HgQ`
 
-### Example
+### Python Example
 Here is an example of how to create a token as Python client:
 
 ```python
@@ -131,6 +131,32 @@ Example output:
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZG1pbiIsImlhdCI6MTQzNTY4MTY4OSwicXNoIjoiYzE2MmFjYzkwMjQyNzIxMjBiYWNmZmY3NzA5YzkzMmNjMjUyMzM3ZDBhMzBmYTE1YjAyNTAxMDA2NjY2MmJlYSIsImV4cCI6MTQzNTY4MjI4OX0.ZBd_NgzEoGckcnyY4_ypgJsN6Oi7x0KxX2w8AXVyiS8
 ```
 
+### Ruby Example
+Run this as: `./heketi-api.rb volumes`
+
+```ruby
+#!/usr/bin/env ruby
+
+user = "admin"
+pass = "password"
+server = "http://heketi.example.com:8443"
+
+uri = "/#{ARGV[0]}"
+
+payload = {}
+
+headers = {
+  iss: 'admin',
+  iat: Time.now.to_i,
+  exp: Time.now.to_i + 600,
+  qsh: Digest::SHA256.hexdigest("GET&#{uri}")
+}
+
+token = JWT.encode headers, pass, 'HS256'
+
+exec("curl -H \"Authorization: Bearer #{token}\" #{server}#{uri}")
+```
+
 Copy this example token and decode it in [jwt.io](http://jwt.io) by pasting it in the token area and changing the secret to `My secret`.
 
 ## More Information
@@ -141,6 +167,7 @@ Copy this example token and decode it in [jwt.io](http://jwt.io) by pasting it i
     * [Go JWT client](https://github.com/auth0/go-jwt-middleware)
     * [Python JWT client](https://github.com/jpadilla/pyjwt)
     * [Java JWT client](https://bitbucket.org/b_c/jose4j/wiki/Home)
+    * [Ruby JWT client](https://github.com/jwt/ruby-jwt)
 
 
 <a name="async" />
