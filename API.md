@@ -91,9 +91,9 @@ And a custom one following the model as described on [Atlassian](https://develop
 Heketi supports token signatures encrypted using the HMAC SHA-256 algorithm which is specified by the specification as `HS256`.
 
 ## Clients
-There are JWT libraries available for most languages as highlighted on [jwt.io](http://jwt.io).  The client libraries allow you to easily create a JWT token which must be stored in the `Authetication: bearer {token}` header.  A new token will need to be created for each REST call.  Here is an example of the header:
+There are JWT libraries available for most languages as highlighted on [jwt.io](http://jwt.io).  The client libraries allow you to easily create a JWT token which must be stored in the `Authorization: Bearer {token}` header.  A new token will need to be created for each REST call.  Here is an example of the header:
 
-`Authentication: bearer eyJhb[...omitted for brevity...]HgQ`
+`Authorization: Bearer eyJhb[...omitted for brevity...]HgQ`
 
 ### Example
 Here is an example of how to create a token as Python client:
