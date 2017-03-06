@@ -137,6 +137,9 @@ Run this as: `./heketi-api.rb volumes`
 ```ruby
 #!/usr/bin/env ruby
 
+require 'jwt'
+require 'digest'
+
 user = "admin"
 pass = "password"
 server = "http://heketi.example.com:8443"
