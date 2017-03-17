@@ -8,15 +8,21 @@
 
 
 <a name="overview" />
+
 # Overview
+
 Heketi allows administrators to add and remove storage capacity by managing either a single or multiple GlusterFS clusters.
 
 <a name="increase" />
+
 # Increasing Storage Capacity
+
 There are multiple ways to add storage to Heketi, either by adding devices, increasing cluster size, or by adding an entirely new cluster.
 
 <a name="newdevices" />
+
 ## Adding new devices
+
 One simple way is to add more devices to existing nodes.  When adding more devices, please keep in mind to add devices as a set.  For example, if volumes are using replica 2, then at least a device should be added at least two nodes.  If using replica 3, then at least one device should be added to at least three nodes.
 
 There are three ways to add a device.  One way is to use the [API](https://github.com/heketi/heketi/wiki/API#device_add).  Another way is to use the cli to register the specified device:
@@ -46,7 +52,9 @@ $ heketi-cli topology load --json=topology.json
 ```
 
 <a name="incrcluster" />
+
 ## Increasing cluster size
+
 Another way to add storage to Heketi, is to add new nodes to the cluster.  Like adding devices, you can add a new node to an existing cluster by either using the [API](https://github.com/heketi/heketi/wiki/API#node_add), using the cli, or modifying your topology file.  You will need to add not just the new node to the cluster, but then you will need to register new devices to that node.  The following shows an example of how to add a new node using the cli:
 
 ```
@@ -94,11 +102,15 @@ A much easier way is to expand a cluster by adding a new node to your topology J
 ```
 
 <a name="newcluster" />
+
 ## Adding a new cluster
+
 Storage capacity can also be increased by adding new clusters of GlusterFS.  Just as before, there are three ways to add a new cluster to Heketi.  One way is to use the [API](https://github.com/heketi/heketi/wiki/API#clusters), another is to use `heketi-cli`, but the easiest way is to create another topology JSON file which defines the new nodes and devices which will compose the cluster.
 
 <a name="reduce" />
+
 # Reducing Storage Capacity
+
 Heketi also supports the reduction of storage capacity.  This is possible by deleting devices, nodes, and clusters.  These requests can only be performed by using the  from the command line [API](https://github.com/heketi/heketi/wiki/API) or by using `heketi-cli`.  Here is an example of how to delete devices with no volumes from Heketi:
 
 ```
