@@ -490,7 +490,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
 
 ### Volume Information <a name="volume_info" />
 * **Method:** _GET_
-* **Endpoint**:`/volume/{id}`
+* **Endpoint**:`/volumes/{id}`
 * **Response HTTP Status Code**: 200
 * **JSON Request**: None
 * **JSON Response**:
