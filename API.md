@@ -27,8 +27,7 @@
 # Overview <a name="overview" />
 Heketi provides a RESTful management interface which can be used to manage the life cycle of GlusterFS volumes.  The goal of Heketi is to provide a simple way to create, list, and delete GlusterFS volumes in multiple storage clusters.  Heketi intelligently will manage the allocation, creation, and deletion of bricks throughout the disks in the cluster.  Heketi first needs to learn about the topologies of the clusters before satisfying any requests.  It organizes data resources into the following: Clusters, contain Nodes, which contain Devices, which will contain Bricks.
 
-<a name="development" />
-# Development
+# Development <a name="development" />
 To communicate with the Heketi service, you will need to either use a client library or directly communicate with the REST endpoints.  The following client libraries are supported: Go, Python
 
 ## Go Client Library
@@ -73,8 +72,7 @@ The simplest way to development a client for Heketi is to run the Heketi service
 Hello from Heketi
 ```
 
-<a name="authentication" />
-# Authentication Model
+# Authentication Model <a name="authentication" />
 Heketi uses a stateless authentication model based on the JSON Web Token (JWT) standard as proposed to the [IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-25).  As specified by the specification, a JWT token has a set of _claims_ which can be added to a token to determine its correctness.  Heketi requires the use of the following standard claims:
 
 * [_iss_](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html#rfc.section.4.1.1): Issuer.  Heketi supports two types of issuers:
@@ -172,8 +170,7 @@ Copy this example token and decode it in [jwt.io](http://jwt.io) by pasting it i
     * [Ruby JWT client](https://github.com/jwt/ruby-jwt)
 
 
-<a name="async" />
-# Asynchronous Operations
+# Asynchronous Operations <a name="async" />
 Some operations may take a long time to process.  For these operations, Heketi will return [202 Accepted](http://httpstatus.es/202) with a temporary resource set inside the `Location` header.  A client can then issue a _GET_ on this temporary resource and receive the following:
 
 * **HTTP Status 200**: Request is still in progress. _We may decide to add some JSON ETA data here in future releases_.
@@ -184,8 +181,7 @@ Some operations may take a long time to process.  For these operations, Heketi w
 * **HTTP Status [204 Done](http://httpstatus.es/204)**: Request has been completed successfully. There is no data to return.
 
 
-<a name="api" />
-# API
+# API <a name="api" />
 Heketi uses JSON as its data serialization format. XML is not supported.
 
 Most APIs use use the following methods on the URIs:
@@ -198,12 +194,10 @@ Most APIs use use the following methods on the URIs:
 
 Before servicing any requests, Heketi must first learn the topology of the clusters.  Once it knows which nodes and disks to use, it can then service requests.
 
-<a name="clusters" />
-# Clusters
+# Clusters <a name="clusters" />
 Heketi is able to manage multiple GlusterFS clusters, each composed of a set of storage nodes.  Once a cluster has been created, nodes can then be added to it for Heketi to manage.  A GlusterFS cluster is a set of nodes participating as a trusted storage pool.  Volumes do not cross cluster boundaries.
 
-<a name="cluster_create" />
-### Create Cluster
+### Create Cluster <a name="cluster_create" />
 * **Method:** _POST_  
 * **Endpoint**:`/clusters`
 * **Content-Type**: `application/json`
@@ -226,8 +220,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 }
 ```
 
-<a name="cluster_info" />
-### Cluster Information
+### Cluster Information <a name="cluster_info" />
 * **Method:** _GET_  
 * **Endpoint**:`/clusters/{id}`
 * **Response HTTP Status Code**: 200
@@ -252,8 +245,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 }
 ```
 
-<a name="cluster_list" />
-### List Clusters
+### List Clusters <a name="cluster_list" />
 * **Method:** _GET_  
 * **Endpoint**:`/clusters`
 * **Response HTTP Status Code**: 200
@@ -271,8 +263,7 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 }
 ```
 
-<a name="cluster_delete" />
-### Delete Cluster
+### Delete Cluster <a name="cluster_delete" />
 * **Method:** _DELETE_  
 * **Endpoint**:`/clusters/{id}`
 * **Response HTTP Status Code**: 200
@@ -280,12 +271,10 @@ Heketi is able to manage multiple GlusterFS clusters, each composed of a set of 
 * **JSON Request**: None
 * **JSON Response**: None
 
-<a name="nodes" />
-## Nodes
+## Nodes <a name="nodes" />
 The _node_ RESTful endpoint is used to register a storage system for Heketi to manage.  Devices in this node can then be registered.
 
-<a name="node_add" />
-### Add Node
+### Add Node <a name="node_add" />
 * **Method:** _POST_  
 * **Endpoint**:`/nodes`
 * **Content-Type**: `application/json`
@@ -317,8 +306,7 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 }
 ```
 
-<a name="node_info" />
-### Node Information
+### Node Information <a name="node_info" />
 * **Method:** _GET_
 * **Endpoint**:`/nodes/{id}`
 * **Response HTTP Status Code**: 200
@@ -372,20 +360,17 @@ The _node_ RESTful endpoint is used to register a storage system for Heketi to m
 }
 ```
 
-<a name="node_delete" />
-### Delete Node
+### Delete Node <a name="node_delete" />
 * **Method:** _DELETE_  
 * **Endpoint**:`/nodes/{id}`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
 * **Response HTTP Status Code**: 409, Node contains devices
 * **Temporary Resource Response HTTP Status Code**: 204
 
-<a name="devices" />
-## Devices
+## Devices <a name="devices" />
 The `devices` endpoint allows management of raw devices in the cluster.
 
-<a name="device_add" />
-### Add Device
+### Add Device <a name="device_add" />
 * **Method:** _POST_  
 * **Endpoint**:`/devices`
 * **Content-Type**: `application/json`
@@ -403,8 +388,7 @@ The `devices` endpoint allows management of raw devices in the cluster.
 }
 ```
 
-<a name="device_info" />
-### Device Information
+### Device Information <a name="device_info" />
 * **Method:** _GET_
 * **Endpoint**:`/devices/{id}`
 * **Response HTTP Status Code**: 200
@@ -449,16 +433,14 @@ The `devices` endpoint allows management of raw devices in the cluster.
 }
 ```
 
-<a name="device_delete" />
-### Device Delete
+### Device Delete <a name="device_delete" />
 * **Method:** _DELETE_  
 * **Endpoint**:`/devices/{id}`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
 * **Response HTTP Status Code**: 409, Device contains bricks
 * **Temporary Resource Response HTTP Status Code**: 204
 
-<a name="volumes" />
-## Volumes
+## Volumes <a name="volumes" />
 These APIs inform Heketi to create a network file system of a certain size available to be used by clients.
 
 <a name="volume_create" />
@@ -505,8 +487,8 @@ These APIs inform Heketi to create a network file system of a certain size avail
 }
 ```
 
-<a name="volume_info" />
-### Volume Information
+
+### Volume Information <a name="volume_info" />
 * **Method:** _GET_
 * **Endpoint**:`/volume/{id}`
 * **Response HTTP Status Code**: 200
@@ -572,8 +554,7 @@ These APIs inform Heketi to create a network file system of a certain size avail
 }
 ```
 
-<a name="volume_expand" />
-### Expand a Volume
+### Expand a Volume <a name="volume_expand" />
 New volume size will be reflected in the volume information.
 * **Method:** _POST_  
 * **Endpoint**:`/volumes/{id}/expand`
@@ -587,16 +568,14 @@ New volume size will be reflected in the volume information.
 { "expand_size" : 1000000 }
 ```
 
-<a name="volume_delete" />
-### Volume Delete
+### Volume Delete <a name="volume_delete" />
 When a volume is deleted, Heketi will first stop, then destroy the volume.  Once destroyed, it will remove the allocated bricks and free the allocated space.
 * **Method:** _DELETE_  
 * **Endpoint**:`/volumes/{id}`
 * **Response HTTP Status Code**: 202, See [Asynchronous Operations](#async)
 * **Temporary Resource Response HTTP Status Code**: 204
 
-<a name="volume_list" />
-### Volume List
+### Volume List <a name="volume_list" />
 * **Method:** _GET_  
 * **Endpoint**:`/volumes`
 * **Response HTTP Status Code**: 200
