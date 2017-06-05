@@ -17,7 +17,7 @@ To load a topology file with heketi-cli, you would type the following:
 
 ```
 $ export HEKETI_CLI_SERVER=http://<heketi server and port>
-$ heketi-cli load --json=<topology>
+$ heketi-cli topology load --json=<topology>
 ```
 
 Where _topology_ is a file in JSON format describing the clusters, nodes, and disks to add to Heketi.  The format of the file is as follows:
