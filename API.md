@@ -443,8 +443,8 @@ The `devices` endpoint allows management of raw devices in the cluster.
 ## Volumes <a name="volumes" />
 These APIs inform Heketi to create a network file system of a certain size available to be used by clients.
 
-<a name="volume_create" />
-### Create a Volume
+
+### Create a Volume <a name="volume_create" />
 * **Method:** _POST_  
 * **Endpoint**:`/volumes`
 * **Content-Type**: `application/json`
