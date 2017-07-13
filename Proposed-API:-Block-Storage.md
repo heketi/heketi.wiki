@@ -7,10 +7,12 @@ TBD
 # API
 
 <a name="clusters" />
+
 ## Clusters
 Heketi Cluster API will have to be updated to show block devices as shown below.
 
 <a name="cluster_info" />
+
 ### Cluster Information
 Cluster Information will also return blocks in the specific cluster
 * **Method:** _GET_  
@@ -43,10 +45,12 @@ Cluster Information will also return blocks in the specific cluster
 ```
 
 <a name="blocks" />
+
 ## Block Storage API
 These APIs inform Heketi to create an iSCSI block device of a certain size available to be used by clients.
 
 <a name="block_create" />
+
 ### Create a block device
 * **Method:** _POST_  
 * **Endpoint**:`/blocks`
@@ -121,6 +125,7 @@ Example:
 ```
 
 <a name="block_info" />
+
 ### Block Information
 * **Method:** _GET_
 * **Endpoint**:`/blocks/{id}`
@@ -157,6 +162,7 @@ Example:
 ```
 
 <a name="block_expand" />
+
 ### Expand a block device
 New volume size will be reflected in the volume information.
 * **Method:** _POST_  
@@ -172,6 +178,7 @@ New volume size will be reflected in the volume information.
 ```
 
 <a name="block_delete" />
+
 ### Block Delete
 Delete block device
 * **Method:** _DELETE_  
@@ -180,6 +187,7 @@ Delete block device
 * **Temporary Resource Response HTTP Status Code**: 204
 
 <a name="block_list" />
+
 ### Block Device List
 * **Method:** _GET_  
 * **Endpoint**:`/blocks`
