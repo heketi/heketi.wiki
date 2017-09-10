@@ -81,18 +81,18 @@ Make sure to add unit tests to test your work or to adapt existing unit tests to
 
 In order to only run the tests from a subdirectory, e.g. the `apps/gluster` directory, use
 ```
-godep go test -v github.com/heketi/heketi/apps/glusterfs
+go test -v github.com/heketi/heketi/apps/glusterfs
 ```
 where `github.com/heketi/heketi` is the path of the heketi checkout relative to `GOPATH`.
 
 You can also run an individual unit test by appending `-run <TestName>` to the invocation of `go test`. In order for go to find the test, there are two options: Either call `go test` from the directory that contains the test, or specify the path in the invocation of `go test` as above. For example:
 ```
 cd apps/glusterfs
-godep go test -v -run TestVolumeEntryCreateFourBricks
+go test -v -run TestVolumeEntryCreateFourBricks
 ```
 alternatively from the top of the tree:
 ```
-godep go test -v -run TestVolumeEntryCreateFourBricks github.com/heketi/heketi/apps/glusterfs
+go test -v -run TestVolumeEntryCreateFourBricks github.com/heketi/heketi/apps/glusterfs
 ```
 
 ### Functional Tests
