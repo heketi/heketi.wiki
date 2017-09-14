@@ -11,3 +11,9 @@ The Dockerfile in the branch must be updated so that the Docker Hub build system
 #### Updating Docker Hub
 * Go to [Docker Hub](https://hub.docker.com/), and click on the the `heketi` team.
 * Go to `heketi/heketi`
+* Click on `Build Settings`
+* Hit the `+` sign to add a new branch:
+    * Name: `release/{number}`
+    * Dockerfile: `extras/docker/fromsource`
+    * Tag: `{number}`
+* If the team is confident to release the new version, they will update the `latest` tag so that the _Name_ is set to the new branch name of `release/{number}`.
