@@ -121,4 +121,4 @@ deployment "heketi" created
 
 # Usage Example
 
-There are two ways to provision storage.  The primary was is to setup StorageClass which lets Kubernetes automatically provision storage for an PersistentVolumeClaim submitted.  Another is to manually submit and create the volumes.
+There are two ways to provision storage.  The primary way is to setup StorageClass which lets Kubernetes automatically provision storage for an PersistentVolumeClaim submitted.  Another is to manually submit and create the volumes.
