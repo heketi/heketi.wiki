@@ -27,7 +27,7 @@ All the following files are located under `extras/kubernetes`.
 * Deploy the GlusterFS DaemonSet
 
 ```
-$ kubectl create -f gluster-daemonset.json
+$ kubectl create -f glusterfs-daemonset.json
 ```
 
 * Get node name by running:
