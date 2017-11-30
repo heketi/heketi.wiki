@@ -1,14 +1,5 @@
-[Work in progress] Troubleshooting Guide
-========================================
+Heketi's official documentation has moved to the [doc/ directory](https://github.com/heketi/heketi/tree/master/doc) within the repo.
 
-## Deployment
+The current equivalent to this page is our **[Troubleshooting Guide](https://github.com/heketi/heketi/tree/master/doc/troubleshooting.md)**.
 
-## Setup
-
-1. Error "Unable to open topology file":
-    * You use old syntax of single '-' as prefix for json option. Solution: Use new syntax of double hyphens.
-1. Cannot create volumes smaller than 4GB:
-    * This is due to the limits set in Heketi.  If you want to change the limits, please update the config file using the [advanced settings](https://github.com/heketi/heketi/wiki/Running-the-server#advanced-options).  If you are using Heketi as a container, then you must create a new container based on Heketi which just updates the config file `/etc/heketi/heketi.json`.
-
-## Management
-
+Even though our official docs are no longer located in this wiki we still welcome doc contributions! Please file as issue or create a pull request.
