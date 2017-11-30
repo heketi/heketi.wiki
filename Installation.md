@@ -1,6 +1,5 @@
-# Overview
-There are three types of installations for Heketi:
+Heketi's official documentation has moved to the [doc/ directory](https://github.com/heketi/heketi/tree/master/doc) within the repo.
 
-* [OpenShift Integration](OpenShift-Integration---Project-Aplo): New in v2.0, Heketi can now be used to manage GlusterFS containers deployed in an OpenShift Cluster.
-* [Standalone Installation](Standalone-Installation): This method allows a Heketi to be installed on a system to manage GlusterFS storage nodes.
-* [Kubernetes Integration](Kubernetes-Integration): Heketi can now be used to manage GlusterFS containers deployed in a Kubernetes Cluster. 
+The current equivalent to this page is our **[Administration readme](https://github.com/heketi/heketi/tree/master/doc/admin/readme.md)**.
+
+Even though our official docs are no longer located in this wiki we still welcome doc contributions! Please file as issue or create a pull request.
