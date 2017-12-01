@@ -9,7 +9,6 @@
     * [Testing](Testing)
     * [Proposed Changes](Proposed-Changes)
 * [Usage Guide](Usage-Guide)
-    * [Managing clusters](Managing-your-clusters)
 * [Demo](Demo)
 * [Troubleshooting Guide](Troubleshooting-Guide)
 * [Heketi Release Management](Release)
