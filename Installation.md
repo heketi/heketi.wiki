@@ -1,4 +1,4 @@
-Heketi's official documentation has moved to the [doc/ directory](https://github.com/heketi/heketi/tree/master/doc) within the repo.
+Heketi's official documentation has moved to the [docs/ directory](https://github.com/heketi/heketi/tree/master/docs) within the repo.
 
 The current equivalent to this page is our **[Administration readme](https://github.com/heketi/heketi/blob/master/docs/admin/readme.md)**.
 
