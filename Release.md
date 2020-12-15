@@ -2,7 +2,7 @@
 This page describes the Heketi project administrators release a version of Heketi.
 
 #### Create new branch
-* Master will be tagged with a value of `v{number}.0.0`. Make sure it is an annotated tag.
+* Master will be tagged with a value of `v{number}.0.0`. Make sure it is an annotated tag. (Ex. `git tag -a -m 'Release 10.2'  v10.2.0`)
 * A branch from this tag on master will be created called: `release/{number}`.
 
 #### Update Docker file
