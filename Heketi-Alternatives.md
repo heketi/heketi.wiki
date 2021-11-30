@@ -1,4 +1,4 @@
-As of 2020 Heketi is only being maintained, with regards to major issues and security updates. As such, we are no longer recommending users create new installs based on Heketi. The following items are a list of alternative projects that accomplish some or many of the same roles that Heketi was.
+As of 2020 Heketi is only being maintained, with regards to major issues and security updates. As such, we are no longer recommending users create new installs based on Heketi. The following items are a list of alternative projects that accomplish some or many of the same tasks that Heketi was used for.
 
 
 ***
